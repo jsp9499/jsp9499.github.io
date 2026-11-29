@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBM·작업 전 점검표 웹 작성 (지게차·프레스·컨베이어) — 무료 A4 출력 | 컨설턴트 박준서</title>
+<meta name="description" content="작업을 고르면 안전보건규칙 별표3 작업 시작 전 점검사항과 TBM 공통 항목이 나옵니다. 완료·미조치를 체크하고 조치·담당·기한을 적어 A4로 바로 출력하세요. 무료·회원가입 없음·입력값 저장 안 함.">
+<meta property="og:title" content="TBM·작업 전 점검표 웹 작성 | 컨설턴트 박준서">
+<meta property="og:description" content="작업을 고르면 안전보건규칙 별표3 작업 시작 전 점검사항과 TBM 공통 항목이 나옵니다. 완료·미조치를 체크하고 조치·담당·기한을 적어 A4로 바로 출력하세요. 무료·회원가입 없음·입력값 저장 안 함.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsp9499.github.io/tools/tbm.html">
+<style>
+:root{--ink:#10231c;--ink2:#3d5249;--mute:#6e8079;--bg:#f3f6f4;--line:#dbe4df;--g900:#0f3b2c;--g700:#17614a;--g500:#2a8a68;--lime:#8cc63f;--lime2:#e8f4d6;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+a{color:inherit}
+.w{max-width:1000px;margin:0 auto;padding:0 20px 48px}
+.crumb{font-size:13px;color:var(--mute);margin:18px 0 6px}.crumb a{text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--g900),var(--g700));color:#fff;border-radius:18px;padding:28px 24px}
+.hero h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}
+.hero p{color:#cfe3d9}
+.grp{margin-top:28px}
+.grp h2{font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
+.grp>p{color:var(--ink2);font-size:15px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--g500);transform:translateY(-2px)}
+.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:8px;line-height:1.4}
+.card p{font-size:14px;color:var(--ink2)}
+.card dl{display:grid;grid-template-columns:72px 1fr;gap:6px 8px;font-size:14px;margin-top:4px}
+.card dt{color:var(--g700);font-weight:700}
+.card dd{color:var(--ink2)}
+.card .more{display:inline-block;margin-top:auto;padding-top:12px;font-weight:700;color:var(--g700);font-size:14px}
+.law{font-size:12px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.band{margin-top:32px;background:var(--g900);color:#fff;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.band p{color:#cfe3d9;font-size:15px}
+.band .b{display:flex;flex-wrap:wrap;gap:8px}
+.band a{text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;border:1px solid #6f9b87;color:#e6f1ec}
+.band a.p{background:var(--lime);border-color:var(--lime);color:var(--g900)}
+.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.tool .row{display:flex;gap:10px;margin:8px 0 10px}
+.tool input[type=number]{flex:1;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.tool button{background:var(--g700);color:#fff;border:0;border-radius:99px;padding:0 28px;font-size:17px;box-shadow:0 6px 20px rgba(15,59,44,.3);font-weight:700;cursor:pointer;font-family:inherit}
+.tool .chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink2)}
+.tool .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.out{margin-top:20px}.out h2{font-size:20px;margin-bottom:10px}
+.fine{background:var(--lime2);border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:14px}.fine a{color:var(--g700);font-weight:700}
+.out .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.out .cols{grid-template-columns:1fr}}
+.out h3{font-size:16px;margin-bottom:8px}.c-o{color:var(--g700)}.c-c{color:#b45309}
+.out ul{list-style:none;display:grid;gap:10px}
+.out li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.out li b{display:block;font-size:16px}.out li span{display:block;font-size:14px;color:var(--ink2);margin:4px 0}
+.out li small{font-size:12px;color:var(--mute)}.out li a{color:var(--g700)}
+.refs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.refs b{font-size:13px;color:var(--g700);margin-right:2px}.refs a{font-size:13px;background:var(--lime2);color:var(--g900)!important;text-decoration:none;padding:4px 10px;border-radius:999px}
+.out details{margin-top:14px}.out summary{cursor:pointer;font-weight:700;color:var(--ink2)}.out details ul{margin-top:10px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.meta input{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.meta label{font-size:13px;font-weight:700;color:var(--ink2)}
+.jobs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.jobs label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:700;background:#fff}
+.jobs input{accent-color:var(--g700)}
+.sec2{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:14px;padding:6px 14px 12px}.sec2 h3{font-size:17px;margin:10px 0}
+.q{border-top:1px solid var(--line);padding:10px 0}.q .top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.q b{font-size:15px}.q small{display:block;font-size:12px;color:var(--mute)}.q .lg{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px}.lg.b{background:#e8f4d6;color:#17614a}.lg.r{background:#eef2f0;color:#6e8079}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:0;background:#fff;padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink2)}.seg button+button{border-left:1px solid var(--line)}
+.seg button.on[data-v=y]{background:var(--g700);color:#fff}.seg button.on[data-v=n]{background:#b91c1c;color:#fff}.seg button.on[data-v=x]{background:#94a3b8;color:#fff}
+.fix{display:none;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:8px}.q.miss .fix{display:grid}.fix input{font-size:14px;padding:8px 10px;border:1px solid #fca5a5;border-radius:8px;font-family:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}.acts button{border:0;border-radius:99px;padding:13px 24px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--g700);color:#fff;box-shadow:0 6px 18px rgba(15,59,44,.25)}.acts button.l{background:#fff;color:var(--g700);border:1px solid var(--g700);box-shadow:none}
+.sumline{text-align:center;font-weight:700;margin-top:6px}
+.ppl{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}.ppl input{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit}.ppl label{font-size:13px;font-weight:700;color:var(--ink2)}
+.cnt{font-size:12px;color:var(--mute)}
+.sec2 .bar3{display:flex;justify-content:space-between;align-items:center;gap:8px}.okall{border:1px solid var(--g700);background:#fff;color:var(--g700);font-weight:700;border-radius:99px;padding:6px 12px;font-family:inherit;cursor:pointer;font-size:13px}
+.more2{margin-top:6px}.more2>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink2);padding:8px 0;list-style:none}.more2>summary::-webkit-details-marker{display:none}.more2>summary b{color:#b91c1c}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.photos figure{position:relative;margin:0}.photos img{width:110px;height:82px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.photos button{position:absolute;top:2px;right:2px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.pbtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--g700);color:var(--g700);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:#fff}
+.warn{color:#b91c1c;font-weight:700;text-align:center;min-height:1.2em}
+@media(max-width:620px){.ppl{grid-template-columns:1fr}}
+#sheet{display:none}
+@media(max-width:620px){.meta{grid-template-columns:1fr}.q .top{grid-template-columns:1fr}.fix{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0!important}body>*:not(main),main>*:not(#sheet){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}#sheet{display:block;width:100%;font-size:9.5pt;color:#000}
+#sheet h1{font-size:16pt;margin:0 0 4pt}#sheet .hd{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-bottom:6pt}#sheet .hd div{border-right:1px solid #000;padding:3pt 5pt}#sheet .hd div:last-child{border:0}
+#sheet table{width:100%;border-collapse:collapse;margin-bottom:6pt}#sheet th,#sheet td{border:1px solid #000;padding:1.8pt 4pt;line-height:1.3;vertical-align:top}#sheet th{background:#e8f4d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet .st{text-align:center;width:17mm;white-space:nowrap}#sheet .sig td{height:9mm}#sheet .ft{font-size:8pt;color:#333}#sheet .ph{display:flex;gap:6pt;margin:4pt 0}#sheet .ph img{width:48mm;height:36mm;object-fit:cover;border:1px solid #000}}
+.srcbox{margin-top:24px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g700);border-radius:12px;font-size:14px;color:var(--ink2)}.srcbox ul{margin:6px 0 4px 18px}.srcbox a{color:var(--g700)}.srcbox small{color:var(--mute)}
+</style>
+<style id="sn-css">
+.sn{background:#14402a;color:#fff;position:sticky;top:0;z-index:50;font-family:inherit}
+.sn-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sn-brand{color:#fff;font-weight:800;font-size:15px;text-decoration:none;line-height:1.25;white-space:nowrap}
+.sn-brand small{display:block;font-size:11px;font-weight:600;color:#b9d6c8}
+.sn-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.sn-nav::-webkit-scrollbar{display:none}
+.sn-nav a{color:#e6f1ec;text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:8px;white-space:nowrap}
+.sn-nav a:hover,.sn-nav a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+.sn-nav a.sn-cta{background:#c8e86b;color:#14402a}
+@media(max-width:720px){.sn-in{flex-direction:column;align-items:stretch;gap:6px;padding:8px 12px}.sn-nav a{font-size:13px;padding:7px 9px}}
+</style><style id="fab-css">.fabs{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:inherit}
+.fabs .fab{display:flex;align-items:center;gap:8px;background:#17614a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(15,59,44,.3);line-height:1.2}
+.fabs .fab:hover{background:#0f3b2c}.fabs .fab i{font-style:normal}.fabs .fab:first-child{background:#8cc63f;color:#0f3b2c}
+@media(max-width:720px){.fabs{left:0;right:0;bottom:0;flex-direction:row;gap:0;background:#fff;border-top:1px solid #dbe4df;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.fabs .fab,.fabs .fab:first-child{flex:1;flex-direction:column;gap:2px;background:none;color:#0f3b2c;box-shadow:none;padding:6px 2px;font-size:11px;border-radius:10px;text-align:center}.fabs .fab i{font-size:20px}body{padding-bottom:72px}}
+.fabs .fab[aria-current]{box-shadow:0 0 0 3px #c8e86b}@media(max-width:720px){.fabs .fab[aria-current]{background:#e8f4d6;box-shadow:none}}@media print{.fabs{display:none}}</style></head>
+<body>
+<div class="sn"><div class="sn-in"><a class="sn-brand" href="/">산업안전 법령·위험성평가 한눈에<small>컨설턴트 박준서</small></a><nav class="sn-nav" aria-label="주요 메뉴"><a href="/">홈</a><a href="/service/">서비스</a><a href="/case/">개선 사례</a><a href="/ref/" aria-current="page">자료·도구</a><a href="/#about" class="sn-cta">소개·상담</a></nav></div></div>
+<main class="w">
+<div class="crumb"><a href="/">홈</a> › <a href="/ref/">자료·도구</a> › TBM·작업 전 점검표</div>
+<section class="hero"><h1>오늘 작업 전 점검, 2분이면 끝</h1><p>작업을 고르고 "모두 이상 없음" → 문제 있는 것만 미조치 → 실시자·참여자·사진 → A4 출력. 법정 작업 시작 전 점검사항(안전보건규칙 별표 3)을 빠짐없이 담았습니다. 입력한 값과 사진은 저장·전송되지 않습니다.</p></section>
+<section class="tool">
+ <div class="meta"><div><label for="dt">TBM 시작 일시</label><div style="display:flex;gap:6px"><input id="dt" type="date"><input id="tm" type="time" style="max-width:120px"></div></div><div><label for="pl">작업 장소·공정</label><input id="pl" placeholder="예: 2라인 프레스"></div><div><label for="tp">오늘 작업 내용</label><input id="tp" placeholder="예: 금형 교체 후 생산"></div></div>
+ <b>① 오늘 하는 작업</b> <span class="hint">(여러 개 고를 수 있어요)</span>
+ <div class="jobs"><label><input type="checkbox" value="지게차">🚜 지게차</label><label><input type="checkbox" value="프레스·전단기">⚙️ 프레스·전단기</label><label><input type="checkbox" value="컨베이어">📦 컨베이어</label></div>
+</section>
+<p class="hint" style="margin-top:14px"><b>② 점검</b> — 이상이 없으면 <b>"모두 이상 없음"</b>을 한 번 누르고, 문제 있는 것만 <b>미조치</b>로 바꾸세요.</p>
+<div id="list"></div>
+<section class="tool">
+ <b>③ TBM 실시자·참여자</b>
+ <div class="ppl"><div><label for="ld">실시자 (필수)</label><input id="ld" placeholder="예: 반장 홍길동"></div><div><label for="pp">참여자 이름 (쉼표로 구분)</label><input id="pp" placeholder="예: 김철수, 이영희, 박민수"><span class="cnt" id="pc">참여 0명</span></div></div>
+ <div style="margin-top:14px"><b>④ 사진 (선택, 최대 3장)</b> <span class="hint">TBM 장면 1장 + 이상 부위 전·후. 설비·손·부위 위주로 찍고, 얼굴·명찰은 피해 주세요. 사진은 이 기기 밖으로 전송되지 않습니다.</span></div>
+ <label class="pbtn" style="margin-top:8px">📷 사진 찍기·고르기<input id="ph" type="file" accept="image/*" capture="environment" multiple hidden></label>
+ <div class="photos" id="phs"></div>
+</section>
+<p class="sumline" id="sum"></p><p class="warn" id="warn"></p>
+<div class="acts"><button type="button" id="pr">🖨️ A4로 출력하기</button><button type="button" class="l" id="rs">처음부터 다시</button></div>
+<div id="sheet"></div>
+<aside class="srcbox"><b>출처·기준일</b> — 2026년 11월 기준, 법제처 국가법령정보센터 원문 확인
+<ul><li><a href="https://www.law.go.kr/법령/산업안전보건기준에관한규칙" target="_blank" rel="noopener">산업안전보건기준에 관한 규칙</a> 별표 3(작업시작 전 점검사항) 제1호·제9호·제13호, 제32·92·103·104·172~195조</li>
+<li><a href="https://www.law.go.kr/법령/산업안전보건법" target="_blank" rel="noopener">산업안전보건법</a> 제36조, <a href="https://www.law.go.kr/행정규칙/사업장위험성평가에관한지침" target="_blank" rel="noopener">사업장 위험성평가에 관한 지침</a>(고시 제2026-73호)</li></ul>
+<small>'법정'은 별표 3 등 조문에 정해진 항목, '권장'은 실무에서 함께 확인하면 좋은 항목입니다. 설비 제조사 점검표와 사업장 위험성평가 결과에 맞게 더하거나 빼서 쓰세요. <a href="/ref/tbm-meeting-log.html">TBM 회의록 양식(PDF)</a>도 함께 쓸 수 있습니다.</small></aside>
+<script>
+(function(){
+var SRC={"기준일":"2026-11-27","검토일":"2026-11-29","설명":"TBM 점검 항목 단일 원본. 이 파일만 고치고 build.py를 실행하면 tbm.html이 다시 만들어짐.","구조":"업종→공정→항목은 3단계에서 확장. 지금은 공정(작업)→항목.","공정":{"공통":[{"id":"CM-01","항목":"오늘 작업 내용·순서·담당을 서로 확인했다","구분":"권장","근거":"산안법 제36조제4항","핵심":1},{"id":"CM-02","항목":"작업별 주요 위험과 예방조치를 함께 나눴다","구분":"권장","근거":"산안법 제36조제4항, 위험성평가 지침 제6조","핵심":1},{"id":"CM-03","항목":"위험성평가에 참여하고 결과를 알고 있다","구분":"법정","근거":"산안법 제36조, 시행규칙 제37조의2·3","핵심":1},{"id":"CM-04","항목":"지급된 보호구를 올바르게 착용했다","구분":"법정","근거":"안전보건규칙 제32조","핵심":1},{"id":"CM-05","항목":"몸 상태·피로·불편한 점을 말하고 필요한 지원을 확인했다","구분":"권장","근거":"실무 권장","핵심":0},{"id":"CM-06","항목":"비상정지·대피·연락 방법과 역할을 확인했다","구분":"권장","근거":"실무 권장","핵심":0},{"id":"CM-07","항목":"지난번 미조치 사항의 담당과 완료 시점을 정했다","구분":"권장","근거":"위험성평가 지침 제17조","핵심":0}],"지게차":[{"id":"FL-01","항목":"브레이크·조종장치가 제대로 작동한다","구분":"법정","근거":"안전보건규칙 별표3 제9호가","핵심":1},{"id":"FL-02","항목":"포크·마스트 등 하역장치와 유압장치가 정상이다","구분":"법정","근거":"별표3 제9호나","핵심":1},{"id":"FL-03","항목":"바퀴가 손상되거나 빠질 우려가 없다","구분":"법정","근거":"별표3 제9호다","핵심":1},{"id":"FL-04","항목":"전조등·후미등·방향지시기·경보장치가 작동한다","구분":"법정","근거":"별표3 제9호라","핵심":1},{"id":"FL-05","항목":"포크·체인·타이어에 균열·변형·누유가 없다","구분":"권장","근거":"제조사 점검","핵심":0},{"id":"FL-06","항목":"헤드가드·백레스트가 손상 없이 고정돼 있다","구분":"권장","근거":"안전보건규칙 제180조","핵심":0},{"id":"FL-07","항목":"좌석 안전띠가 있고 잠금이 된다","구분":"권장","근거":"안전보건규칙 제183조","핵심":0},{"id":"FL-08","항목":"운전 끝나면 포크를 바닥에 내리고 적재물이 안정돼 있다","구분":"권장","근거":"안전보건규칙 제175·176조","핵심":0},{"id":"FL-09","항목":"통로·교차부에 보행자·장애물이 없고 경보음이 들린다","구분":"권장","근거":"안전보건규칙 제172·179조","핵심":0}],"프레스·전단기":[{"id":"PR-01","항목":"클러치와 브레이크가 정상 작동한다","구분":"법정","근거":"별표3 제1호가","핵심":1},{"id":"PR-02","항목":"크랭크축·플라이휠·슬라이드·연결봉·연결 나사가 풀리지 않았다","구분":"법정","근거":"별표3 제1호나","핵심":0},{"id":"PR-03","항목":"1행정 1정지·급정지·비상정지가 작동한다","구분":"법정","근거":"별표3 제1호다","핵심":1},{"id":"PR-04","항목":"슬라이드·칼날의 접촉 방지기구가 작동한다","구분":"법정","근거":"별표3 제1호라","핵심":1},{"id":"PR-05","항목":"금형과 고정볼트가 제대로 고정됐다","구분":"법정","근거":"별표3 제1호마","핵심":0},{"id":"PR-06","항목":"방호장치가 정상 작동한다","구분":"법정","근거":"별표3 제1호바","핵심":1},{"id":"PR-07","항목":"전단기 칼날·테이블에 이상이 없다","구분":"법정","근거":"별표3 제1호사","핵심":0},{"id":"PR-08","항목":"손이 위험부에 들어가지 않게 덮개·방호장치를 쓴다","구분":"권장","근거":"안전보건규칙 제103조","핵심":0},{"id":"PR-09","항목":"운전 모드·전환스위치가 작업에 맞다","구분":"권장","근거":"안전보건규칙 제103조","핵심":0},{"id":"PR-10","항목":"금형 조정 중이면 안전블록 등 불시 하강 방지조치를 했다","구분":"권장","근거":"안전보건규칙 제104조","핵심":0}],"컨베이어":[{"id":"CV-01","항목":"원동기와 풀리가 정상 작동한다","구분":"법정","근거":"별표3 제13호가","핵심":1},{"id":"CV-02","항목":"화물 이탈·역주행 방지장치가 정상이다","구분":"법정","근거":"별표3 제13호나","핵심":1},{"id":"CV-03","항목":"비상정지장치가 작동한다","구분":"법정","근거":"별표3 제13호다","핵심":1},{"id":"CV-04","항목":"원동기·회전축·기어·풀리의 덮개와 울이 온전하다","구분":"법정","근거":"별표3 제13호라","핵심":1},{"id":"CV-05","항목":"기동·정지 신호와 주변 작업자 위치를 확인했다","구분":"권장","근거":"안전보건규칙 제191·192조","핵심":0},{"id":"CV-06","항목":"말림 위험 지점에 접근 방지조치가 있다","구분":"권장","근거":"안전보건규칙 제191·192조","핵심":0},{"id":"CV-07","항목":"화물 낙하 우려 구간에 덮개·울이 있다","구분":"법정(해당 시)","근거":"안전보건규칙 제193조","핵심":0},{"id":"CV-08","항목":"막힘 제거·청소 전 기계 정지·전원차단·잠금표지를 한다","구분":"권장","근거":"안전보건규칙 제92조","핵심":0},{"id":"CV-09","항목":"컨베이어를 넘어갈 때 건널다리를 쓴다","구분":"법정(해당 시)","근거":"안전보건규칙 제195조","핵심":0}]}},D={};Object.keys(SRC['공정']).forEach(function(k){D[k]=SRC['공정'][k].map(function(o){return [o['항목'],o['구분'],o['근거'],o['핵심'],o.id]})});var st={},P=[],$=function(i){return document.getElementById(i)};
+var nw=new Date(),z=function(n){return(n<10?'0':'')+n};$('dt').value=nw.getFullYear()+'-'+z(nw.getMonth()+1)+'-'+z(nw.getDate());$('tm').value=z(nw.getHours())+':'+z(nw.getMinutes());
+function jobs(){var j=['공통'];[].forEach.call(document.querySelectorAll('.jobs input:checked'),function(c){j.push(c.value)});return j}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function legal(q){return q[1].indexOf('법정')===0}
+function item(k,q,i){var id=k+'|'+i,o=st[id]||{},v=o.v;return '<div class="q'+(v==='n'?' miss':'')+'" data-id="'+id+'"><div class="top"><div><b>'+q[0]+'</b><span class="lg '+(legal(q)?'b':'r')+'">'+q[1]+'</span><small>'+q[2]+'</small></div><div class="seg"><button type="button" data-v="y"'+(v==='y'?' class="on"':'')+'>이상 없음</button><button type="button" data-v="n"'+(v==='n'?' class="on"':'')+'>미조치</button><button type="button" data-v="x"'+(v==='x'?' class="on"':'')+'>해당 없음</button></div></div><div class="fix"><input data-f="a" placeholder="조치 내용" value="'+esc(o.a||'')+'"><input data-f="w" placeholder="담당" value="'+esc(o.w||'')+'"><input data-f="d" placeholder="기한" value="'+esc(o.d||'')+'"></div></div>'}
+function draw(){var h='';jobs().forEach(function(k){var core='',more='',nl=0,nm=0;
+ D[k].forEach(function(q,i){if(q[3])core+=item(k,q,i);else{more+=item(k,q,i);nm++;if(legal(q))nl++}});
+ h+='<section class="sec2" data-k="'+k+'"><div class="bar3"><h3>'+(k==='공통'?'🗣️ TBM 공통':k)+'</h3><button type="button" class="okall">✔ 모두 이상 없음</button></div>'+core+(nm?'<details class="more2"><summary>＋ 더 보기 '+nm+'개'+(nl?' (법정 <b>'+nl+'</b>개 포함)':'')+'</summary>'+more+'</details>':'')+'</section>'});
+ $('list').innerHTML=h;sum()}
+function sum(){var y=0,n=0,u=0,lu=0;jobs().forEach(function(k){D[k].forEach(function(q,i){var v=(st[k+'|'+i]||{}).v;if(v==='y')y++;else if(v==='n')n++;else if(v!=='x'){u++;if(legal(q))lu++}})});
+ $('sum').textContent='이상 없음 '+y+' · 미조치 '+n+' · 미확인 '+u;return lu}
+function setv(q,v){var id=q.dataset.id;st[id]=st[id]||{};st[id].v=v;[].forEach.call(q.querySelectorAll('.seg button'),function(x){x.classList.toggle('on',x.dataset.v===v)});q.classList.toggle('miss',v==='n')}
+document.addEventListener('change',function(e){if(e.target.closest('.jobs'))draw()});
+document.addEventListener('click',function(e){var a=e.target.closest('.okall');if(a){[].forEach.call(a.closest('.sec2').querySelectorAll('.q'),function(q){var v=(st[q.dataset.id]||{}).v;if(!v)setv(q,'y')});sum();$('warn').textContent='';return}
+ var b=e.target.closest('.seg button');if(!b)return;setv(b.closest('.q'),b.dataset.v);sum()});
+document.addEventListener('input',function(e){if(e.target.id==='pp'){$('pc').textContent='참여 '+names().length+'명';return}var f=e.target.dataset.f;if(!f)return;var id=e.target.closest('.q').dataset.id;st[id]=st[id]||{};st[id][f]=e.target.value});
+function names(){return $('pp').value.split(/[,，、\n]/).map(function(x){return x.trim()}).filter(Boolean)}
+$('ph').addEventListener('change',function(){[].slice.call(this.files).forEach(function(f){if(P.length>=3||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),w=Math.min(1200,im.width),h=Math.round(im.height*w/im.width);c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);P.push(c.toDataURL('image/jpeg',.8));drawP()};im.src=r.result};r.readAsDataURL(f)});this.value=''});
+function drawP(){$('phs').innerHTML=P.map(function(u,i){return '<figure><img src="'+u+'" alt="TBM 사진 '+(i+1)+'"><button type="button" data-del="'+i+'" aria-label="사진 지우기">×</button></figure>'}).join('')}
+$('phs').addEventListener('click',function(e){var d=e.target.dataset.del;if(d!==undefined){P.splice(+d,1);drawP()}});
+var asked=false;
+$('pr').addEventListener('click',function(){var lu=sum();
+ if(!$('ld').value.trim()){$('warn').textContent='TBM 실시자 이름을 적어 주세요.';$('ld').focus();return}
+ if(lu&&!asked){asked=true;$('warn').textContent='답하지 않은 법정 항목이 '+lu+'개 있어요("더 보기" 안 포함). 그대로 출력하려면 한 번 더 누르세요.';return}
+ asked=false;$('warn').textContent='';var nm=names();
+ var h='<h1>TBM·작업 전 점검표</h1><div class="hd"><div>TBM 시작: '+esc($('dt').value)+' '+esc($('tm').value)+'</div><div>장소·공정: '+esc($('pl').value)+'</div><div>작업: '+esc($('tp').value)+'</div><div>실시자: '+esc($('ld').value)+' / 참여 '+nm.length+'명</div></div>';
+ jobs().forEach(function(k){h+='<table><tr><th style="width:44%">'+(k==='공통'?'TBM 공통':k)+' 점검 항목</th><th class="st">결과</th><th>조치 내용</th><th style="width:14%">담당</th><th style="width:12%">기한</th></tr>';
+  D[k].forEach(function(q,i){var s=st[k+'|'+i]||{},r={y:'이상없음',n:'미조치',x:'해당없음'}[s.v]||'';if(!q[3]&&!s.v)return;h+='<tr><td>'+q[0]+' <span class="ft">('+q[1]+')</span></td><td class="st">'+r+'</td><td>'+esc(s.a||'')+'</td><td>'+esc(s.w||'')+'</td><td>'+esc(s.d||'')+'</td></tr>'});h+='</table>'});
+ var rows='',list=[$('ld').value.trim()+' (실시자)'].concat(nm);while(list.length%3)list.push('');for(var i=0;i<list.length;i+=3)rows+='<tr>'+[0,1,2].map(function(j){return '<td>'+esc(list[i+j])+'</td><td></td>'}).join('')+'</tr>';
+ h+='<table class="sig"><tr><th colspan="6">참석자 확인 (이름 · 서명)</th></tr>'+rows+'</table>';
+ if(P.length)h+='<div class="ph">'+P.map(function(u){return '<img src="'+u+'">'}).join('')+'</div>';
+ var pn=new Date();h+='<p class="ft">작성·출력: '+pn.getFullYear()+'-'+z(pn.getMonth()+1)+'-'+z(pn.getDate())+' '+z(pn.getHours())+':'+z(pn.getMinutes())+' · 근거: 산업안전보건기준에 관한 규칙 별표 3 등 · 답하지 않은 "더 보기" 권장 항목은 표에서 생략 · 참고용 점검표 · jsp9499.github.io/tools/tbm.html</p>';
+ $('sheet').innerHTML=h;window.print()});
+$('rs').addEventListener('click',function(){st={};P=[];drawP();$('pp').value='';$('ld').value='';$('pc').textContent='참여 0명';[].forEach.call(document.querySelectorAll('.jobs input'),function(c){c.checked=false});draw();window.scrollTo(0,0)});
+draw();
+})();
+</script>
+<div class="band"><div><b>우리 사업장은 어디부터 해야 할까요?</b><p>상황을 남겨 주시면 영업일 기준 <b>1일 이내 회신</b>을 원칙으로 합니다. 첫 상담 전화·자료 안내·간단한 현장 질문 답변은 <b>무료</b>입니다.</p></div>
+<div class="b"><a class="p" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a><a href="tel:0502-1944-9499">☎ 0502-1944-9499</a></div></div>
+</main>
+<div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab" href="/#check"><i>🧭</i><span>1분 자가진단</span></a><a class="fab" href="/tools/documents.html"><i>📋</i><span>비치서류 점검</span></a><a class="fab" href="/tools/duties.html" ><i>🔎</i><span>의무 확인</span></a><a class="fab" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a></div>
+</body>
+</html>
