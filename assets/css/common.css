@@ -60,3 +60,25 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
   body:has(.fabs):not(.tools-page) { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
   body.tools-page { padding-bottom:0; }
 }
+
+.pc-only,.pc-detail,.gh nav a.pc-only { display:none; }
+@media screen and (min-width:1024px) {
+  .pc-only,.pc-detail,.gh nav a.pc-only { display:block; }
+  .fabs .fab,.fabs .fab:first-child { width:112px; min-height:36px; white-space:nowrap; justify-content:center; color:white; background:var(--g700); font-size:12px; }
+  .fabs .fab:hover { background:var(--g900); }
+  main.wrap:has(#tools) { max-width:1120px; }
+  main.wrap > section { padding:72px clamp(20px,3vw,44px); }
+  main.wrap > section:nth-child(even) { background:var(--card); }
+  main.wrap > section:nth-child(odd):not(.hero) { background:var(--bg); }
+  #top.hero { display:grid; grid-template-columns:3fr 2fr; align-items:center; gap:28px; }
+  .hero-art { background:white url(/assets/img/hero.webp) center/contain no-repeat; border-radius:16px; aspect-ratio:1.2; }
+  .section-intro,.service-desc { color:var(--ink2); font-weight:400; }
+  .section-intro a,.service-more { color:var(--g700); font-weight:700; }
+  #service .service-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #service .service-list a { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; grid-template-rows:48px auto 1fr auto; gap:10px; text-align:left; justify-items:start; }
+  .service-name { word-break:keep-all; text-wrap:balance; }
+  .resource-list .btn-dl { display:grid; align-content:start; justify-content:stretch; gap:8px; padding:18px; }
+  .pc-detail { font-size:15px; font-weight:400; color:var(--ink2); }
+  .pc-detail small { display:block; color:var(--g700); font-weight:700; }
+  .compact-summary { display:none; }
+}

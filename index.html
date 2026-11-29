@@ -167,7 +167,7 @@ main [id] { scroll-margin-top:80px; }
       <a href="/ref/">자료실</a>
       <a href="/case/">개선 사례</a>
       <a href="/letter/">이슈레터</a>
-      <a href="/service/">서비스</a></nav>
+      <a href="/service/">서비스</a><a class="pc-only" href="#check" data-open-check>자가진단</a></nav>
   <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a>
   <a class="gh-tools" href="/tools/">무료 도구</a>
   <details class="gh-mobile"><summary aria-label="전체 메뉴">☰</summary>
@@ -183,7 +183,7 @@ main [id] { scroll-margin-top:80px; }
 
 <main class="wrap">
 
-<section class="hero" id="top">
+<section class="hero" id="top"><div class="hero-copy">
   <span class="hero-tag">제조업 사업주 · 안전담당자를 위한 안전보건 컨설팅</span>
   <h1>위험성평가·중대재해 대응,<br><em>서류가 아니라 현장이 바뀌게</em> 돕습니다</h1>
   <p class="hero-lead">2027년 위험성평가 과태료 시행, 늘어나는 감독. 우리 사업장이 무엇부터 해야 할지 현장을 직접 보고 함께 정리합니다.</p>
@@ -199,33 +199,34 @@ main [id] { scroll-margin-top:80px; }
     <a class="btn s" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a>
     <a class="btn s" href="tel:0502-1944-9499">☎ 0502-1944-9499</a>
   </div>
+</div><div class="hero-art pc-only" role="img" aria-label="제조 현장 안전점검 일러스트"></div>
 </section>
 
-<section id="tools"><h2 id="check">무료 실무 도구</h2>
+<section id="tools"><h2 id="check">무료 실무 도구</h2><p class="pc-only section-intro">표지를 만들거나 서류를 점검하려면 아래에서 작업을 고르세요. <a href="#check" data-open-check>관리체계 자가진단 열기 →</a></p>
 <div class="tool-cards">
 <!-- TOOL: risk-check 게시 때 맨 앞 큰 카드 -->
 <article class="tcard big">
   <span class="badge">TOOL 01</span>
   <h2>MSDS 경고표지 만들기</h2>
-  <p>MSDS PDF 1개 → 용기 경고표지·소분 라벨·관리요령</p>
+  <p class="compact-summary">MSDS PDF 1개 → 용기 경고표지·소분 라벨·관리요령</p><span class="pc-detail"><small>이런 분께</small>MSDS를 보고 용기에 붙일 표지를 만들 때</span><span class="pc-detail"><small>받는 결과</small>용기 경고표지·소분 라벨·작업공정별 관리요령</span>
   <a class="btn-run" href="/tools/ghs-label.html" aria-label="MSDS 경고표지 만들기 바로 쓰기">바로 쓰기 →</a>
 </article>
 <article class="tcard big">
   <span class="badge">TOOL 02</span>
   <h2>비치서류 자가점검</h2>
-  <p>29개 항목 체크 → 서류 지도·빠진 서류</p>
+  <p class="compact-summary">29개 항목 체크 → 서류 지도·빠진 서류</p><span class="pc-detail"><small>이런 분께</small>점검 전에 빠진 서류를 찾을 때</span><span class="pc-detail"><small>받는 결과</small>분야별 서류 지도와 빠진 서류 목록</span>
   <a class="btn-run" href="/tools/documents.html" aria-label="비치서류 자가점검 바로 쓰기">바로 쓰기 →</a>
 </article>
 <article class="tcard">
   <span class="badge">TOOL 03</span>
   <h2>우리 회사 의무 확인</h2>
-  <p>근로자 수 1개 입력 → 선임·교육·위험성평가 의무</p>
+  <p class="compact-summary">근로자 수 1개 입력 → 선임·교육·위험성평가 의무</p><span class="pc-detail"><small>이런 분께</small>인원수에 따른 제조업 의무를 확인할 때</span><span class="pc-detail"><small>받는 결과</small>선임·교육·위험성평가 의무 목록</span>
   <a class="btn-run" href="/tools/duties.html" aria-label="우리 회사 의무 확인 바로 쓰기">바로 쓰기 →</a>
 </article>
 <article class="tcard">
   <span class="badge">TOOL 04</span>
   <h2>1분 자가진단</h2>
-  <p>7대 요소 7문항 → 관리체계 점수</p>
+  <p class="compact-summary">7대 요소 7문항 → 관리체계 점수</p><span class="pc-detail"><small>이런 분께</small>우리 사업장의 관리체계 준비 수준을 살펴볼 때</span><span class="pc-detail"><small>받는 결과</small>7대 요소별 점검 결과와 관리체계 점수</span>
   <small>약 1분</small>
   <a class="btn-run" href="/#check" aria-label="1분 자가진단 바로 쓰기">바로 쓰기 →</a>
 </article>
@@ -234,14 +235,14 @@ main [id] { scroll-margin-top:80px; }
 
 <section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><a href="/letter/vol03.html"><small>Vol.03 · 2026년 11월 3주</small><strong>한파 대책기간 시작 — 옥외작업 집중점검 200곳 → 600곳</strong></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol03.pdf" download>📥 전문 PDF</a><a href="/letter/">지난 호 모두 보기 →</a></div></section>
 
-<section id="posts"><h2>무료 자료 · 서식 내려받기</h2>
+<section id="posts"><h2>무료 자료 · 서식 내려받기</h2><p class="pc-only section-intro">점검·교육·회의에 필요한 자료를 골라 상세 페이지에서 내려받으세요.</p>
 <div class="resource-list" id="links">
-  <a class="btn-dl" href="/ref/risk-assessment-fines.html">위험성평가 과태료 ⬇</a>
-  <a class="btn-dl" href="/ref/cold-stress-checklist.html">한파 체크리스트 ⬇</a>
-  <a class="btn-dl" href="/ref/safety-system-docs.html">안전보건관리체계 서류철 13종 ⬇</a>
-  <a class="btn-dl" href="/ref/tbm-meeting-log.html">TBM 회의록 양식 ⬇</a>
-  <a class="btn-dl" href="/ref/risk-assessment-training.html">위험성평가 교육자료 ⬇</a>
-  <a class="btn-dl" href="/ref/supervisor-forms.html">관리감독자 양식 ⬇</a>
+  <a class="btn-dl" href="/ref/risk-assessment-fines.html"><span>위험성평가 과태료 ⬇</span><span class="pc-detail"><small>이런 분께</small>위험성평가 의무를 점검할 때</span><span class="pc-detail"><small>받는 결과</small>과태료 기준표와 자가점검 10문항</span></a>
+  <a class="btn-dl" href="/ref/cold-stress-checklist.html"><span>한파 체크리스트 ⬇</span><span class="pc-detail"><small>이런 분께</small>한파에 대비해 작업장을 점검할 때</span><span class="pc-detail"><small>받는 결과</small>한랭질환 예방·휴게시설 점검표</span></a>
+  <a class="btn-dl" href="/ref/safety-system-docs.html"><span>안전보건관리체계 서류철 13종 ⬇</span><span class="pc-detail"><small>이런 분께</small>안전보건 기록을 처음 정리할 때</span><span class="pc-detail"><small>받는 결과</small>분야별 서류 양식 13종</span></a>
+  <a class="btn-dl" href="/ref/tbm-meeting-log.html"><span>TBM 회의록 양식 ⬇</span><span class="pc-detail"><small>이런 분께</small>작업 전 위험과 참석자를 기록할 때</span><span class="pc-detail"><small>받는 결과</small>TBM 회의록 A4 1쪽</span></a>
+  <a class="btn-dl" href="/ref/risk-assessment-training.html"><span>위험성평가 교육자료 ⬇</span><span class="pc-detail"><small>이런 분께</small>근로자에게 위험성평가 절차를 설명할 때</span><span class="pc-detail"><small>받는 결과</small>교육용 PDF 23장</span></a>
+  <a class="btn-dl" href="/ref/supervisor-forms.html"><span>관리감독자 양식 ⬇</span><span class="pc-detail"><small>이런 분께</small>관리감독자 업무를 점검할 때</span><span class="pc-detail"><small>받는 결과</small>지정서·주간 점검표·반기 평가표</span></a>
 </div><a class="more-link" id="column" href="/ref/">자료실 전체 보기 →</a></section>
 
 <section id="cases">
@@ -257,12 +258,12 @@ main [id] { scroll-margin-top:80px; }
 
 <section id="service"><h2>무엇을 도와드리나요</h2>
 <div class="service-list">
-  <a href="/service/safety-system.html"><img src="/assets/img/svc-system.webp" alt="" width="48" height="48" loading="lazy">안전보건관리체계 구축</a>
-  <a href="/service/risk-assessment.html"><img src="/assets/img/svc-risk.webp" alt="" width="48" height="48" loading="lazy">위험성평가</a>
-  <a href="/service/safety-agency.html"><img src="/assets/img/svc-agency.webp" alt="" width="48" height="48" loading="lazy">안전관리 업무 위탁</a>
-  <a href="/service/hazard-prevention-plan.html"><img src="/assets/img/svc-plan.webp" alt="" width="48" height="48" loading="lazy">유해위험방지계획서 · 자율안전확인</a>
-  <a href="/service/ergonomics.html"><img src="/assets/img/svc-ergo.webp" alt="" width="48" height="48" loading="lazy">근골격계 유해요인조사</a>
-  <a href="/service/safety-education.html"><img src="/assets/img/svc-edu.webp" alt="" width="48" height="48" loading="lazy">안전보건교육</a>
+  <a href="/service/safety-system.html"><img src="/assets/img/svc-system.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전보건관리체계 구축</span><span class="pc-only service-desc">관리체계 구축과 반기 점검을 위험성평가에 연결합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/risk-assessment.html"><img src="/assets/img/svc-risk.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">위험성평가</span><span class="pc-only service-desc">공정별 위험요인부터 감소대책·근로자 공유·기록까지 함께 정리합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/safety-agency.html"><img src="/assets/img/svc-agency.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전관리 업무 위탁</span><span class="pc-only service-desc">안전관리자와 안전보건관리담당자의 위탁 대상·업무를 확인합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/hazard-prevention-plan.html"><img src="/assets/img/svc-plan.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">유해위험방지계획서 · 자율안전확인</span><span class="pc-only service-desc">설비 설치·이전과 건설공사의 계획서 제출 대상과 기한을 확인합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/ergonomics.html"><img src="/assets/img/svc-ergo.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">근골격계 유해요인조사</span><span class="pc-only service-desc">반복·중량물 작업을 살펴보고 조사 시기와 진행 순서를 정합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/safety-education.html"><img src="/assets/img/svc-edu.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전보건교육</span><span class="pc-only service-desc">현장 위험요인에 맞춰 근로자·관리감독자 교육을 진행하고 기록합니다.</span><span class="pc-only service-more">자세히 →</span></a>
 </div>
 <div id="consult">
   <div class="cta band">
