@@ -47,7 +47,7 @@ a{color:inherit}
 .out{margin-top:20px}.out h2{font-size:20px;margin-bottom:10px}
 .fine{background:var(--lime2);border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:14px}.fine a{color:var(--g700);font-weight:700}
 .out .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.out .cols{grid-template-columns:1fr}}
-.out h3{font-size:16px;margin-bottom:8px}.c-o{color:var(--g700)}.c-c{color:#b45309}
+.out h3{font-size:16px;margin-bottom:8px}.c-o{color:var(--g700)}.c-c{color:var(--warn)}
 .out ul{list-style:none;display:grid;gap:10px}
 .out li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .out li b{display:block;font-size:16px}.out li span{display:block;font-size:14px;color:var(--ink2);margin:4px 0}
@@ -56,9 +56,9 @@ a{color:inherit}
 .out details{margin-top:14px}.out summary{cursor:pointer;font-weight:700;color:var(--ink2)}.out details ul{margin-top:10px}
 .items{display:grid;gap:8px;margin-top:10px}
 .it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.it b{font-size:15px}.it small{display:block;font-size:12px;color:var(--mute)}.it .tag{display:inline-block;font-size:11px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:6px;padding:1px 6px;margin-left:6px}
+.it b{font-size:15px}.it small{display:block;font-size:12px;color:var(--mute)}.it .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:#fef3c7;border-radius:6px;padding:1px 6px;margin-left:6px}
 .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:0;background:#fff;padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink2)}
-.seg button+button{border-left:1px solid var(--line)}.seg button.on[data-v=y]{background:var(--g700);color:#fff}.seg button.on[data-v=n]{background:#b91c1c;color:#fff}.seg button.on[data-v=x]{background:#94a3b8;color:#fff}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on[data-v=y]{background:var(--g700);color:#fff}.seg button.on[data-v=n]{background:var(--bad);color:#fff}.seg button.on[data-v=x]{background:#94a3b8;color:#fff}
 .acc,#list,#out,.rgrp h3{scroll-margin-top:104px}
 .acc{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
 .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:800;font-size:16px}
@@ -71,7 +71,7 @@ a{color:inherit}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .kpi b{display:block;font-size:28px;line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
-.kpi.y b{color:var(--g700)}.kpi.n b{color:#b91c1c}.kpi.u b{color:#b45309}
+.kpi.y b{color:var(--g700)}.kpi.n b{color:var(--bad)}.kpi.u b{color:var(--warn)}
 .mapbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:16px}
 .mapbox svg{width:100%;height:auto;display:block}.mapbox svg g.node{cursor:pointer}
 .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mute);padding:4px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -79,12 +79,12 @@ a{color:inherit}
 .bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
 .bar .t{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}.bar .t span{color:var(--mute);font-weight:600}
 .bar .track{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#eef2f0}
-.bar .track i{display:block;height:100%}.c-y{background:#2a8a68}.c-n{background:#dc2626}.c-u{background:#f59e0b}
-.rgrp{margin-top:14px}.miss li b .tag{display:inline-block;margin:0 0 0 6px;font-size:11px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:6px;padding:1px 6px}.rgrp h3{font-size:16px;margin-bottom:8px;scroll-margin-top:80px}
+.bar .track i{display:block;height:100%}.c-y{background:var(--g500)}.c-n{background:var(--bad)}.c-u{background:var(--warn)}
+.rgrp{margin-top:14px}.miss li b .tag{display:inline-block;margin:0 0 0 6px;font-size:11px;font-weight:700;color:var(--warn);background:#fef3c7;border-radius:6px;padding:1px 6px}.rgrp h3{font-size:16px;margin-bottom:8px;scroll-margin-top:80px}
 @media(max-width:640px){.mapbox{display:none}.kpi b{font-size:22px}}
 .catt{font-size:16px;margin:22px 0 4px;color:var(--g900)}
 .bar2{position:sticky;bottom:12px;margin-top:20px;display:flex;justify-content:center}.bar2 button{background:var(--g700);color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.miss li .act{display:block;margin-top:6px;font-size:13px;font-weight:700}.miss li .act.free{color:var(--g700)}.miss li .act.paid{color:#b45309}
+.miss li .act{display:block;margin-top:6px;font-size:13px;font-weight:700}.miss li .act.free{color:var(--g700)}.miss li .act.paid{color:var(--warn)}
 .score{font-size:15px;color:var(--ink2);margin-bottom:10px}
 @media(max-width:620px){.it{grid-template-columns:1fr}.seg{justify-self:start}}
 .srcbox{margin-top:24px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g700);border-radius:12px;font-size:14px;color:var(--ink2)}.srcbox ul{margin:6px 0 4px 18px}.srcbox a{color:var(--g700)}.srcbox small{color:var(--mute)}
@@ -96,7 +96,7 @@ a{color:inherit}
 .fabs .fab,.fabs .fab:first-child{flex:1;flex-direction:column;gap:2px;background:none;color:#0f3b2c;box-shadow:none;padding:6px 2px;font-size:11px;border-radius:10px;text-align:center}.fabs .fab i{font-size:20px}body{padding-bottom:72px}}
 .fabs .fab[aria-current]{box-shadow:0 0 0 3px #c8e86b}@media(max-width:720px){.fabs .fab[aria-current]{background:#e8f4d6;box-shadow:none}}@media print{.fabs{display:none}}</style><link rel="stylesheet" href="/assets/css/common.css">
 </head>
-<body>
+<body class="tools-page">
 <header class="gh"><div class="gh-inner">
   <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
   <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/">홈</a>
@@ -123,7 +123,7 @@ a{color:inherit}
 <section class="tool">
   <label for="n"><b>상시근로자 수</b> (명)</label>
   <div class="row"><input id="n" type="number" min="1" max="100000" inputmode="numeric" placeholder="예: 45"><button id="go" type="button">📋 점검표 만들기</button></div>
-  <p class="hint">제조업 기준입니다. <span class="tag" style="color:#b45309;background:#fef3c7;border-radius:6px;padding:1px 6px;font-weight:700;font-size:11px">해당 시</span> 표시는 그 작업·설비가 있을 때만 필요한 서류예요. 없으면 '해당 없음'을 누르세요.</p>
+  <p class="hint">제조업 기준입니다. <span class="tag" style="color:var(--warn);background:#fef3c7;border-radius:6px;padding:1px 6px;font-weight:700;font-size:11px">해당 시</span> 표시는 그 작업·설비가 있을 때만 필요한 서류예요. 없으면 '해당 없음'을 누르세요.</p>
 </section>
 <section id="list" hidden></section>
 <div class="bar2" id="bar2" hidden><button id="chk" type="button">결과 보기</button></div>
@@ -131,7 +131,7 @@ a{color:inherit}
   <h2 id="sum"></h2>
   <div class="kpis"><div class="kpi y"><b id="ky">0</b><span>갖춤</span></div><div class="kpi n"><b id="kn">0</b><span>없음</span></div><div class="kpi u"><b id="ku">0</b><span>미확인</span></div></div>
   <div class="mapbox"><svg id="map" viewBox="0 0 760 470" role="img" aria-label="분야별 서류 준비 지도"></svg>
-  <div class="legend"><span><i style="background:#2a8a68"></i>80% 이상</span><span><i style="background:#f59e0b"></i>50~79%</span><span><i style="background:#dc2626"></i>50% 미만</span></div></div>
+  <div class="legend"><span><i style="background:var(--g500)"></i>80% 이상</span><span><i style="background:var(--warn)"></i>50~79%</span><span><i style="background:var(--bad)"></i>50% 미만</span></div></div>
   <div class="bars" id="bars"></div>
   <div id="groups"></div>
 </section>
@@ -161,7 +161,7 @@ function prog(ci){var r=rows(ci),a=r.filter(function(it){return st[it.id]}).leng
 document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(!b)return;var s=b.parentNode,ci=+s.dataset.c;
  [].forEach.call(s.children,function(x){x.classList.remove('on')});b.classList.add('on');st[s.dataset.id]=b.dataset.v;
  if(prog(ci)){var cur=s.closest('details'),nx=cur.nextElementSibling;if(nx&&nx.tagName==='DETAILS'&&!nx.open){cur.open=false;nx.open=true;nx.scrollIntoView({behavior:'smooth',block:'start'})}}});
-function col(p){return p>=80?'#2a8a68':p>=50?'#f59e0b':'#dc2626'}
+function col(p){return p>=80?'var(--g500)':p>=50?'var(--warn)':'var(--bad)'}
 function short(c){return c.split('·')[0]}
 function result(){var T={y:0,n:0,u:0},S=[];
  D.cat.forEach(function(c,ci){var r=rows(ci);if(!r.length)return;var o={ci:ci,c:c,y:0,n:0,u:0,miss:[]};
@@ -185,7 +185,7 @@ document.addEventListener('click',function(e){var g=e.target.closest('[data-g]')
 $('go').addEventListener('click',build);$('n').addEventListener('keydown',function(e){if(e.key==='Enter')build()});$('chk').addEventListener('click',result);
 })();
 </script>
-<div class="band"><div><b>우리 사업장은 어디부터 해야 할까요?</b><p>상황을 남겨 주시면 영업일 기준 <b>1일 이내 회신</b>을 원칙으로 합니다. 첫 상담 전화·자료 안내·간단한 현장 질문 답변은 <b>무료</b>입니다.</p></div>
+<div class="band cta"><div><b>우리 사업장은 어디부터 해야 할까요?</b><p>상황을 남겨 주시면 영업일 기준 <b>1일 이내 회신</b>을 원칙으로 합니다. 첫 상담 전화·자료 안내·간단한 현장 질문 답변은 <b>무료</b>입니다.</p></div>
 <div class="b"><a class="p" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a><a href="tel:0502-1944-9499">☎ 0502-1944-9499</a></div></div>
 </main>
 <div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab" href="/#check"><i>🧭</i><span>1분 자가진단</span></a><a class="fab" href="/tools/documents.html" aria-current="page"><i>📋</i><span>비치서류 점검</span></a><a class="fab" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a></div>

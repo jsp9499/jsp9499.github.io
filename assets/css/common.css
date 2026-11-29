@@ -47,3 +47,16 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
 .other-tools a { color:var(--g700); font-weight:700; }
 @media(max-width:680px) { .tool-cards,.other-tools .tool-cards { grid-template-columns:1fr; } }
 @media print { .other-tools { display:none!important; } }
+
+/* Reserve space for shortcuts outside the reading column. */
+.tools-page .fabs { display:none; }
+@media screen and (min-width:721px) {
+  body:has(.fabs):not(.tools-page) { padding-right:124px; }
+  .fabs { right:6px; bottom:12px; gap:6px; }
+  .fabs .fab { box-sizing:border-box; max-width:112px; padding:7px 9px; font-size:12px; gap:4px; }
+  body:has(.fabs):not(.tools-page) .gf { padding-bottom:54px; }
+}
+@media screen and (max-width:720px) {
+  body:has(.fabs):not(.tools-page) { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
+  body.tools-page { padding-bottom:0; }
+}

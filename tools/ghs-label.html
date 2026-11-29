@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y4AZRcG6o9tUthIB6+CwrvBRKfvpiRFBiKbVjXDDP6U=' 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y4AZRcG6o9tUthIB6+CwrvBRKfvpiRFBiKbVjXDDP6U=' 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MSDS 경고표지 만들기 — 설치 없이 바로 인쇄 (무료) | 컨설턴트 박준서</title>
 <meta name="description" content="고시 원문 문구를 체크해서 고르거나 MSDS 2번 항목을 붙여 넣으면 그림문자·신호어·유해위험문구·예방조치문구가 채워지는 무료 경고표지 만들기. 용기 용량별 표지 크기 확인, 자르는 선까지 A4로 바로 인쇄. 입력 내용은 서버로 보내지 않습니다.">
@@ -230,7 +230,7 @@ details.fold{margin-top:10px;border:1px solid #dfe9e2;border-radius:10px;padding
 @media(max-width:720px){.fabs{left:0;right:0;bottom:0;flex-direction:row;gap:0;background:#fff;border-top:1px solid #dbe4df;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .fabs .fab,.fabs .fab:first-child{flex:1;flex-direction:column;gap:2px;background:none;color:#0f3b2c;box-shadow:none;padding:6px 2px;font-size:11px;border-radius:10px;text-align:center}.fabs .fab i{font-size:20px}body{padding-bottom:72px}}
 .fabs .fab[aria-current]{box-shadow:0 0 0 3px #c8e86b}@media(max-width:720px){.fabs .fab[aria-current]{background:#e8f4d6;box-shadow:none}}@media print{.fabs{display:none}}</style><link rel="stylesheet" href="/assets/css/common.css">
-</head><body>
+</head><body class="tools-page">
 <header class="gh"><div class="gh-inner">
   <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
   <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/">홈</a>
