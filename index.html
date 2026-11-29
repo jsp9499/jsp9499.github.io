@@ -43,31 +43,6 @@ a{color:inherit;text-decoration:none}
 .sys{background:var(--g900);color:#cfe3d9;font-family:var(--mono);font-size:12px}
 .sys .wrap{display:flex;gap:18px;align-items:center;height:32px;overflow:hidden;white-space:nowrap}
 .sys .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;margin-right:6px;box-shadow:0 0 0 3px rgba(140,198,63,.25)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
-.mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--g700),var(--g500));display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:13px}
-.brand small{display:block;font-weight:500;font-size:11px;color:var(--mute);letter-spacing:0}
-nav{display:flex;gap:4px}
-nav a{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink2)}
-nav a:hover{background:var(--bg)}
-.cta{background:var(--g700);color:#fff!important;padding:9px 16px!important}
-.cta:hover{background:var(--g900)!important}
-@media(max-width:820px){nav a:not(.cta){display:none}}
-
-/* hero dashboard */
-.hero{padding:40px 0 24px}
-.hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.03em}
-.hero h1 em{font-style:normal;color:var(--g700);background:linear-gradient(transparent 62%,var(--lime2) 62%)}
-.hero p.lead{color:var(--ink2);margin-top:10px;max-width:640px}
-.hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
-.hero-img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
-@media(max-width:900px){.hero-top{grid-template-columns:1fr;gap:12px}.hero-img{max-width:480px;margin:0 auto}}
-.prof-in{display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:center}
-.prof-img{width:100%;height:auto;display:block}
-@media(max-width:760px){.prof-in{grid-template-columns:1fr}.prof-img{max-width:300px;margin:0 auto;order:-1}}
-.svh{display:flex;align-items:center;gap:12px}
-.svi{width:64px;height:64px;flex:0 0 64px}
 .cases{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.cases{grid-template-columns:1fr}}
 .case{display:flex;flex-direction:column;gap:10px;transition:.15s}
@@ -80,13 +55,6 @@ nav a:hover{background:var(--bg)}
 .case h4{font-size:15px;line-height:1.45}
 .case .sub b{color:var(--g700)}
 .more{display:flex;justify-content:center;margin-top:16px}
-.cols{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.cols{grid-template-columns:1fr}}
-.colc{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;transition:.15s}
-.colc:hover{border-color:var(--g500);transform:translateY(-2px)}
-.colc img{width:88px;height:88px;object-fit:contain;background:var(--bg);border-radius:12px}
-.colc h4{font-size:16px;line-height:1.45}
-.colc p{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.6}
 .grid{display:grid;gap:16px}
 .dash{grid-template-columns:1.35fr 1fr;margin-top:28px}
 @media(max-width:900px){.dash{grid-template-columns:1fr}}
@@ -128,51 +96,11 @@ nav a:hover{background:var(--bg)}
 .next{margin-top:14px;font-size:13px;background:var(--bg);border-radius:10px;padding:12px;width:100%}
 .next b{color:var(--g700)}
 
-/* kpis */
-.kpis{grid-template-columns:repeat(4,1fr);margin-top:16px}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi .lbl{font-size:12px;color:var(--mute)}
-.kpi .num{font-family:var(--mono);font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
-.kpi .num.txt{font-family:inherit;font-size:17px}
-
 /* sections */
 section{padding:44px 0}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sh h2{font-size:24px;letter-spacing:-.02em}
 .sh .code{font-family:var(--mono);font-size:12px;color:var(--g500)}
-.svc{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.svc{grid-template-columns:1fr}}
-.svc .card{display:flex;flex-direction:column;gap:8px;transition:.15s}
-.svc .card:hover{border-color:var(--g500);transform:translateY(-2px)}
-.svc .ic{font-family:var(--mono);font-size:12px;color:#fff;background:var(--g700);width:max-content;padding:3px 9px;border-radius:6px}
-.svc h4{font-size:17px}
-.svc p{font-size:14px;color:var(--ink2)}
-.svc .more{margin-top:auto;font-size:13px;font-weight:700;color:var(--g700)}
-.svc a.card{color:inherit;text-decoration:none}
-.svc ul{list-style:none;font-size:13px;color:var(--mute)}
-.svc li::before{content:"› ";color:var(--g500)}
-
-.posts{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.posts{grid-template-columns:1fr}}
-.post{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
-.post .cat{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink2);white-space:nowrap}
-.post h4{font-size:15px;line-height:1.45}
-.post .sub{margin-top:4px}
-
-.orgs{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.orgs{grid-template-columns:1fr}}
-.org h4{font-size:18px}
-.oh{display:flex;align-items:center;gap:10px}
-.oh img{height:30px;width:auto}
-.lg{display:inline-flex;align-items:center;gap:8px;color:inherit;font-size:15px}
-.lg img{height:20px;width:auto}
-.org .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.org .badges span{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:99px;color:var(--ink2)}
-.org dl{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;font-size:14px}
-.org dt{color:var(--mute)}
-.org dd{font-family:var(--mono)}
-.org dd.k{font-family:inherit}
-
 .band{background:var(--g900);color:#e6f1ec;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
 @media(max-width:900px){.band{grid-template-columns:1fr}}
 .band h2{font-size:26px;letter-spacing:-.02em;color:#fff}
@@ -183,68 +111,14 @@ section{padding:44px 0}
 .btn.s{border:1px solid #3c6b58;color:#e6f1ec}
 .btn:hover{filter:brightness(1.06)}
 
-.links{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.links{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.links{grid-template-columns:1fr}}
-.lk{display:flex;flex-direction:column;gap:4px;transition:.15s}
-.lk:hover{border-color:var(--g500);transform:translateY(-2px)}
-.lk b{font-size:15px;display:flex;justify-content:space-between;gap:6px}
-.lk b::after{content:"↗";color:var(--g500);font-family:var(--mono)}
-.lk span{font-size:13px;color:var(--mute)}
-.lk small{font-family:var(--mono);font-size:11px;color:var(--g500)}
-.prof .pf{display:flex;gap:14px;align-items:center}
-.prof .av{width:52px;height:52px;border-radius:50%;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:0 0 52px}
-.prof .pf b{display:block;font-size:18px}.prof .pf span{font-size:14px;color:var(--mute)}
-.prof .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-@media(max-width:560px){.prof .kp{grid-template-columns:1fr}}
-.prof .kp div{background:var(--lime2);border-radius:10px;padding:10px 12px}
-.prof .kp em{font-style:normal;display:block;font-family:var(--mono);font-size:22px;font-weight:800;color:var(--g700)}
-.prof .kp span{font-size:13px;color:var(--ink2)}
-.prof p{color:var(--ink2)}
-#about{padding:24px 0 0}
-footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;font-size:13px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer b{color:var(--ink2)}
 .note{font-size:12px;color:var(--mute);margin-top:10px}
 
-/* issue letter hero */
-.lt{padding:36px 0 18px}
-.lt .anc{position:absolute}
-.lt-in{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-@media(max-width:900px){.lt-in{grid-template-columns:1fr}}
-.lt-tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--g700);background:var(--lime2);padding:4px 10px;border-radius:99px}
-.lt h1,.lt .lt-h{font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.03em;margin-top:12px}
-.lt h1 em{font-style:normal;color:var(--g700);background:linear-gradient(transparent 62%,var(--lime2) 62%)}
-.lt .lead{color:var(--ink2);margin-top:10px;max-width:620px}
-.lt-new{display:block;margin-top:18px;background:var(--g900);color:#fff;border-radius:16px;padding:18px 20px;transition:.15s}
-.lt-new:hover{transform:translateY(-2px)}
-.lt-new .v{font-family:var(--mono);font-size:12px;color:var(--lime)}
-.lt-new b{display:block;font-size:19px;line-height:1.4;margin:4px 0 10px}
-.lt-new .chips{display:flex;flex-wrap:wrap;gap:6px}
-.lt-new .chips i{font-style:normal;font-size:12.5px;color:#cfe3d9;border:1px solid #3c6b58;padding:3px 9px;border-radius:99px}
-.lt-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.lt-btns .btn{padding:12px 20px}
-.lt-btns .btn.s{border:1px solid var(--g700);color:var(--g700);background:#fff}
-.lt-img{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(15,59,44,.08);max-height:420px;overflow:hidden;position:relative}
-.lt-img img{width:100%;height:auto;display:block;border-radius:8px}
-.lt-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff)}
-@media(max-width:900px){.lt-img{max-width:520px;max-height:300px}}
-/* self-check banner + popup */
-.chkbar{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--lime);border-left:6px solid var(--lime);border-radius:14px;padding:14px 18px;margin-top:8px;transition:.15s}
-.chkbar:hover{background:#f6fbf0}
-.chkbar .ico{font-size:26px}
-.chkbar b{display:block;font-size:16px}
-.chkbar small{display:block;font-size:13px;color:var(--mute)}
-.chkbar .go{background:var(--g700);color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:10px;white-space:nowrap}
-@media(max-width:620px){.chkbar{grid-template-columns:auto 1fr}.chkbar .go{grid-column:1/-1;text-align:center}}
 #checkDlg{margin:auto;border:0;border-radius:18px;padding:22px;width:min(1040px,calc(100% - 24px));max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink)}
 #checkDlg::backdrop{background:rgba(10,30,22,.55)}
 .dlg-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
 .dlg-h h2{font-size:clamp(20px,2.6vw,26px);line-height:1.3;letter-spacing:-.02em;margin:8px 0 4px}
 .dlg-h h2 em{font-style:normal;color:var(--g700)}
 .dlg-h .x{font:inherit;font-size:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;flex:0 0 38px}
-.chkfab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--g700);color:#fff;font-weight:700;font-size:14px;padding:12px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(15,59,44,.3)}
-.chkfab:hover{background:var(--g900)}
 .fabs{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .fab{display:flex;align-items:center;gap:8px;background:var(--g700);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(15,59,44,.3)}
 .fab:hover{background:var(--g900)}.fab i{font-style:normal}
@@ -264,6 +138,18 @@ footer b{color:var(--ink2)}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
 .hero-btns .btn.s{background:transparent;border:1px solid #6f9b87;color:#e6f1ec}
 @media(max-width:620px){.hero{padding:28px 20px;border-radius:14px}.hero-lead{font-size:15px}.hero-btns .btn{flex:1 1 100%}}
+main [id] { scroll-margin-top:80px; }
+.byline { margin-bottom:16px; color:#e6f1ec; }
+.tool-cards,.resource-list,.service-list { margin:16px 0; }
+.more-link { display:inline-block; color:var(--g700); font-weight:700; }
+.issue-row,.resource-list,.service-list { display:grid; gap:12px; }
+.issue-row { grid-template-columns:auto 1fr auto auto; align-items:center; background:white; border:1px solid var(--line); padding:18px; border-radius:14px; }
+.issue-row strong,.issue-row small { display:block; }
+.resource-list { grid-template-columns:repeat(3,1fr); }
+.service-list { grid-template-columns:repeat(6,1fr); margin-bottom:28px; }
+.service-list a { display:grid; justify-items:center; align-content:start; text-align:center; gap:6px; font-weight:700; }
+@media(max-width:800px) { .issue-row { grid-template-columns:1fr; } .resource-list,.service-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .resource-list { grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/css/common.css">
 </head>
@@ -297,7 +183,6 @@ footer b{color:var(--ink2)}
 
 <main class="wrap">
 
-<!-- HERO -->
 <section class="hero" id="top">
   <span class="hero-tag">제조업 사업주 · 안전담당자를 위한 안전보건 컨설팅</span>
   <h1>위험성평가·중대재해 대응,<br><em>서류가 아니라 현장이 바뀌게</em> 돕습니다</h1>
@@ -308,38 +193,57 @@ footer b{color:var(--ink2)}
     <li>안전보건공단 안전보건관리체계 컨설팅기관</li>
     <li>위험성평가 <b>300+</b> 사업장 수행</li>
   </ul>
+  <p class="byline" id="about">컨설턴트 박준서 · 산업안전기사 · 인간공학기사 · 산업위생관리기사 · ISO 45001 심사원 · 현장·컨설팅 경력 9년</p>
   <div class="hero-btns">
-    <a class="btn p" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">무료로 질문 남기기</a>
-    <a class="btn s" href="#service">서비스 살펴보기</a>
+    <a class="btn p" href="#tools">무료 도구 바로 쓰기 →</a>
+    <a class="btn s" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a>
     <a class="btn s" href="tel:0502-1944-9499">☎ 0502-1944-9499</a>
   </div>
 </section>
 
-<!-- ISSUE LETTER -->
-<section class="lt" id="letter"><span id="subscribe"></span><span id="check" class="anc"></span>
-  <div class="lt-in">
-    <div>
-      <span class="lt-tag">WEEKLY · 산업안전 이슈레터 · 누구나 무료 공개</span>
-      <h2 class="lt-h">바뀌는 법, 늘어나는 감독,<br><em>우리 사업장은 뭘 해야 할까요?</em></h2>
-      <p class="lead">매주 법령·감독·재해 동향을 정리하고, 사업장에서 바로 확인할 체크리스트까지 담습니다. 지금은 신청 없이 누구나 전체를 볼 수 있습니다.</p>
-      <a class="lt-new" href="/letter/vol03.html"><span class="v">최신 호 · VOL.03 · 2026년 11월 3주</span><b>한파 대책기간 시작 — 옥외작업 집중점검 200곳 → 600곳</b>
-        <span class="chips"><i>위험성평가 지침 확인</i><i>식품 제조업 감독 92건 적발</i><i>인양물 낙하 사망 3건</i><i>체크리스트 8</i></span></a>
-      <div class="lt-btns"><a class="btn p" href="/letter/vol03.html">이번 호 전체 보기 →</a><a class="btn s" href="/letter/">지난 호 모두 보기</a><a class="btn s" href="/letter/pdf/safety-issue-vol03.pdf" download>📥 전문 PDF 내려받기</a></div>
-    </div>
-    <a class="lt-img" href="/letter/vol03.html"><img src="/letter/vol03.jpg" width="760" height="666" alt="안전보건 이슈레터 Vol.03 첫 쪽 — 한파 대책기간 옥외작업 집중점검 확대" fetchpriority="high"></a>
-  </div>
-</section>
-<!-- SELF-CHECK BANNER -->
-<a class="chkbar" href="#check" data-open-check><span class="ico">🧭</span><span><b>우리 사업장 안전보건관리체계, 몇 % 갖춰져 있을까요?</b><small>7대 핵심요소 1분 자가진단 — 고르기만 하면 결과가 바로 나옵니다</small></span><span class="go">자가진단 하기 →</span></a>
+<section id="tools"><h2 id="check">무료 실무 도구</h2>
+<div class="tool-cards">
+<!-- TOOL: risk-check 게시 때 맨 앞 큰 카드 -->
+<article class="tcard big">
+  <span class="badge">TOOL 01</span>
+  <h2>MSDS 경고표지 만들기</h2>
+  <p>MSDS PDF → 용기 경고표지·소분 라벨·관리요령</p>
+  <a class="btn-run" href="/tools/ghs-label.html" aria-label="MSDS 경고표지 만들기 바로 쓰기">바로 쓰기 →</a>
+</article>
+<article class="tcard big">
+  <span class="badge">TOOL 02</span>
+  <h2>비치서류 자가점검</h2>
+  <p>29개 서류 체크 → 서류 지도·빠진 서류</p>
+  <a class="btn-run" href="/tools/documents.html" aria-label="비치서류 자가점검 바로 쓰기">바로 쓰기 →</a>
+</article>
+<article class="tcard">
+  <span class="badge">TOOL 03</span>
+  <h2>우리 회사 의무 확인</h2>
+  <p>상시근로자 수 → 선임·교육·위험성평가 의무</p>
+  <a class="btn-run" href="/tools/duties.html" aria-label="우리 회사 의무 확인 바로 쓰기">바로 쓰기 →</a>
+</article>
+<article class="tcard">
+  <span class="badge">TOOL 04</span>
+  <h2>1분 자가진단</h2>
+  <p>7대 요소 질문 → 관리체계 점수</p>
+  <small>약 1분</small>
+  <a class="btn-run" href="/#check" aria-label="1분 자가진단 바로 쓰기">바로 쓰기 →</a>
+</article>
+</div>
+<a class="more-link" href="/tools/">도구 모두 보기 →</a></section>
 
-<div class="grid kpis">
-    <div class="card kpi"><div class="lbl">다루는 분야</div><div class="num txt">위험성평가 · 중처법</div></div>
-    <div class="card kpi"><div class="lbl">이슈레터</div><div class="num txt">매주 무료 공개</div></div>
-    <div class="card kpi"><div class="lbl">근거 자료</div><div class="num txt">법제처 · 노동부 · 공단</div></div>
-    <div class="card kpi"><div class="lbl">상담 지역</div><div class="num txt"><span style="white-space:nowrap">서울·경기·충청</span> <span style="white-space:nowrap">· 전국</span></div></div>
-  </div>
-  
-<!-- CASES -->
+<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><a href="/letter/vol03.html"><small>Vol.03 · 2026년 11월 3주</small><strong>한파 대책기간 시작 — 옥외작업 집중점검 200곳 → 600곳</strong></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol03.pdf" download>📥 전문 PDF</a><a href="/letter/">지난 호 모두 보기 →</a></div></section>
+
+<section id="posts"><h2>무료 자료 · 서식 내려받기</h2>
+<div class="resource-list" id="links">
+  <a class="btn-dl" href="/ref/risk-assessment-fines.html">위험성평가 과태료 ⬇</a>
+  <a class="btn-dl" href="/ref/cold-stress-checklist.html">한파 체크리스트 ⬇</a>
+  <a class="btn-dl" href="/ref/safety-system-docs.html">안전보건관리체계 서류철 13종 ⬇</a>
+  <a class="btn-dl" href="/ref/tbm-meeting-log.html">TBM 회의록 양식 ⬇</a>
+  <a class="btn-dl" href="/ref/risk-assessment-training.html">위험성평가 교육자료 ⬇</a>
+  <a class="btn-dl" href="/ref/supervisor-forms.html">관리감독자 양식 ⬇</a>
+</div><a class="more-link" id="column" href="/ref/">자료실 전체 보기 →</a></section>
+
 <section id="cases">
   <div class="sh"><h2>현장에서 이렇게 바꿨습니다</h2></div>
   <p class="sub" style="margin:-8px 0 16px">제조 현장을 직접 점검하며 찍은 위험과 개선 전·후 사진입니다. 사업장 이름과 지역은 밝히지 않습니다.</p>
@@ -351,93 +255,16 @@ footer b{color:var(--ink2)}
   <div class="more"><a class="btn" style="border:1px solid var(--g700);color:var(--g700);padding:12px 24px;background:#fff" href="/case/">개선 사례 17건 모두 보기 →</a></div>
 </section>
 
-<!-- SERVICES -->
-<section id="service">
-  <div class="sh"><h2>무엇을 도와드리나요</h2></div>
-  <div class="grid svc">
-    <a class="card" href="/service/safety-system.html"><div class="svh"><img class="svi" src="/assets/img/svc-system.webp" width="64" height="64" alt="안전보건관리체계 아이콘" loading="lazy"><span class="ic">01 · SYSTEM</span></div><h4>안전보건관리체계 구축</h4><p>중대재해처벌법 대응을 위한 체계 진단부터 문서·이행 점검까지.</p><ul><li>현황 진단과 개선 계획</li><li>절차서·점검표 정비</li></ul><span class="more">자세히 보기 →</span></a>
-    <a class="card" href="/service/risk-assessment.html"><div class="svh"><img class="svi" src="/assets/img/svc-risk.webp" width="64" height="64" alt="위험성평가 아이콘" loading="lazy"><span class="ic">02 · RISK</span></div><h4>위험성평가</h4><p>최초·정기·수시 평가를 사업장 공정에 맞춰 함께 진행합니다.</p><ul><li>유해·위험요인 파악</li><li>감소대책과 기록 관리</li></ul><span class="more">자세히 보기 →</span></a>
-    <a class="card" href="/service/safety-agency.html"><div class="svh"><img class="svi" src="/assets/img/svc-agency.webp" width="64" height="64" alt="안전관리 위탁 아이콘" loading="lazy"><span class="ic">03 · AGENCY</span></div><h4>안전관리 업무 위탁</h4><p>고용노동부 지정 안전관리전문기관의 안전관리자 위탁.</p><ul><li>안전관리자 위탁</li><li>안전보건관리담당자 위탁</li></ul><span class="more">자세히 보기 →</span></a>
-    <a class="card" href="/service/hazard-prevention-plan.html"><div class="svh"><img class="svi" src="/assets/img/svc-plan.webp" width="64" height="64" alt="유해위험방지계획서 아이콘" loading="lazy"><span class="ic">04 · PLAN</span></div><h4>유해위험방지계획서 · 자율안전확인</h4><p>계획서 작성과 신고 업무를 지원합니다.</p><ul><li>유해위험방지계획서</li><li>자율안전확인신고</li></ul><span class="more">자세히 보기 →</span></a>
-    <a class="card" href="/service/ergonomics.html"><div class="svh"><img class="svi" src="/assets/img/svc-ergo.webp" width="64" height="64" alt="근골격계 유해요인조사 아이콘" loading="lazy"><span class="ic">05 · ERGO</span></div><h4>근골격계 유해요인조사</h4><p>반복·중량물 작업의 부담요인을 조사하고 개선안을 제시합니다.</p><ul><li>유해요인 기본조사</li><li>개선 우선순위</li></ul><span class="more">자세히 보기 →</span></a>
-    <a class="card" href="/service/safety-education.html"><div class="svh"><img class="svi" src="/assets/img/svc-edu.webp" width="64" height="64" alt="안전보건교육 아이콘" loading="lazy"><span class="ic">06 · EDU</span></div><h4>안전보건교육</h4><p>근로자안전보건교육기관의 관리감독자·근로자 교육.</p><ul><li>관리감독자 교육</li><li>교육 컨설팅</li></ul><span class="more">자세히 보기 →</span></a>
-  </div>
-  <div class="more"><a class="btn" style="border:1px solid var(--g700);color:var(--g700);padding:12px 24px;background:#fff" href="/service/">상황별 서비스 안내 보기 →</a></div>
-</section>
-
-<!-- PROFILE -->
-<section id="about">
-  <div class="card prof">
-<div class="prof-in"><div>
-    <div class="pf"><div class="av">박</div><div><b>컨설턴트 박준서</b><span>한국산업안전보건기술원 · 코리아세이프티(주)<br>산업안전기사 · 인간공학기사 · 산업위생관리기사 · ISO 45001 심사원</span></div></div>
-    <div class="kp"><div><em>300+</em><span>위험성평가 수행 사업장</span></div><div><em>9년</em><span>현장·컨설팅 경력</span></div><div><em>건설·병원·제조</em><span>직접 겪어 본 현장</span></div></div>
-    <p>건설현장에서 안전 실무를 시작해 병원을 거쳐, 2020년부터 고용노동부 지정 안전관리전문기관에서 제조업 사업장의 위험성평가와 안전보건관리체계 구축을 돕고 있습니다. 현장을 직접 겪어 본 사람의 눈으로, 서류가 아니라 현장이 바뀌는 평가를 합니다.</p>
-</div><img class="prof-img" src="/assets/img/consultant.webp" width="800" height="667" alt="컨설턴트가 돋보기로 기계 주변 위험요인을 살피고 현장 관리자가 함께 기록하는 일러스트" loading="lazy"></div>
-  </div>
-</section>
-
-<!-- ORGS -->
-<section id="orgs">
-  <div class="sh"><h2>함께하는 기관</h2></div>
-  <div class="grid orgs">
-    <div class="card org">
-      <h4 class="oh"><img src="/assets/kist-logo.png" alt="" width="39" height="30">한국산업안전보건기술원</h4>
-      <div class="badges"><span>고용노동부 지정 안전관리전문기관 <b style="color:var(--g700)">2025·2026 2년 연속 S등급</b></span><span>근로자안전보건교육기관</span><span>안전보건공단 사업 수행기관</span></div>
-      <dl><dt>전화</dt><dd>031-8002-4117</dd><dt>팩스</dt><dd>031-234-3649</dd><dt>주소</dt><dd class="k">경기도 수원시 권선구 곡반정로 147 영성빌딩 2층</dd></dl>
-    </div>
-    <div class="card org">
-      <h4 class="oh"><img src="/assets/ks-logo.png" alt="" width="56" height="30">코리아세이프티(주)</h4>
-      <div class="badges"><span>고용노동부 지정 안전관리전문기관</span><span>안전보건공단 안전보건관리체계 컨설팅기관</span></div>
-      <dl><dt>전화</dt><dd>031-225-2280</dd><dt>팩스</dt><dd>031-225-2281</dd><dt>주소</dt><dd class="k">경기도 수원시 권선구 동수원로146번길 233-15, 2층</dd></dl>
-    </div>
-  </div>
-</section>
-
-<!-- COLUMNS -->
-<section id="column">
-  <div class="sh"><h2>컨설턴트 칼럼</h2></div>
-  <p class="sub" style="margin:-8px 0 16px">법령 해설이 아니라, 현장을 직접 다니며 느낀 것을 씁니다.</p>
-  <div class="grid cols">
-    <a class="card colc" href="/industry/manufacturing.html"><img src="/assets/img/consultant.webp" alt="" loading="lazy"><div><h4>제조업 안전관리, 현장에서 가장 자주 지적하는 위험 4가지는?</h4><p>사다리 아웃트리거, 기계 말림 덮개, 지게차 지정 운전원, 고소작업 보호구. 그리고 사업주가 가장 많이 놓치는 것 — 현장과의 소통.</p></div></a>
-    <a class="card colc" href="/column/risk-assessment-revision.html"><img src="/assets/img/svc-risk.webp" alt="" loading="lazy"><div><h4>위험성평가 과태료 신설, 규제 강화일까 기회일까?</h4><p>과태료 표를 뒤집으면 그대로 우리 사업장의 준비 목록이 됩니다. 기준이 분명해진 지금이 기회입니다.</p></div></a>
-  </div>
-  <div class="more"><a class="btn" style="border:1px solid var(--g700);color:var(--g700);padding:12px 24px;background:#fff" href="/column/">칼럼 모두 보기 →</a></div>
-</section>
-
-<!-- POSTS -->
-<section id="posts">
-  <div class="sh"><h2>자료·도구 · 최근 글</h2></div>
-  <div class="grid posts">
-    <a class="card post" href="/tools/duties.html"><span class="cat">실무도구 NEW</span><div><h4>상시근로자 수만 넣으면, 우리 사업장 안전보건 의무 한눈에 (제조업)</h4><p class="sub">선임·교육·위험성평가 과태료 시행일·중대재해처벌법 · 근거 조문 포함</p></div></a>
-    <a class="card post" href="/tools/ghs-label.html"><span class="cat">실무도구 NEW</span><div><h4>MSDS PDF만 올리면, 경고표지·작업공정별 관리요령 자동 작성 (무료)</h4><p class="sub">용기 경고표지·소분 라벨·보관 장소 표지 · 고시 원문 기준 · 파일은 내 PC 밖으로 안 나감</p></div></a>
-    <a class="card post" href="/industry/manufacturing.html"><span class="cat">업종별 안내</span><div><h4>제조업 안전관리, 현장에서 가장 자주 지적하는 위험 4가지는?</h4><p class="sub">사다리 · 기계 말림 · 지게차 · 고소작업 보호구 · 사업주가 놓치는 것</p></div></a>
-    <a class="card post" href="/ref/risk-assessment-fines.html"><span class="cat">법령·과태료</span><div><h4>위험성평가 안 하면 과태료 얼마? 2027년 시행 기준 정리</h4><p class="sub">자료 페이지 + PDF · 10문항 자가점검</p></div></a>
-    <a class="card post" href="/ref/tbm-meeting-log.html"><span class="cat">양식</span><div><h4>TBM 회의록 양식 무료 (2026 위험성평가 개정 반영)</h4><p class="sub">A4 1쪽 인쇄용 PDF</p></div></a>
-    <a class="card post" href="/ref/safety-health-manager.html"><span class="cat">선임·위탁</span><div><h4>안전보건관리담당자 선임 대상·자격·위탁·과태료 정리</h4><p class="sub">자료 페이지 + PDF · 사업주 체크리스트</p></div></a>
-    <a class="card post" href="/ref/safety-system-docs.html"><span class="cat">서류 양식</span><div><h4>안전보건관리체계 기본 서류철 2026 (양식 13종)</h4><p class="sub">자료 페이지 + PDF 24쪽 · 법적 근거·보존기간</p></div></a>
-    <a class="card post" href="/ref/risk-assessment-training.html"><span class="cat">교육자료</span><div><h4>위험성평가 교육자료 무료 — 근로자에게 무엇을 알려야 할까? (2026 개정 반영)</h4><p class="sub">자료 페이지 + PDF 23장 · 정기교육·TBM에 바로 사용</p></div></a>
-    <a class="card post" href="/ref/supervisor-forms.html"><span class="cat">서류 양식</span><div><h4>관리감독자 지정서·주간 작업 전 점검표·반기 평가표 양식 (2026)</h4><p class="sub">자료 페이지 + PDF · 지정 현황·교육 기록부 포함</p></div></a>
-    <a class="card post" href="/ref/risk-assessment-consulting.html"><span class="cat">서비스 소개</span><div><h4>위험성평가 컨설팅, 2027년 과태료·인정심사에 어떻게 대비할까?</h4><p class="sub">자료 페이지 + PDF 12장 · 과태료 대응표·인정심사 배점</p></div></a>
-    <a class="card post" href="/ref/cold-stress-checklist.html"><span class="cat">점검표</span><div><h4>한파 집중점검, 우리 사업장은 무엇을 준비해야 할까? (2026 겨울)</h4><p class="sub">자료 페이지 + PDF · 한랭질환 예방·휴게시설 점검표</p></div></a>
-    <a class="card post" href="/case/"><span class="cat">개선 사례</span><div><h4>개선 전·후 사례 17건 (사진·법령·지속 관리)</h4><p class="sub">연삭기·드릴·지게차·분전반·MSDS 등 · 계속 추가</p></div></a>
-  </div>
-  <div class="more"><a class="btn" style="border:1px solid var(--g700);color:var(--g700);padding:12px 24px;background:#fff" href="/ref/">자료·도구 모두 보기 →</a></div>
-</section>
-
-<!-- LINKS -->
-<section id="links">
-  <div class="sh"><h2>도움되는 사이트</h2></div>
-  <div class="grid links">
-    <a class="card lk" href="http://kist2017.com/" target="_blank" rel="noopener"><b><span class="lg"><img src="/assets/kist-logo.png" alt="" width="26" height="20">한국산업안전보건기술원</span></b><span>안전관리 위탁 · 컨설팅 · 교육 신청</span><small>kist2017.com</small></a>
-    <a class="card lk" href="https://www.moel.go.kr/" target="_blank" rel="noopener"><b>고용노동부</b><span>산업안전 정책 · 법령 개정 소식</span><small>moel.go.kr</small></a>
-    <a class="card lk" href="https://www.kosha.or.kr/" target="_blank" rel="noopener"><b>안전보건공단</b><span>안전보건 자료 · 지원 사업</span><small>kosha.or.kr</small></a>
-    <a class="card lk" href="https://kras.kosha.or.kr/" target="_blank" rel="noopener"><b>위험성평가 지원시스템 (KRAS)</b><span>온라인 위험성평가 작성 도구</span><small>kras.kosha.or.kr</small></a>
-    <a class="card lk" href="https://www.law.go.kr/" target="_blank" rel="noopener"><b>국가법령정보센터</b><span>산업안전보건법 · 중대재해처벌법 원문</span><small>law.go.kr</small></a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="consult">
+<section id="service"><h2>무엇을 도와드리나요</h2>
+<div class="service-list">
+  <a href="/service/safety-system.html"><img src="/assets/img/svc-system.webp" alt="" width="48" height="48" loading="lazy">안전보건관리체계 구축</a>
+  <a href="/service/risk-assessment.html"><img src="/assets/img/svc-risk.webp" alt="" width="48" height="48" loading="lazy">위험성평가</a>
+  <a href="/service/safety-agency.html"><img src="/assets/img/svc-agency.webp" alt="" width="48" height="48" loading="lazy">안전관리 업무 위탁</a>
+  <a href="/service/hazard-prevention-plan.html"><img src="/assets/img/svc-plan.webp" alt="" width="48" height="48" loading="lazy">유해위험방지계획서 · 자율안전확인</a>
+  <a href="/service/ergonomics.html"><img src="/assets/img/svc-ergo.webp" alt="" width="48" height="48" loading="lazy">근골격계 유해요인조사</a>
+  <a href="/service/safety-education.html"><img src="/assets/img/svc-edu.webp" alt="" width="48" height="48" loading="lazy">안전보건교육</a>
+</div>
+<div id="consult">
   <div class="band">
     <div>
       <h2>궁금한 점은 질문으로 남겨 주세요</h2>
@@ -449,8 +276,8 @@ footer b{color:var(--ink2)}
       <a class="btn s" href="tel:0502-1944-9499">☎ 전화 상담 0502-1944-9499</a>
     </div>
   </div>
+</div>
 </section>
-
 </main>
 
 <!-- SELF-CHECK POPUP -->
@@ -493,7 +320,7 @@ footer b{color:var(--ink2)}
 </div>
 
 
-<footer class="gf"><div class="gf-inner">
+<footer class="gf"><div class="gf-inner" id="orgs">
   <p>운영 컨설턴트 박준서 · 상담 <a href="tel:0502-1944-9499">0502-1944-9499</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a></p>
   <p>함께하는 기관 · 한국산업안전보건기술원 T 031-8002-4117 F 031-234-3649 · 코리아세이프티(주) T 031-225-2280 F 031-225-2281</p>
   <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#no-email-collect">이메일무단수집거부</a></p>
