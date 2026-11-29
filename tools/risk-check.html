@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Bf0EKedgFuXP2cgoS1Re5otRhHxpfF8BRMw0NAl6xG8='; style-src 'self' 'sha256-tFw1Q3swm78UuMGpA3KASSV4dg7BFyWqxoLY04RyfjA='; style-src-attr 'unsafe-hashes' 'sha256-6iMfixNZnFu49VCigzDmLvs6WVhghemJDrm+qROdUuo=' 'sha256-g3JdLG4AGBF2Dco/JPDrbKcJXqUyg08GNvfSPehNIxk=' 'sha256-xyfZyrjU0RE7mLhhX81xmb3hJQ1bQvuOgyJmoRQvHuM=' 'sha256-ZJjdj0m/rDBnEbWnjngYFJ5mQLLMUiG9MERDPTZfT3c=' 'sha256-8sFA1f62qgf5s76kmF7HsmMK/zlUSFtvTzIxhvWT8Wg=' 'sha256-1NkfmhNaD94k7thbpTCKG0dKnMcxprj9kdSKzKR6K/k=' 'sha256-AnyKVUschr5y1fNz8U9b/dm4l+VWPv4P8nk/Cx/L/nc=' 'sha256-OOM9YC+7BxlwmzS2L4dnDb1hYiedRvw6s/YRwKRhpFE='; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>위험성평가 자가점검·평가표 작성 | 무료 도구 | 컨설턴트 박준서</title>
+<meta name="description" content="위험성평가 실시 상태를 13개 항목으로 3분 만에 점검하고, 근거 조항이 붙은 위험성평가표를 화면에서 작성·집계·인쇄하세요. 입력한 내용은 내 PC 밖으로 나가지 않습니다.">
+<link rel="canonical" href="https://jsp9499.github.io/tools/risk-check.html">
+<link rel="stylesheet" href="/assets/css/common.css">
+<style>
+.rc{max-width:1120px;margin:0 auto;padding:16px 16px 40px}
+.rc .crumb{font-size:13px;color:var(--mute)}.rc .crumb a{color:var(--mute)}
+.rc .badge{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--g900);color:#fff;border-radius:6px;padding:2px 8px;margin:10px 0 4px}
+.rc h1{font-size:28px;margin:2px 0 4px;line-height:1.3}
+.rc .io{color:var(--ink2);margin:0}
+.rc .safe{display:inline-block;font-size:13px;background:var(--lime2);border-radius:8px;padding:4px 10px;margin:8px 0 0}
+.rc .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 10px}
+.rc .cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.rc .cards a:hover{border-color:var(--g500)}
+.rc .cards b{display:block;font-size:17px}.rc .cards span{font-size:13px;color:var(--mute)}
+.rc .cards em{font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--g700)}
+.rc .wf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.rc .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--g700);background:#fff;color:var(--g700);font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+.rc .btn.pri{background:var(--g700);color:#fff;min-height:52px}
+.rc .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.rc h2{font-size:21px;margin:0 0 4px}.rc h2 small{font-size:13px;color:var(--mute);font-weight:400}
+.rc .grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.rc .sec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rc .sec h3{font-size:16px;margin:0 0 4px;padding-left:8px;border-left:4px solid var(--g500)}
+.rc .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line)}
+.rc .item:first-of-type{border-top:0}
+.rc .q{flex:1;font-size:15px}.rc .q small{display:block;color:var(--mute);font-size:12px}
+.rc .yn{display:flex;gap:6px;flex-shrink:0}
+.rc .yn button{min-width:56px;min-height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.rc .yn .on.ok{background:var(--g500);border-color:var(--g500);color:#fff}
+.rc .yn .on.ng{background:var(--bad);border-color:var(--bad);color:#fff}
+.rc .side{position:sticky;top:76px}
+.rc .gauge{width:200px;height:110px;display:block;margin:0 auto}
+.rc .score{text-align:center;font-size:30px;font-weight:700;margin-top:-42px;font-family:ui-monospace,Consolas,monospace}
+.rc .grade{text-align:center;font-weight:700;margin:2px 0 10px}
+.rc .row{font-size:13px;margin:6px 0}.rc .row .t{display:flex;justify-content:space-between}
+.rc .track{height:9px;background:#e6ece9;border-radius:5px;overflow:hidden}.rc .fill{height:100%;width:0;background:var(--g500);transition:width .3s}
+.rc .cnt{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+.rc #fix ol{padding-left:20px;margin:6px 0 0}.rc #fix li{margin:6px 0}.rc #fix li b{color:var(--bad)}
+.rc .empty{color:var(--mute)}
+.rc .cta{background:var(--lime2);border-radius:14px;padding:18px;margin-top:18px}
+.rc .cta b{display:block;font-size:18px;margin-bottom:4px}.rc .cta .btn{margin:8px 8px 0 0}
+.rc .opts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px;background:#f6f9f7;border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:10px}
+.rc .opts input[type=number]{width:60px;font:inherit}
+.rc .opts .sp{flex:1}
+.rc .warn{font-size:12px;color:var(--mute);margin:6px 0 10px}
+.rc .cand{border:1px dashed var(--g500);border-radius:10px;padding:10px;margin-bottom:12px}
+.rc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rc .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.rc .chips button.on{background:var(--g700);color:#fff;border-color:var(--g700)}
+.rc .clist{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.rc .clist button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer;line-height:1.45}
+.rc .clist button:hover{border-color:var(--g500);background:#f6faf8}
+.rc .clist i{font-style:normal;color:var(--mute);font-size:12px}
+.rc .note{font-size:12px;color:var(--mute)}
+.sheet{overflow-x:auto;margin-bottom:14px}
+.sheet .ttl{text-align:center;font-size:20px;font-weight:700;letter-spacing:4px;margin:6px 0 8px}
+.sheet .ttl.s{font-size:15px;letter-spacing:0;text-align:left;margin:10px 0 4px}
+.sheet table{border-collapse:collapse;width:100%;min-width:960px;font-size:11.5px;table-layout:fixed;background:#fff}
+.sheet table.hd{table-layout:auto}.hd th{white-space:nowrap}
+.sheet th,.sheet td{border:1px solid #444;padding:3px 4px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere}
+.sheet th{background:#eef3f0;font-weight:600;text-align:center}
+.sheet .st th{background:#dfe9e3}
+.mt td{height:34px}
+.sheet .e{outline:none}.sheet .e:focus{background:#fffbe6}
+.sheet .il{display:inline-block;min-width:60px;border-bottom:1px solid #999}
+.sheet tr.ex td{color:#2c5a44;background:#f6faf8}
+.sheet tr.cur td{box-shadow:inset 0 0 0 9999px rgba(140,198,63,.12)}
+.sheet .c{text-align:center}
+.sheet .rt{text-align:center;cursor:pointer;user-select:none;font-weight:700;padding:1px 2px}
+.sheet .rt .w{display:flex;align-items:center;justify-content:center;gap:2px}
+.sheet .rt .v{min-width:14px}.sheet .rt .v:empty::after{content:'-';color:#bbb;font-weight:400}
+.sheet .rt .ar{display:flex;flex-direction:column;line-height:1}
+.sheet .rt .ar button{border:0;background:none;color:var(--g700);font-size:10px;padding:1px 2px;cursor:pointer}
+.sheet .rt .ar button:hover{color:var(--bad)}
+.sheet td.g-상,.sheet td.over{background:#fbd9cc!important;color:var(--bad)}
+.sheet td.g-중{background:#fdecc8!important;color:#9a6400}.sheet td.g-하{color:var(--g500)}
+.sheet .ck{cursor:pointer;white-space:nowrap;border-radius:4px;padding:0 2px}.sheet .ck:hover{background:#eef6e3}.sheet .ck.on{font-weight:700;color:var(--g700)}
+.sheet tr.nok td:first-child{background:var(--bad)!important;color:#fff;font-weight:700}
+.rc .rwarn{display:none;margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#fdeee7;border:1px solid #f1b9a3;color:var(--bad);font-size:14px}
+.rc .rwarn.on{display:block}.rc .rwarn ul{margin:4px 0 0;padding-left:18px}
+.sheet .foot{font-size:10.5px;color:#444;margin-top:4px}
+.sheet .help td{height:auto}
+.rc .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.rc .kpi{background:#f6f9f7;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.rc .kpi b{display:block;font-size:26px;font-family:ui-monospace,Consolas,monospace}.rc .kpi span{font-size:13px;color:var(--mute)}
+.rc .bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.rc .bars h4{margin:0 0 6px;font-size:15px}
+.rc .bl{display:grid;grid-template-columns:64px 1fr 36px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.rc .bl .track{height:14px}
+.rc .verdict{margin-top:14px;padding:12px;border-radius:10px;font-weight:700;text-align:center}
+.rc .others{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.rc .others a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-size:14px}
+.rc .others a em{display:block;font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--g700)}
+.rc .src{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.rc .grid,.rc .cards,.rc .bars{grid-template-columns:1fr}.rc .side{position:static}.rc .sum,.rc .others{grid-template-columns:1fr 1fr}.rc .clist{grid-template-columns:1fr}.rc h1{font-size:23px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+ .gh,.gf,.rc .crumb,.rc .badge,.rc .io,.rc .safe,.rc .cards,.rc .wf,.rc .cta,.rc .others,.rc .src,.rc .yn,.rc .tool,.rc .opts,.rc .warn,.rc .cand{display:none!important}
+ body{background:#fff}.rc .box{border:0;padding:0}
+ body:not(.pf) #form{display:none}
+ body.pf .rc>*:not(#form),body.pf #form>h2{display:none!important}
+ body.pf .sheet table{min-width:0;font-size:9.5px}
+ body.pf .pb{page-break-before:always}
+ .sheet .rt .ar,.rc .rwarn{display:none!important} .sheet .rt .v:empty::after{content:''}
+ .sheet tr.cur td{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="gh"><div class="gh-inner">
+  <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
+  <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/" aria-current="page">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a></nav>
+  <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a>
+  <a class="gh-tools" href="/tools/">무료 도구</a>
+  <details class="gh-mobile"><summary aria-label="전체 메뉴">☰</summary>
+    <nav aria-label="모바일 주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/" aria-current="page">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a>
+      <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a></nav>
+  </details>
+</div></header>
+
+<main class="rc">
+  <div class="crumb"><a href="/">홈</a> › <a href="/tools/">무료 도구</a> › 위험성평가 자가점검</div>
+  <div class="badge" id="toolno">TOOL 01</div>
+  <h1>위험성평가 자가점검 · 평가표 작성</h1>
+  <p class="io">13개 항목 누르기 → 점수·보완 방법 / 평가표 입력 → 개선 전·후 집계 · A4 인쇄</p>
+  <div class="safe">입력한 내용과 파일은 내 PC 밖으로 나가지 않습니다</div>
+
+  <div class="cards">
+    <a href="#chk"><em>① 3분</em><b>실시 상태 자가점검</b><span>적합·미흡 13개 → 점수와 보완 방법</span></a>
+    <a href="#form"><em>② 10분~</em><b>위험성평가표 작성</b><span>후보 문구 버튼 → 표 채우기 → 인쇄</span></a>
+    <a href="#sum"><em>③ 자동</em><b>개선 전·후 집계</b><span>입력한 표로 등급별 건수·잔여 위험 판정</span></a>
+  </div>
+  <div class="wf">작업 파일:
+    <button type="button" class="btn" id="save">내 PC에 저장 ⬇</button>
+    <button type="button" class="btn" id="loadb">불러오기</button>
+    <input type="file" id="loadf" accept=".json,application/json" hidden>
+    <span id="wfmsg">점검·평가표 입력 내용을 .json 파일로 저장했다가 다음에 이어서 쓸 수 있습니다.</span>
+  </div>
+
+  <section id="chk" class="box">
+    <h2>① 위험성평가 실시 상태 자가점검 <small>항목마다 적합 또는 미흡을 누르세요</small></h2>
+    <div class="grid">
+      <div id="list"></div>
+      <aside class="side">
+        <svg class="gauge" viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e6ece9" stroke-width="18" stroke-linecap="round"/>
+          <path id="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#2a8a68" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        </svg>
+        <div class="score" id="score">0점</div>
+        <div class="grade" id="grade">항목을 눌러 주세요</div>
+        <div id="bars"></div>
+        <div class="cnt" id="cnt"></div>
+        <div class="tool" style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn" id="reset" style="flex:1">다시 하기</button><button type="button" class="btn" id="cprint" style="flex:1">결과 인쇄</button></div>
+      </aside>
+    </div>
+    <div id="fix" class="sec"><h3>미흡 항목 보완 방법</h3><div id="fixbody" class="empty">미흡을 누른 항목이 여기에 모입니다.</div></div>
+  </section>
+
+  <section class="cta" id="cta1">
+    <b>이 결과로 상담받기</b>
+    미흡 항목이 3개 이상이라면 서류보다 현장부터 함께 보시죠. 엑셀 원본(자동 집계 포함)은 질문을 남기신 사업장에 보내 드립니다.
+    <div><a class="btn pri" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a><a class="btn" href="tel:050219449499">☎ 0502-1944-9499</a></div>
+  </section>
+
+  <section id="form" class="box">
+    <h2>② 위험성평가표 작성 <small>칸을 눌러 입력 · 등급 칸은 누를 때마다 바뀜</small></h2>
+    <div class="opts">
+      <span>위험성 결정</span>
+      <label><input type="radio" name="m" value="lmh" checked> 상·중·하</label>
+      <label><input type="radio" name="m" value="fs"> 가능성(5)×중대성(4)</label>
+      <label id="thrw" hidden>허용 기준 <input type="number" id="thr" min="1" max="20" value="8"> 점 이하 <span class="note">(예시값 · 사업장 기준으로 수정)</span></label>
+      <span>행 수</span><select id="rows"><option>5</option><option selected>8</option><option>12</option><option>20</option></select>
+      <label><input type="checkbox" id="ex" checked> 예시 3줄</label>
+      <span class="sp"></span>
+      <button type="button" class="btn pri" id="fprint">양식 인쇄 (A4 가로)</button>
+    </div>
+    <p class="warn">※ 등급은 ▲▼ 또는 칸을 눌러 바꿉니다. 허용 불가 등급은 빨간 바탕으로 표시됩니다. 방법·행 수·예시를 바꾸면 표 입력 내용이 지워집니다(먼저 작업 파일 저장). 예시 줄은 집계에서 빠집니다.</p>
+
+    <div class="cand">
+      <b>후보 문구 넣기</b> <span class="note">위험분류를 고르고 문구를 누르면, 선택한 줄(없으면 첫 빈 줄)에 들어갑니다. 현장에 맞게 고쳐 쓰세요. 근거 칸이 비면 직접 확인해 적습니다.</span>
+      <div class="chips" id="cats"></div>
+      <div class="clist" id="clist"><span class="note">위 분류를 누르면 후보가 나옵니다.</span></div>
+    </div>
+
+    <div class="sheet">
+      <div class="ttl">위 험 성 평 가 표</div>
+      <table class="hd">
+        <tr><th>사업장명</th><td class="e" colspan="3"></td><th>평가 구분</th><td colspan="3">□ 최초 &nbsp; □ 정기 &nbsp; □ 수시(사유: <span class="e il"></span>)</td><th rowspan="2">결재</th><td class="c">작성</td><td class="c">검토</td><td class="c">승인</td></tr>
+        <tr><th>대상 공정·작업</th><td class="e" colspan="3"></td><th>원·하청 평가</th><td colspan="3">□ 해당없음 &nbsp; □ 각각 &nbsp; □ 공동(협력사: <span class="e il"></span>)</td><td style="height:30px"></td><td></td><td></td></tr>
+        <tr><th>평가 실시일</th><td class="e">20&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.</td><th>작업 시작 예정일</th><td class="e">20&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.</td><th>근로자대표 참여</th><td colspan="3">□ 요구 없음 &nbsp; □ 참여(협의일: <span class="e il"></span>)</td><th>보존 만료일</th><td class="e" colspan="3">20&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;. 까지(3년)</td></tr>
+        <tr><th>허용 기준</th><td colspan="3" id="crit"></td><th>결과 공유</th><td colspan="7">□ TBM &nbsp; □ 안전보건교육 &nbsp; □ 게시 &nbsp; □ 문서·전자 &nbsp; □ 기타( <span class="e il"></span> ) &nbsp;/&nbsp; 신규·작업변경자 작업 전 공유 □</td></tr>
+      </table>
+      <table class="mt" id="mt"></table>
+      <div class="rwarn" id="rwarn"></div>
+      <div class="foot">근거: 산업안전보건법 제36조, 같은 법 시행규칙 제37조~제37조의4, 「사업장 위험성평가에 관한 지침」(고용노동부고시 제2026-73호) · 기록은 개선대책 수립 완료 다음 날부터 3년 보존 · 양식 제공: 컨설턴트 박준서(jsp9499.github.io)</div>
+    </div>
+
+    <div class="sheet pb">
+      <div class="ttl s">위험성평가 단계별 근로자 참여 기록</div>
+      <table class="mt">
+        <tr><th style="width:15%">참여 단계</th><th style="width:11%">일시</th><th style="width:20%">참여 방식</th><th>소속(원청/협력사)</th><th>직위·담당 작업</th><th>성명</th><th style="width:10%">서명</th></tr>
+        <tbody id="pt"></tbody>
+      </table>
+      <div class="ttl s">작성 도움말</div>
+      <table class="help" id="help"></table>
+    </div>
+  </section>
+
+  <section id="sum" class="box">
+    <h2>③ 개선 전·후 집계 <small>②의 표를 입력하는 대로 바뀝니다 (예시 줄 제외)</small></h2>
+    <div class="sum">
+      <div class="kpi"><b id="k1">0</b><span>평가한 위험요인</span></div>
+      <div class="kpi"><b id="k2">0</b><span>개선 전 허용 불가</span></div>
+      <div class="kpi"><b id="k3">0/0</b><span>감소대책 완료(완료일 기재)</span></div>
+      <div class="kpi"><b id="k4">0</b><span>개선 후 허용 불가 잔여</span></div>
+    </div>
+    <div class="bars"><div><h4>개선 전</h4><div id="bb"></div></div><div><h4>개선 후</h4><div id="ba"></div></div></div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section class="cta" id="cta2">
+    <b>이 결과로 상담받기</b>
+    개선 후에도 허용 불가 위험이 남았거나, 감소대책을 어떻게 세울지 막막하다면 질문을 남겨 주세요. 현장 순회점검부터 함께합니다.
+    <div><a class="btn pri" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a><a class="btn" href="tel:050219449499">☎ 0502-1944-9499</a></div>
+  </section>
+
+  <p class="src">※ 「사업장 위험성평가에 관한 지침」(고용노동부고시 제2026-73호, 2026. 11. 4. 시행)과 산업안전보건법 제36조·시행규칙 제37조~제37조의4를 바탕으로 정리한 참고 도구이며 법적 판단을 대신하지 않습니다. 근거 조항은 법제처 원문 대조(2026-11-27). 후보 문구는 컨설팅 현장 자료를 공개용으로 줄여 쓴 예시입니다.</p>
+
+  <h2 style="font-size:18px;margin-top:26px">다른 무료 도구</h2>
+  <div class="others">
+    <a href="/tools/ghs-label.html"><em>TOOL 02</em>MSDS 경고표지 만들기</a>
+    <a href="/tools/documents.html"><em>TOOL 03</em>비치서류 자가점검</a>
+    <a href="/tools/duties.html"><em>TOOL 04</em>우리 회사 의무 확인</a>
+    <a href="/#check"><em>TOOL 05</em>1분 자가진단</a>
+  </div>
+</main>
+
+<footer class="gf"><div class="gf-inner">
+  <p>운영 컨설턴트 박준서 · 상담 <a href="tel:0502-1944-9499">0502-1944-9499</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a></p>
+  <p>함께하는 기관 · 한국산업안전보건기술원 T 031-8002-4117 F 031-234-3649 · 코리아세이프티(주) T 031-225-2280 F 031-225-2281</p>
+  <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#no-email-collect">이메일무단수집거부</a></p>
+  <p>© 2026 컨설턴트 박준서</p>
+</div></footer>
+
+<script>
+(function(){
+var CAND=[["기계적 요인","끼임·말림",[["프레스 성형","소재를 바로잡다가 하강하는 금형에 손이 끼임","기종에 맞는 방호장치를 설치하고 정지 기능 연동","작업 전 방호장치 작동을 확인하고 이상 시 가동 중지","안전보건규칙 제103조"],["동력 전달부 주변 작업","노출된 구동 벨트와 풀리 사이로 소매가 말려 들어감","벨트와 풀리의 접촉 가능 부위를 고정 덮개로 차단","가동 전 덮개의 고정 상태와 체결부 풀림 여부 확인","안전보건규칙 제87조"]]],["기계적 요인","절단·베임",[["판재 전단","판재 위치를 잡다가 움직이는 절단날에 손이 베임","절단날 위험 구역에 손이 닿지 않도록 방호장치 설치","작업 전 방호장치가 빠지거나 손상된 곳이 없는지 확인","안전보건규칙 제103조"],["절단품 분류","절단면에 남은 날카로운 버를 집다가 손가락을 베임","버 제거 공정을 마련하고 전용 지그로 부품 고정","설비가 정지된 상태에서 부품 취급 시 베임 방지 장갑 착용",""]]],["기계적 요인","부딪힘",[["지게차 자재 운반","교차 통로에서 보행자가 지게차나 운반 화물에 부딪힘","방호울과 출입문으로 보행로와 차량 이동로 분리","위험구역 출입을 제한하고 필요한 경우 유도자 배치","안전보건규칙 제172조"],["지게차 주차","운전석에서 내린 뒤 장비가 움직여 근로자와 부딪힘","포크를 지면에 내리고 주차브레이크를 확실히 체결","자리에서 일어나기 전 시동을 끄고 시동키 분리","안전보건규칙 제99조"]]],["전기적 요인","충전부 접촉 감전",[["배전반 주변 작업","덮개가 없는 배전반 단자에 손이 닿아 감전됨","충전 단자에 절연 덮개를 씌워 손이 닿지 않게 함","배전반 문을 닫아 관리하고 관계자 외 접근을 제한","안전보건규칙 제301조"],["설비 전원단자 주변 청소","천이나 손이 노출된 충전 연결부에 닿아 감전됨","단자함을 밀폐하거나 충전부에 고정 절연 커버 설치","청소 전에 전원 차단 상태를 확인하고 작업에 착수","안전보건규칙 제301조"]]],["전기적 요인","누전 감전",[["접지형 이동 공구 사용","접지선이 끊어진 공구 외함에 손을 대다가 감전됨","접지 연속성을 확보하고 손상된 접지형 플러그 교체","작업 전 플러그 접지극과 케이블 손상 여부 확인","안전보건규칙 제302조"],["습윤 장소에서 이동 공구 사용","물기 있는 바닥에서 누전된 이동 공구에 닿아 감전됨","해당 전로에 정격에 맞는 감전방지용 누전차단기 설치","사용 전 차단기 시험 기능과 공구 절연 손상 확인","안전보건규칙 제304조"]]],["전기적 요인","아크 화상",[["배전반 정비","전원이 남은 단자 사이에 공구가 닿아 아크 화상","전원 차단점을 확보하고 인접 충전부에 절연 차폐 설치","잠금·표지 후 무전압을 확인하고 적합한 보호구 착용",""],["전원 플러그 점검","손상된 접점이 단락되며 아크가 튀어 손에 화상","손상된 플러그와 소켓을 정격에 맞는 제품으로 교체","발열·그을림을 발견하면 사용을 중지하고 정비 의뢰",""]]],["화학적 요인","유기용제 증기 흡입",[["부품 탈지 세척","개방형 세척조에서 퍼진 용제 증기를 들이마심","세척조를 밀폐형으로 바꾸거나 발생원 가까이 포집","미사용 때 뚜껑을 닫고 물질안전보건자료로 보호구 확인",""],["도료 혼합","용제형 도료를 저을 때 증기가 호흡 구역으로 퍼짐","밀폐형 혼합기를 쓰고 투입구 가까이에 배기 후드 설치","환기 작동을 확인한 뒤 작업하고 용기는 사용 후 밀폐",""]]],["화학적 요인","분진·흄 흡입",[["금속 부품 연삭","마른 연삭에서 생긴 미세 금속분진을 들이마심","숫돌 작업점 가까이에 적합한 집진 후드를 설치","집진기 상태를 점검하고 분진에 맞는 호흡보호구 착용",""],["금속 부품 용접","접합부에서 발생한 용접 흄이 얼굴 쪽으로 올라옴","흄이 호흡 구역을 지나기 전에 포집 후드를 배치","작업 전 포집 상태를 확인하고 적합한 호흡보호구 착용",""]]],["화학적 요인","부식성 물질 접촉",[["표면처리 약품 이송","산성 약품을 옮겨 담다가 액체가 눈이나 피부에 튐","내화학성 밀폐 이송설비와 비산 방지 가림판 설치","약품에 맞는 보안경·안면보호구와 내화학 장갑 착용",""],["알칼리 세척액 보충","주입 중 넘친 알칼리 세척액에 닿아 피부가 손상됨","보충 탱크에 액위 감지와 과충전 방지 장치 설치","보충 전 액위를 확인하고 비상세척설비 위치 숙지",""]]],["생물학적 요인","오염수 접촉",[["폐수 스크린 청소","스크린에 묻은 오염수가 튀어 눈이나 상처에 닿음","외부에서 꺼내 세척할 수 있는 거치대와 비산막 설치","방수 장갑과 보안경을 착용하고 작업 직후 손 씻기",""],["폐수 배관 외부 정비","배관 연결부의 잔류 오염수가 작업자의 피부에 묻음","배관을 격리하고 잔류수를 닫힌 수거통에 배출","상처를 덮고 방수 장갑을 착용한 뒤 오염 장비 세척",""]]],["생물학적 요인","미생물 에어로졸 흡입",[["절삭유 탱크 청소","오염된 절삭유를 세척하는 중 미세 물방울을 들이마심","고압 분사 대신 저압 세척과 비산 차단 설비 사용","절삭유의 상태와 교체 기록을 확인하고 피부 접촉 방지",""],["폐수 설비 외부 세척","오염된 설비에 물을 뿌릴 때 미세 물방울을 흡입함","세척 구획에 가림막을 설치하고 저압 방식으로 변경","출입을 통제하고 비산 위험에 맞는 호흡보호구 착용",""]]],["생물학적 요인","곰팡이 포자 노출",[["원료 창고 정리","습기 찬 보관재를 옮길 때 날린 곰팡이 포자를 흡입","누수부를 보수하고 제습과 바닥 이격 적재 적용","오염품을 밀봉해 치우고 제거 작업 시 호흡보호구 착용",""],["집진기 외부 필터 교체","습기로 오염된 필터를 분리하다 곰팡이 포자가 날림","결로 원인을 보수하고 밀폐형 필터 교체 장치 적용","교체 시 장갑과 적합한 호흡보호구를 착용하고 손 씻기",""]]],["작업특성 요인","중량물 인력 운반",[["원자재 상자 적재","무거운 상자를 팔레트에 반복 적재하다 허리에 부담","높이 조절 리프트나 진공 흡착 보조장치 설치","취급 중량과 빈도에 맞춰 작업시간과 휴식 배분","안전보건규칙 제664조"],["가공품 수작업 상차","무거운 가공품을 들어 올릴 때 어깨와 허리에 무리가 감","호이스트나 리프트 카트를 이용하는 상차 방식 적용","제품 중량을 표시하고 수작업으로 드는 중량을 줄임","안전보건규칙 제663조"]]],["작업특성 요인","반복 동작",[["전동 공구 체결","연속 체결 과정에서 손목을 반복해 비틀어 통증이 생김","토크 반력을 받는 암과 부품 고정구를 설치","반복 부담이 다른 작업으로 교대하고 휴식시간 확보",""],["소형 부품 포장","짧은 간격으로 부품을 집어 손가락과 손목에 부담이 쌓임","작업대 가까이에 중력식 공급대를 두고 집는 거리 단축","반복 작업을 나누어 배치하고 초기 통증을 바로 보고",""]]],["작업특성 요인","부자연스러운 자세",[["선반 조작","조작부가 높아 팔을 들거나 어깨를 뻗은 자세가 반복됨","조작부 높이를 맞추거나 미끄럼 방지 작업발판 설치","가동 전 발판 흔들림과 조작부 접근 자세 확인","안전보건규칙 제9조"],["제품 하부 검사","몸을 숙인 채 아래쪽을 검사해 목과 허리에 부담이 쌓임","높이 조절 검사대나 제품 회전 지그를 사용","같은 자세로 이어서 작업하는 시간을 줄이고 휴식 배분",""]]],["작업환경 요인","조도 부족",[["가공품 치수검사","작업면이 어두워 날카로운 모서리를 놓쳐 손이 베임","검사면에 그림자가 적게 생기는 작업등 설치","작업면 조도를 측정하고 램프 오염이나 고장에 조치","안전보건규칙 제8조"],["조립대 작업","작업등이 손에 가려 작은 부품 위치를 잘못 짚어 손을 다침","조립 위치를 양쪽에서 비추도록 작업등을 재배치","조립면의 조도를 확인하고 조명 고장을 바로 교체","안전보건규칙 제8조"]]],["작업환경 요인","바닥 미끄러움",[["가공설비 주변 이동","통로로 번진 절삭유를 밟고 미끄러져 넘어짐","누유 지점에 받이와 차단턱을 두고 배관 보수","오염 구역에 경고표지를 두고 유출된 기름을 즉시 제거","안전보건규칙 제3조"],["세척공정 주변 이동","세척수가 고인 보행로를 지나다 미끄러져 넘어짐","배수구를 정비하고 물기 구간에 미끄럼 방지 바닥 시공","작업 뒤 잔수를 제거하고 보행로 건조 상태 확인","안전보건규칙 제3조"]]],["작업환경 요인","환기 불량",[["도장부스 작업","막힌 필터로 배기가 줄어 부스 안 도료 안개를 흡입함","급기와 배기 균형을 조정하고 필터 차압 표시 설치","작업 전 풍량을 확인하고 필터 교체 이력 관리",""],["세척 공정 운영","급기가 부족해 날아온 세척제 증기가 작업 구역에 머묾","오염원에 배기 후드를 두고 청정 공기 급기 경로 확보","환기장치 가동을 먼저 확인하고 정지 시 세척을 중단",""]]]];
+var DATA=[
+ {s:"실시 시기",items:[
+  {q:"최초 위험성평가를 마쳤다",h:"최초 작업 시작 전",r:"규칙 제37조② · 고시 제13조",f:"아직이라면 주요 공정부터 바로 시작하세요. 작업을 시작한 뒤라도 미루지 않는 것이 우선입니다."},
+  {q:"최초평가 다음 해부터 매년 정기평가를 한다",h:"최초평가 다음 해부터 매년 1회 이상",r:"규칙 제37조② · 고시 제14조",f:"지난 평가일을 확인해 올해 평가 일정을 달력에 박아 두세요. 지난 결과를 다시 보고 바뀐 부분만 고쳐도 됩니다."},
+  {q:"설비 도입·작업방법 변경 시 작업 시작 전에 수시평가를 한다",h:"평가 실시일이 작업 시작일보다 앞서야 함",r:"고시 제15조",f:"설비 구매·공정 변경 결재 문서에 '수시평가 완료' 칸을 넣으면 빠뜨리지 않습니다."},
+  {q:"중대재해가 나면 원인 작업뿐 아니라 사업장 전체를 다시 본다",h:"기존 평가 결과 전체 재점검, 근로자 참여",r:"고시 제15조",f:"사고 원인 작업만 고치고 끝내지 말고, 비슷한 위험이 있는 다른 공정까지 함께 점검하세요."}]},
+ {s:"근로자 참여",items:[
+  {q:"근로자가 4단계(파악·결정·대책·확인) 모두에 참여한다",h:"순회점검 원칙, 어려우면 설문·면담",r:"법 제36조② · 고시 제6조",f:"단계별 참여 기록지(일시·방식·성명·서명)를 한 장 만들어 평가표 뒤에 붙이세요."},
+  {q:"근로자대표가 참여를 요구하면 일정·방법을 협의하고 기록한다",h:"요구 여부·협의일 기재",r:"법 제36조③ · 고시 제7조",f:"평가표 상단에 '근로자대표 참여 요구 여부·협의일' 칸을 두고 매번 적으세요."},
+  {q:"협력사(하청)가 있으면 공동평가하고 양측 근로자가 참여한다",h:"도급인·수급인 각각 또는 공동 실시",r:"고시 제5조",f:"협력사 작업이 있는 공정은 원·하청이 함께 순회하고, 결과를 서로 나눠 가지세요."}]},
+ {s:"4단계 실행",items:[
+  {q:"유해·위험요인을 현장 순회점검으로 찾는다",h:"확인된 아차사고도 반드시 포함",r:"고시 제6조 · 제10조",f:"관리감독자와 작업자가 함께 공정을 한 바퀴 돌며 아차사고부터 물어보세요."},
+  {q:"위험성 결정 기준(허용 가능 기준)이 정해져 있다",h:"상·중·하 또는 빈도×강도",r:"고시 제11조",f:"어느 방법이든 '어디부터 허용 불가인지'를 평가표 위에 한 줄로 적어 두세요."},
+  {q:"허용할 수 없는 위험은 작업 시작 전에 감소대책을 이행한다",h:"제거·대체 → 공학적 → 관리적 → 보호구",r:"법 제36조① · 고시 제12조",f:"공학적 대책(방호장치·인터록)을 먼저 보고, 어려우면 관리적 대책과 보호구로 보완하세요."},
+  {q:"대책 이행 후 허용 수준이 되었는지 다시 확인하고 확인자를 남긴다",h:"개선 후 위험성·확인 근로자",r:"고시 제12조",f:"개선 완료일·개선 후 위험성·확인자 서명 칸을 채워야 평가가 끝난 것입니다."}]},
+ {s:"공유·기록",items:[
+  {q:"평가 결과를 TBM·교육·게시로 근로자에게 알린다",h:"신규 채용·작업 변경자는 작업 시작 전 공유",r:"법 제36조④ · 고시 제17조",f:"주요 위험 3가지만 뽑아 TBM에서 읽어 주고, 일지에 남기면 증빙까지 해결됩니다."},
+  {q:"평가 기록과 참여·공유 증빙을 3년 보존한다",h:"개선대책 수립 완료 다음 날부터 3년",r:"규칙 제37조의4 · 고시 제21조",f:"개선대책을 세운 다음 날부터 3년을 세어 보존 만료일을 적고, 출력본·전자본을 한 폴더에 모아 두세요."}]}
+];
+var EX=[
+ ["프레스 성형","기계적 요인","금형 사이에 손이 끼임","순회점검","안전보건규칙 제103조","방호장치 없음",["상",4,4],"작업에 맞는 광전자식 또는 양수조작식 방호장치 설치 후 기능 확인","작업 전","생산팀장",["하",1,4]],
+ ["지게차 주차 후 이탈","기계적 요인","다른 사람 조작으로 지게차가 움직여 부딪힘","면담","안전보건규칙 제99조","시동키를 꽂아 둔 채 이탈",["중",3,3],"포크 내림·시동 정지·주차브레이크 체결 후 키 분리, TBM 공유","작업 전","물류반장",["하",1,3]],
+ ["배전반 주변 작업","전기적 요인","노출된 충전 단자에 닿아 감전","아차사고","안전보건규칙 제301조","충전 단자 노출",["상",3,4],"충전부 절연 덮개 설치, 배전반 잠금으로 접근 통제","작업 전","설비담당",["하",1,4]]
+];
+var HELP=[
+ ["위험분류","기계적: 끼임·말림, 절단·베임, 부딪힘 / 전기적: 충전부 접촉 감전, 누전 감전, 아크 화상 / 화학적: 유기용제 증기 흡입, 분진 흡입, 부식성 물질 접촉 / 생물학적: 세균·바이러스·곰팡이 노출 / 작업특성: 중량물 인력 운반, 반복 동작, 부자연스러운 자세 / 작업환경: 조도 부족, 환기 불량, 바닥 미끄러움"],
+ ["파악 방법","순회점검이 원칙입니다(근로자 참여). 어려우면 설문·면담을 쓰고, 확인된 아차사고는 반드시 평가 대상에 넣습니다. (고시 제6조·제10조)"],
+ ["위험성 결정","판단 기준과 허용 가능 수준을 사업장에서 먼저 정하고 그 기준으로 결정합니다. 상·중·하라면 상·중은 허용 불가로 보고 작업 전 대책을 세우길 권합니다. (고시 제11조)"],
+ ["감소대책","제거·대체 → 공학적 대책 → 관리적 대책 → 보호구 순으로 검토하고, 법령상 의무 조치는 반드시 포함합니다. 이행 후 허용 수준인지 다시 확인하고 확인 근로자를 적습니다. (법 제36조①, 고시 제12조)"],
+ ["공유·보존","실시 후 결과를 TBM·교육·게시 등으로 알리고, 신규 채용·작업 변경자는 작업 시작 전에 공유합니다. 기록은 개선대책 수립 완료 다음 날부터 3년 보존합니다. (고시 제17조·제21조, 규칙 제37조의4)"]
+];
+function $(i){return document.getElementById(i);}
+function ce(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+
+/* ---------- ① 자가점검 ---------- */
+var st={},list=$('list');
+DATA.forEach(function(sec,si){
+ var c=ce('div','sec');c.appendChild(ce('h3',null,sec.s));
+ sec.items.forEach(function(it,ii){
+  var id=si+'-'+ii,row=ce('div','item'),q=ce('div','q',it.q);
+  q.appendChild(ce('small',null,it.h+'  ·  근거: '+it.r));
+  var b=ce('div','yn'),ok=ce('button','ok','적합'),ng=ce('button','ng','미흡');
+  ok.type=ng.type='button';ok.dataset.id=ng.dataset.id=id;
+  ok.addEventListener('click',function(){setc(id,'ok');});ng.addEventListener('click',function(){setc(id,'ng');});
+  b.appendChild(ok);b.appendChild(ng);row.appendChild(q);row.appendChild(b);c.appendChild(row);
+ });
+ list.appendChild(c);
+});
+function setc(id,v){st[id]=(st[id]===v)?undefined:v;paintc();drawc();}
+function paintc(){document.querySelectorAll('.yn button').forEach(function(b){b.classList.toggle('on',st[b.dataset.id]===(b.classList.contains('ok')?'ok':'ng'));});}
+function drawc(){
+ var tot=0,okN=0,ans=0,bars=$('bars'),fix=[];bars.textContent='';
+ DATA.forEach(function(sec,si){
+  var o=0;
+  sec.items.forEach(function(it,ii){var v=st[si+'-'+ii];tot++;if(v)ans++;if(v==='ok'){o++;okN++;}if(v==='ng')fix.push({s:sec.s,it:it});});
+  var r=ce('div','row'),t=ce('div','t');t.appendChild(ce('span',null,sec.s));t.appendChild(ce('span',null,o+'/'+sec.items.length));
+  var tr=ce('div','track'),f=ce('div','fill');f.style.width=(o/sec.items.length*100)+'%';tr.appendChild(f);r.appendChild(t);r.appendChild(tr);bars.appendChild(r);
+ });
+ var sc=Math.round(okN/tot*100),arc=$('arc'),g=$('grade'),col='#2a8a68',txt='항목을 눌러 주세요';
+ arc.setAttribute('stroke-dasharray',sc+' 100');$('score').textContent=sc+'점';
+ if(ans){if(sc>=85)txt='양호 — 지금처럼 유지하세요';else if(sc>=60){txt='보완 필요';col='#d98e04';}else{txt='시급 — 현장 점검을 권합니다';col='#c2410c';}}
+ arc.setAttribute('stroke',col);g.textContent=txt;g.style.color=ans?col:'';
+ $('cnt').textContent='응답 '+ans+'/'+tot+' · 미흡 '+fix.length+'건';
+ var fb=$('fixbody');fb.textContent='';
+ if(!fix.length){fb.className='empty';fb.textContent='미흡을 누른 항목이 여기에 모입니다.';return;}
+ fb.className='';var ol=ce('ol');
+ fix.forEach(function(x){var li=ce('li');li.appendChild(ce('b',null,'['+x.s+'] '+x.it.q));li.appendChild(ce('br'));li.appendChild(document.createTextNode(x.it.f+' (근거: '+x.it.r+')'));ol.appendChild(li);});
+ fb.appendChild(ol);
+}
+$('reset').addEventListener('click',function(){st={};paintc();drawc();});
+$('cprint').addEventListener('click',function(){document.body.classList.remove('pf');window.print();});
+
+/* ---------- ② 평가표 ---------- */
+var CYC={g:['','하','중','상'],p:['','1','2','3','4','5'],s:['','1','2','3','4']};
+function val(td){return td.querySelector('.v').textContent;}
+function setv(td,v){td.querySelector('.v').textContent=v;}
+function fs(){return document.querySelector('input[name=m]:checked').value==='fs';}
+function cell(tr,txt,cls,edit){var td=ce('td',cls||'',txt||'');if(edit!==false){td.contentEditable='true';td.classList.add('e');}tr.appendChild(td);return td;}
+function rtc(tr,kind,v){var td=ce('td','rt'),w=ce('div','w'),ar=ce('span','ar'),u=ce('button','up','▲'),d=ce('button','dn','▼');
+ u.type=d.type='button';u.tabIndex=d.tabIndex=-1;u.title='올리기';d.title='내리기';ar.appendChild(u);ar.appendChild(d);
+ w.appendChild(ce('span','v',v==null?'':String(v)));w.appendChild(ar);td.appendChild(w);td.dataset.k=kind;td.tabIndex=0;tr.appendChild(td);return td;}
+function rate(tr,v){
+ if(!fs())return {g:rtc(tr,'g',v?v[0]:'')};
+ var p=rtc(tr,'p',v?v[1]:''),s=rtc(tr,'s',v?v[2]:''),sc=ce('td','c',v?String(v[1]*v[2]):'');tr.appendChild(sc);
+ return {p:p,s:s,sc:sc};
+}
+function build(){
+ var F=fs(),t=$('mt'),n=+$('rows').value,ex=$('ex').checked;
+ $('thrw').hidden=!F;
+ t.textContent='';
+ var w=F?[3,8,7,12,6,8,10,3,3,4,13,6,6,6,3,3,4,8]:[3,9,7,13,6,9,11,5,15,6,6,6,5,9];
+ var cg=ce('colgroup');w.forEach(function(x){var c=ce('col');c.style.width=x+'%';cg.appendChild(c);});t.appendChild(cg);
+ var a=ce('tr','st'),b=ce('tr','st'),c3=ce('tr');
+ function th(r,x,cs,rs){var h=ce('th',null,x);if(cs)h.colSpan=cs;if(rs)h.rowSpan=rs;r.appendChild(h);}
+ th(a,'기본 정보',2);th(a,'1단계: 유해·위험요인 파악',4);th(a,'2단계: 위험성 결정',F?4:2);th(a,'3단계: 감소대책 수립·실행',4);th(a,'4단계: 이행 후 확인',F?4:2);
+ var R=F?2:1;
+ ['순번','세부 작업','위험분류','유해·위험요인 (발생 형태)','파악 방법','관련 근거','현재 안전보건조치'].forEach(function(x){th(b,x,0,R);});
+ th(b,'현재 위험성',F?3:0);
+ ['위험성 감소대책 (공학적·관리적)','개선 예정일','담당자','완료일'].forEach(function(x){th(b,x,0,R);});
+ th(b,'개선 후 위험성',F?3:0);th(b,'판정 / 확인 근로자',0,R);
+ t.appendChild(a);t.appendChild(b);
+ if(F){['가능성','중대성','점수','가능성','중대성','점수'].forEach(function(x){th(c3,x);});t.appendChild(c3);}
+ var k=0;
+ for(var i=0;i<n;i++){
+  var d=ex&&i<EX.length?EX[i]:null,tr=ce('tr',d?'ex':'dr');
+  cell(tr,d?'예시':String(++k),'c',false);
+  var f=[];for(var j=0;j<6;j++)f.push(cell(tr,d?d[j]:''));
+  var rb=rate(tr,d?d[6]:null);
+  f.push(cell(tr,d?d[7]:''));f.push(cell(tr,d?d[8]:'','c'));f.push(cell(tr,d?d[9]:''));
+  var done=cell(tr,'','c');
+  var ra=rate(tr,d?d[10]:null);
+  cell(tr,d?'적합 / 확인:      (인)':'적합·부적합 / 확인:      (인)');
+  tr._f=f;tr._b=rb;tr._a=ra;tr._done=done;
+  t.appendChild(tr);
+ }
+ crit();recalc();
+}
+function crit(){
+ var v=parseInt($('thr').value,10);
+ $('crit').textContent=fs()?('점수(가능성×중대성) '+(v>0?v:'    ')+'점 이하 허용 가능'):'상·중 = 허용 불가(작업 전 대책) / 하 = 허용 가능';
+}
+function grade(o){ /* returns '상','중','하' | 'X'(허용불가) 'O'(허용) | '' */
+ if(o.g){return val(o.g);}
+ var x=+val(o.p),y=+val(o.s);
+ o.sc.textContent=(x&&y)?x*y:'';
+ var v=parseInt($('thr').value,10);
+ o.sc.classList.toggle('over',!!(x&&y&&v>0&&x*y>v));
+ if(!(x&&y))return '';
+ if(!(v>0))return '?';
+ return x*y>v?'X':'O';
+}
+function recalc(){
+ var rows=[].slice.call($('mt').querySelectorAll('tr.dr,tr.ex')),F=fs();
+ var keysB=F?['X','O','?']:['상','중','하'],lab=F?{X:'허용 불가',O:'허용',' ?':'기준 미입력','?':'기준 미입력'}:{상:'상',중:'중',하:'하'};
+ var cb={},ca={},n=0,bad0=0,done=0,need=0,bad1=0,warn=[];
+ keysB.forEach(function(k){cb[k]=0;ca[k]=0;});
+ rows.forEach(function(tr){
+  var gb=grade(tr._b),ga=grade(tr._a);
+  if(tr._b.g){tr._b.g.className='rt'+(gb?' g-'+gb:'');tr._a.g.className='rt'+(ga?' g-'+ga:'');}
+  tr.classList.remove('nok');
+  if(tr.classList.contains('ex'))return;
+  var used=tr._f.some(function(c){return c.textContent.trim();})||gb;
+  if(!used)return;
+  n++;if(gb)cb[gb]=(cb[gb]||0)+1;if(ga)ca[ga]=(ca[ga]||0)+1;
+  var badB=F?gb==='X':(gb==='상'||gb==='중'),badA=F?ga==='X':(ga==='상'||ga==='중');
+  if(badB){bad0++;need++;if(tr._done.textContent.trim())done++;}
+  if(badA||(badB&&!ga)){bad1++;tr.classList.add('nok');warn.push(tr.firstChild.textContent+'번 줄 — '+(badA?'개선 후 위험성이 아직 허용 불가('+(F?tr._a.sc.textContent+'점':ga)+')입니다. 추가 감소대책 또는 작업 전 잠정 조치를 세우세요.':'허용 불가 위험인데 개선 후 위험성이 비어 있습니다.'));}
+ });
+ var W=$('rwarn');W.textContent='';W.classList.toggle('on',warn.length>0);
+ if(warn.length){W.appendChild(ce('b',null,'⚠ 감소대책 후에도 허용 가능 수준으로 내려가지 않은 위험 '+warn.length+'건'));var ul=ce('ul');warn.forEach(function(x){ul.appendChild(ce('li',null,x));});W.appendChild(ul);}
+ $('k1').textContent=n;$('k2').textContent=bad0;$('k3').textContent=done+'/'+need;$('k4').textContent=bad1;
+ function bars(el,cnt){el.textContent='';var mx=Math.max(1,n);keysB.forEach(function(k){
+  if(F&&k==='?'&&!cnt[k])return;
+  var r=ce('div','bl'),tr=ce('div','track'),f=ce('div','fill');
+  f.style.width=(cnt[k]/mx*100)+'%';f.style.background=(k==='상'||k==='X')?'var(--bad)':(k==='중'||k==='?')?'var(--warn)':'var(--g500)';
+  tr.appendChild(f);r.appendChild(ce('span',null,lab[k]));r.appendChild(tr);r.appendChild(ce('b',null,cnt[k]+'건'));el.appendChild(r);});}
+ bars($('bb'),cb);bars($('ba'),ca);
+ var v=$('verdict');
+ if(!n){v.textContent='②의 표에 위험요인과 등급을 입력하면 판정이 나옵니다.';v.style.background='#f6f9f7';v.style.color='var(--mute)';}
+ else if(F&&!(parseInt($('thr').value,10)>0)){v.textContent='허용 기준 점수를 먼저 정해 주세요 (고시 제11조: 판단 기준을 사업장이 정함).';v.style.background='#fff4e0';v.style.color='var(--warn)';}
+ else if(bad1){v.textContent='개선 후에도 허용 불가 위험 '+bad1+'건 남음 → 작업 시작 전 추가 대책·잠정 조치가 필요합니다.';v.style.background='#fdeee7';v.style.color='var(--bad)';}
+ else{v.textContent='개선 후 허용 불가 잔여 0건 — 이행 확인자 서명과 결과 공유(TBM·게시)까지 마치면 평가 완료입니다.';v.style.background='var(--lime2)';v.style.color='var(--g700)';}
+}
+$('mt').addEventListener('click',function(e){
+ var td=e.target.closest('td');if(!td)return;
+ var tr=td.parentNode;
+ if(tr.classList.contains('dr')||tr.classList.contains('ex')){[].forEach.call($('mt').querySelectorAll('tr.cur'),function(x){x.classList.remove('cur');});tr.classList.add('cur');}
+ var ck=e.target.closest('.ck');if(ck){tog(ck);return;}
+ if(td.classList.contains('rt')){var cy=CYC[td.dataset.k],i=cy.indexOf(val(td)),b=e.target.closest('button');
+  if(b&&b.classList.contains('up'))i=Math.min(cy.length-1,i+1);else if(b)i=Math.max(0,i-1);else i=(i+1)%cy.length;
+  setv(td,cy[i]);recalc();}
+});
+$('mt').addEventListener('keydown',function(e){var t=e.target;if(!t.classList.contains('rt'))return;var cy=CYC[t.dataset.k],i=cy.indexOf(val(t));
+ if(e.key==='ArrowUp'){i=Math.min(cy.length-1,i+1);}else if(e.key==='ArrowDown'){i=Math.max(0,i-1);}else if(e.key==='Enter'||e.key===' '){i=(i+1)%cy.length;}else return;
+ e.preventDefault();setv(t,cy[i]);recalc();});
+$('mt').addEventListener('input',recalc);
+$('thr').addEventListener('input',function(){crit();recalc();});
+document.querySelectorAll('input[name=m]').forEach(function(r){r.addEventListener('change',build);});
+$('rows').addEventListener('change',build);$('ex').addEventListener('change',build);
+$('fprint').addEventListener('click',function(){recalc();if($('rwarn').classList.contains('on')){$('rwarn').scrollIntoView({block:'center'});msg('⚠ 허용 불가 위험이 남은 채로 인쇄합니다. 표 아래 경고를 확인하세요.');}document.body.classList.add('pf');window.print();});
+window.addEventListener('afterprint',function(){document.body.classList.remove('pf');});
+
+/* 후보 문구 */
+var cats=[];CAND.forEach(function(c){if(cats.indexOf(c[0])<0)cats.push(c[0]);});
+cats.forEach(function(c){var b=ce('button',null,c);b.type='button';b.addEventListener('click',function(){showCat(c,b);});$('cats').appendChild(b);});
+function showCat(c,btn){
+ [].forEach.call($('cats').children,function(x){x.classList.toggle('on',x===btn);});
+ var L=$('clist');L.textContent='';
+ CAND.forEach(function(s){if(s[0]!==c)return;s[2].forEach(function(it){
+  var b=ce('button');b.type='button';
+  b.appendChild(ce('i',null,s[1]+' · '+it[0]));b.appendChild(ce('br'));b.appendChild(document.createTextNode(it[1]));
+  b.addEventListener('click',function(){put(c,it);});L.appendChild(b);
+ });});
+}
+function put(cat,it){
+ var tr=$('mt').querySelector('tr.dr.cur');
+ if(!tr){tr=[].filter.call($('mt').querySelectorAll('tr.dr'),function(r){return !r._f.some(function(c){return c.textContent.trim();});})[0];}
+ if(!tr){msg('빈 줄이 없습니다. 행 수를 늘리거나 줄을 선택하세요.');return;}
+ var f=tr._f;f[0].textContent=it[0];f[1].textContent=cat;f[2].textContent=it[1];f[4].textContent=it[4];f[6].textContent=it[2]+' / '+it[3];
+ [].forEach.call($('mt').querySelectorAll('tr.cur'),function(x){x.classList.remove('cur');});
+ recalc();msg(tr.firstChild.textContent+'번 줄에 넣었습니다. 등급·담당자·날짜를 채우세요. 다음 후보는 다음 빈 줄에 들어갑니다.');
+}
+function ckify(root){
+ var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),ns=[],n;
+ while((n=tw.nextNode()))if(n.nodeValue.indexOf('□')>=0&&!n.parentNode.closest('.ck'))ns.push(n);
+ ns.forEach(function(t){
+  var parts=t.nodeValue.split('□'),f=document.createDocumentFragment();
+  if(parts[0])f.appendChild(document.createTextNode(parts[0]));
+  for(var i=1;i<parts.length;i++){var m=parts[i].match(/^([^/]*?)(\s*(?:\/[\s\S]*)?)$/),sp=ce('span','ck','□'+m[1]);sp.tabIndex=0;f.appendChild(sp);if(m[2])f.appendChild(document.createTextNode(m[2]));}
+  t.parentNode.replaceChild(f,t);
+ });
+}
+function tog(c,on){if(on==null)on=!c.classList.contains('on');c.classList.toggle('on',on);c.textContent=(on?'■':'□')+c.textContent.slice(1);}
+document.getElementById('form').addEventListener('click',function(e){var c=e.target.closest('.ck');if(c&&!e.target.closest('#mt'))tog(c);});
+document.getElementById('form').addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('.ck');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(c);}});
+function part(){
+ var b=$('pt');
+ [['1단계: 요인 파악','□ 순회점검 □ 설문 □ 면담'],['2단계: 위험성 결정','□ 평가회의 □ 의견청취'],['3단계: 대책 수립·실행','□ 평가회의 □ 의견청취'],['4단계: 이행 후 확인','□ 현장확인 □ 의견청취']].forEach(function(s){
+  for(var j=0;j<2;j++){var tr=ce('tr');if(!j){var td=ce('td','c',s[0]);td.rowSpan=2;tr.appendChild(td);}
+   cell(tr,'  .   .   .','c');cell(tr,s[1],'c',false);cell(tr,'');cell(tr,'');cell(tr,'');cell(tr,'(서명)','c',false);b.appendChild(tr);}
+ });
+ HELP.forEach(function(x){var tr=ce('tr'),a=ce('th',null,x[0]);a.style.width='12%';tr.appendChild(a);tr.appendChild(ce('td',null,x[1]));$('help').appendChild(tr);});
+ ckify(document.querySelector('#form .sheet'));ckify(document.querySelector('#form .sheet.pb'));
+}
+
+/* ---------- 작업 파일 ---------- */
+function msg(t){$('wfmsg').textContent=t;}
+function slots(){return [].slice.call(document.querySelectorAll('#form .e, #form .rt, #form .ck'));}
+function sv(c){return c.classList.contains('rt')?val(c):c.classList.contains('ck')?(c.classList.contains('on')?'■':'□'):c.textContent;}
+$('save').addEventListener('click',function(){
+ var o={app:'risk-check',v:2,saved:new Date().toISOString().slice(0,10),m:fs()?'fs':'lmh',rows:+$('rows').value,ex:$('ex').checked,thr:$('thr').value,chk:st,cells:slots().map(sv)};
+ var bl=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(bl);a.download='위험성평가_작업파일_'+o.saved+'.json';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+ msg('내 PC에 저장했습니다 ('+a.download+'). 서버로는 보내지 않습니다.');
+});
+$('loadb').addEventListener('click',function(){$('loadf').click();});
+$('loadf').addEventListener('change',function(){
+ var f=this.files[0];this.value='';if(!f)return;
+ if(f.size>300000){msg('파일이 너무 큽니다. 이 도구에서 저장한 파일만 불러올 수 있습니다.');return;}
+ var r=new FileReader();
+ r.onload=function(){
+  var o;try{o=JSON.parse(r.result);}catch(e){msg('읽을 수 없는 파일입니다.');return;}
+  if(!o||o.app!=='risk-check'||!Array.isArray(o.cells)){msg('이 도구에서 저장한 작업 파일이 아닙니다.');return;}
+  var m=o.m==='fs'?'fs':'lmh',rows=[5,8,12,20].indexOf(+o.rows)>=0?+o.rows:8;
+  document.querySelector('input[name=m][value='+m+']').checked=true;$('rows').value=String(rows);$('ex').checked=!!o.ex;
+  $('thr').value=/^\d{1,2}$/.test(String(o.thr||''))?String(o.thr):'';
+  build();
+  [].forEach.call(document.querySelectorAll('#form .ck.on'),function(c){tog(c,false);});
+  var S=slots();o.cells.slice(0,S.length).forEach(function(t,i){
+   t=String(t==null?'':t).slice(0,300);var c=S[i];
+   if(c.classList.contains('rt')){if(CYC[c.dataset.k].indexOf(t)>=0)setv(c,t);}else if(c.classList.contains('ck'))tog(c,t==='■');else c.textContent=t;
+  });
+  st={};if(o.chk&&typeof o.chk==='object')Object.keys(o.chk).forEach(function(k){if(/^\d-\d{1,2}$/.test(k)&&(o.chk[k]==='ok'||o.chk[k]==='ng'))st[k]=o.chk[k];});
+  paintc();drawc();crit();recalc();msg('불러왔습니다 ('+String(o.saved||'').slice(0,10)+' 저장본).');
+ };
+ r.readAsText(f);
+});
+
+drawc();build();part();
+})();
+</script>
+</body>
+</html>
