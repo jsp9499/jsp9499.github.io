@@ -80,5 +80,12 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
   .resource-list .btn-dl { display:grid; align-content:start; justify-content:stretch; gap:8px; padding:18px; }
   .pc-detail { font-size:15px; font-weight:400; color:var(--ink2); }
   .pc-detail small { display:block; color:var(--g700); font-weight:700; }
-  .compact-summary { display:none; }
+  :is(h1,h2,h3,h4,.service-name,.resource-list .btn-dl > span:first-child) { word-break:keep-all; text-wrap:balance; }
+  .compact-summary { color:var(--ink2); font-size:14px; }
+  .compact-result { display:none; }
+}
+
+/* At this width the centered column clears the fixed shortcut rail. */
+@media screen and (min-width:1380px) {
+  body:has(#top.hero):has(.fabs):not(.tools-page) { padding-right:0; }
 }
