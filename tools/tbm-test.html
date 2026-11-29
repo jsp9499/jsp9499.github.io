@@ -74,9 +74,18 @@ a{color:inherit}
 .pbtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--g700);color:var(--g700);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:#fff}
 .warn{color:#b91c1c;font-weight:700;text-align:center;min-height:1.2em}
 @media(max-width:620px){.ppl{grid-template-columns:1fr}}
+#pvbar{display:none}
+body.prev main>*:not(#sheet):not(#pvbar),body.prev .sn,body.prev .band,body.prev .fabs{display:none!important}
+body.prev #pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#fffbe6;border:1px solid #f5d77a;border-radius:12px;padding:12px;margin:12px 0}
+body.prev #pvbar p{width:100%;text-align:center;font-size:14px;margin:0}
+body.prev #pvbar button{border:0;border-radius:99px;padding:12px 20px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:#17614a;color:#fff}body.prev #pvbar #pvback{background:#fff;color:#17614a;border:1px solid #17614a}
+body.prev #sheet{display:block;background:#fff;color:#000;padding:14px;border:1px solid #ccc;font-size:12px;overflow-x:auto}
+body.prev #sheet h1{font-size:18px;margin-bottom:6px}body.prev #sheet .hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;margin-bottom:6px}body.prev #sheet .hd div{padding:3px 5px;border:1px solid #ddd}
+body.prev #sheet table{width:100%;border-collapse:collapse;margin-bottom:6px;min-width:520px}body.prev #sheet th,body.prev #sheet td{border:1px solid #000;padding:3px 4px}body.prev #sheet th{background:#e8f4d6}
+body.prev #sheet .ph{display:flex;gap:6px;flex-wrap:wrap}body.prev #sheet .ph img{width:30%;min-width:90px;border:1px solid #000}body.prev #sheet .ft{font-size:10px;color:#333}
 #sheet{display:none}
 @media(max-width:620px){.meta{grid-template-columns:1fr}.q .top{grid-template-columns:1fr}.fix{grid-template-columns:1fr}}
-@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0!important}body>*:not(main),main>*:not(#sheet){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}#sheet{display:block;width:100%;font-size:9.5pt;color:#000}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0!important}body>*:not(main),main>*:not(#sheet){display:none!important}#pvbar{display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}#sheet{display:block;width:100%;font-size:9.5pt;color:#000}
 #sheet h1{font-size:16pt;margin:0 0 4pt}#sheet .hd{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-bottom:6pt}#sheet .hd div{border-right:1px solid #000;padding:3pt 5pt}#sheet .hd div:last-child{border:0}
 #sheet table{width:100%;border-collapse:collapse;margin-bottom:6pt}#sheet th,#sheet td{border:1px solid #000;padding:1.8pt 4pt;line-height:1.3;vertical-align:top}#sheet th{background:#e8f4d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #sheet .st{text-align:center;width:17mm;white-space:nowrap}#sheet .sig td{height:9mm}#sheet .ft{font-size:8pt;color:#333}#sheet .ph{display:flex;gap:6pt;margin:4pt 0}#sheet .ph img{width:48mm;height:36mm;object-fit:cover;border:1px solid #000}}
@@ -105,7 +114,7 @@ a{color:inherit}
 <div class="crumb"><a href="/">홈</a> › <a href="/ref/">자료·도구</a> › TBM·작업 전 점검표</div>
 <section class="hero"><h1>오늘 작업 전 점검, 2분이면 끝</h1><p>작업을 고르고 "모두 이상 없음" → 문제 있는 것만 미조치 → 실시자·참여자·사진 → A4 출력. 법정 작업 시작 전 점검사항(안전보건규칙 별표 3)을 빠짐없이 담았습니다. 입력한 값과 사진은 저장·전송되지 않습니다.</p></section>
 <section class="tool">
- <div class="meta"><div><label for="dt">TBM 시작 일시</label><div style="display:flex;gap:6px"><input id="dt" type="date"><input id="tm" type="time" style="max-width:120px"></div></div><div><label for="pl">작업 장소·공정</label><input id="pl" placeholder="예: 2라인 프레스"></div><div><label for="tp">오늘 작업 내용</label><input id="tp" placeholder="예: 금형 교체 후 생산"></div></div>
+ <div class="meta"><div><label for="dt">TBM 일시 <span style="font-weight:400;color:#6e8079">(시간은 현재 시각 고정)</span></label><div style="display:flex;gap:6px"><input id="dt" type="date"><input id="tm" type="text" readonly style="max-width:110px;background:#f3f6f4;text-align:center" title="열었을 때의 현재 시각으로 고정"></div></div><div><label for="pl">작업 장소·공정</label><input id="pl" placeholder="예: 2라인 프레스"></div><div><label for="tp">오늘 작업 내용</label><input id="tp" placeholder="예: 금형 교체 후 생산"></div></div>
  <b>① 오늘 하는 작업</b> <span class="hint">(여러 개 고를 수 있어요)</span>
  <div class="jobs"><label><input type="checkbox" value="지게차">🚜 지게차</label><label><input type="checkbox" value="프레스·전단기">⚙️ 프레스·전단기</label><label><input type="checkbox" value="컨베이어">📦 컨베이어</label></div>
 </section>
@@ -115,12 +124,12 @@ a{color:inherit}
  <b>③ TBM 실시자·참여자</b>
  <div class="ppl"><div><label for="ld">실시자 (필수)</label><input id="ld" placeholder="예: 반장 홍길동"></div><div><label for="pp">참여자 이름 (쉼표로 구분)</label><input id="pp" placeholder="예: 김철수, 이영희, 박민수"><span class="cnt" id="pc">참여 0명</span></div></div>
  <div style="margin-top:14px"><b>④ 사진 (선택, 최대 3장)</b> <span class="hint">TBM 장면 1장 + 이상 부위 전·후. 설비·손·부위 위주로 찍고, 얼굴·명찰은 피해 주세요. 사진은 이 기기 밖으로 전송되지 않습니다.</span></div>
- <label class="pbtn" style="margin-top:8px">📷 사진 찍기·고르기<input id="ph" type="file" accept="image/*" capture="environment" multiple hidden></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><label class="pbtn">📷 사진 찍기<input id="ph" type="file" accept="image/*" capture="environment" hidden></label><label class="pbtn">🖼️ 앨범에서 고르기<input id="ph2" type="file" accept="image/*" multiple hidden></label></div>
  <div class="photos" id="phs"></div>
 </section>
 <p class="sumline" id="sum"></p><p class="warn" id="warn"></p>
-<div class="acts"><button type="button" id="pr">🖨️ A4로 출력하기</button><button type="button" class="l" id="rs">처음부터 다시</button></div>
-<div id="sheet"></div>
+<div class="acts"><button type="button" id="pr">🖨️ 출력 미리보기</button><button type="button" class="l" id="rs">처음부터 다시</button></div>
+<div id="pvbar"><p id="pvmsg"></p><button type="button" id="pvprint">🖨️ 인쇄·PDF 저장</button><button type="button" id="pvback">← 돌아가서 고치기</button></div><div id="sheet"></div>
 <aside class="srcbox"><b>출처·기준일</b> — 2026년 11월 기준, 법제처 국가법령정보센터 원문 확인
 <ul><li><a href="https://www.law.go.kr/법령/산업안전보건기준에관한규칙" target="_blank" rel="noopener">산업안전보건기준에 관한 규칙</a> 별표 3(작업시작 전 점검사항) 제1호·제9호·제13호, 제32·92·103·104·172~195조</li>
 <li><a href="https://www.law.go.kr/법령/산업안전보건법" target="_blank" rel="noopener">산업안전보건법</a> 제36조, <a href="https://www.law.go.kr/행정규칙/사업장위험성평가에관한지침" target="_blank" rel="noopener">사업장 위험성평가에 관한 지침</a>(고시 제2026-73호)</li></ul>
@@ -145,7 +154,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('.okall');i
  var b=e.target.closest('.seg button');if(!b)return;setv(b.closest('.q'),b.dataset.v);sum()});
 document.addEventListener('input',function(e){if(e.target.id==='pp'){$('pc').textContent='참여 '+names().length+'명';return}var f=e.target.dataset.f;if(!f)return;var id=e.target.closest('.q').dataset.id;st[id]=st[id]||{};st[id][f]=e.target.value});
 function names(){return $('pp').value.split(/[,，、\n]/).map(function(x){return x.trim()}).filter(Boolean)}
-$('ph').addEventListener('change',function(){[].slice.call(this.files).forEach(function(f){if(P.length>=3||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),w=Math.min(1200,im.width),h=Math.round(im.height*w/im.width);c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);P.push(c.toDataURL('image/jpeg',.8));drawP()};im.src=r.result};r.readAsDataURL(f)});this.value=''});
+function addP(){[].slice.call(this.files).forEach(function(f){if(P.length>=3||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),w=Math.min(1200,im.width),h=Math.round(im.height*w/im.width);c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);P.push(c.toDataURL('image/jpeg',.8));drawP()};im.src=r.result};r.readAsDataURL(f)});this.value=''}
+$('ph').addEventListener('change',addP);$('ph2').addEventListener('change',addP);
 function drawP(){$('phs').innerHTML=P.map(function(u,i){return '<figure><img src="'+u+'" alt="TBM 사진 '+(i+1)+'"><button type="button" data-del="'+i+'" aria-label="사진 지우기">×</button></figure>'}).join('')}
 $('phs').addEventListener('click',function(e){var d=e.target.dataset.del;if(d!==undefined){P.splice(+d,1);drawP()}});
 var asked=false;
@@ -160,8 +170,10 @@ $('pr').addEventListener('click',function(){var lu=sum();
  h+='<table class="sig"><tr><th colspan="6">참석자 확인 (이름 · 서명)</th></tr>'+rows+'</table>';
  if(P.length)h+='<div class="ph">'+P.map(function(u){return '<img src="'+u+'">'}).join('')+'</div>';
  var pn=new Date();h+='<p class="ft">작성·출력: '+pn.getFullYear()+'-'+z(pn.getMonth()+1)+'-'+z(pn.getDate())+' '+z(pn.getHours())+':'+z(pn.getMinutes())+' · 근거: 산업안전보건기준에 관한 규칙 별표 3 등 · 답하지 않은 "더 보기" 권장 항목은 표에서 생략 · 참고용 점검표 · jsp9499.github.io/tools/tbm.html</p>';
- $('sheet').innerHTML=h;window.print()});
+ $('sheet').innerHTML=h;openPrev()});
 $('rs').addEventListener('click',function(){st={};P=[];drawP();$('pp').value='';$('ld').value='';$('pc').textContent='참여 0명';[].forEach.call(document.querySelectorAll('.jobs input'),function(c){c.checked=false});draw();window.scrollTo(0,0)});
+function openPrev(){document.body.classList.add('prev');window.scrollTo(0,0);var ua=navigator.userAgent;$('pvmsg').innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|Line\//i.test(ua)?'앱 안의 브라우저에서는 인쇄·PDF 저장이 안 될 수 있어요. 오른쪽 위 메뉴 → <b>다른 브라우저로 열기</b>(크롬·사파리) 후 다시 해 주세요. 급하면 이 화면을 캡처해도 됩니다.':(/Android|iPhone|iPad/i.test(ua)?'<b>인쇄·PDF 저장</b>을 누르고 프린터를 <b>PDF로 저장</b>으로 고르세요. 안 되면 브라우저 메뉴 → 공유 → 인쇄, 또는 이 화면을 캡처하세요.':'<b>인쇄·PDF 저장</b>을 누르세요.')}
+document.addEventListener('click',function(e){if(e.target.id==='pvprint')window.print();if(e.target.id==='pvback'){document.body.classList.remove('prev')}});
 draw();
 })();
 </script>
