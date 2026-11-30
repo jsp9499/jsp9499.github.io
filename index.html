@@ -151,7 +151,7 @@ main [id] { scroll-margin-top:80px; }
 @media(max-width:800px) { .issue-row { grid-template-columns:1fr; } .resource-list,.service-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .resource-list { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="/assets/css/common.css">
+<link rel="stylesheet" href="/assets/css/common.css?v=20261130">
 </head>
 <body>
 
@@ -295,8 +295,11 @@ main [id] { scroll-margin-top:80px; }
 
 <!-- SELF-CHECK POPUP -->
 <dialog id="checkDlg" aria-labelledby="chkTitle">
-  <div class="dlg-h"><div><span class="tag">SELF-CHECK · 1분</span><h2 id="chkTitle">우리 사업장 <em>안전보건관리체계</em>, 지금 몇 % 갖춰져 있을까요?</h2>
+  <div class="dlg-h"><div class="tool-intro tool-intro-dialog">
+<div class="tool-intro-copy"><span class="tag">SELF-CHECK · 1분</span><h2 id="chkTitle">우리 사업장 <em>안전보건관리체계</em>, 지금 몇 % 갖춰져 있을까요?</h2>
   <p class="sub">고용노동부가 제시한 7대 핵심요소마다 실시·미실시를 고르면 진단 결과가 바로 계산됩니다.</p></div>
+<figure class="tool-preview"><img src="/assets/img/tools/self-check.webp" width="640" height="400" loading="lazy" alt="1분 자가진단 결과 화면 예시"><figcaption aria-hidden="true">예시</figcaption></figure>
+</div>
   <button type="button" class="x" id="chkClose" aria-label="닫기">✕</button></div>
   <div class="grid dash">
     <div class="card">

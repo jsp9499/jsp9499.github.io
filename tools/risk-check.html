@@ -7,7 +7,7 @@
 <title>위험성평가 자가점검·평가표 작성 | 무료 도구 | 컨설턴트 박준서</title>
 <meta name="description" content="위험성평가 실시 상태를 13개 항목으로 3분 만에 점검하고, 근거 조항이 붙은 위험성평가표를 화면에서 작성·집계·인쇄하세요. 입력한 내용은 내 PC 밖으로 나가지 않습니다.">
 <link rel="canonical" href="https://jsp9499.github.io/tools/risk-check.html">
-<link rel="stylesheet" href="/assets/css/common.css">
+<link rel="stylesheet" href="/assets/css/common.css?v=20261130">
 <style>
 .rc{max-width:1120px;margin:0 auto;padding:16px 16px 40px}
 .rc .crumb{font-size:13px;color:var(--mute)}.rc .crumb a{color:var(--mute)}
@@ -137,15 +137,18 @@
 
 <main class="rc">
   <div class="crumb"><a href="/">홈</a> › <a href="/tools/">무료 도구</a> › 위험성평가 자가점검</div>
-  <div class="badge" id="toolno">TOOL 01</div>
+<div class="tool-intro">
+<div class="tool-intro-copy">  <div class="badge" id="toolno">TOOL 01</div>
   <h1>위험성평가 자가점검 · 평가표 작성</h1>
   <p class="io">13개 항목 누르기 → 점수·보완 방법 / 평가표 입력 → 개선 전·후 집계 · A4 인쇄</p>
-  <div class="safe">입력한 내용과 파일은 내 PC 밖으로 나가지 않습니다</div>
+  <div class="safe">입력한 내용과 파일은 내 PC 밖으로 나가지 않습니다</div></div>
+<figure class="tool-preview"><img src="/assets/img/tools/risk-check.webp" width="640" height="400" loading="lazy" alt="위험성평가 자가점검·평가표 결과 화면 예시"><figcaption aria-hidden="true">예시</figcaption></figure>
+</div>
 
   <div class="cards">
-    <a href="#chk"><em>① 3분</em><b>실시 상태 자가점검</b><span>적합·미흡 13개 → 점수와 보완 방법</span></a>
-    <a href="#form"><em>② 10분~</em><b>위험성평가표 작성</b><span>후보 문구 버튼 → 표 채우기 → 인쇄</span></a>
-    <a href="#sum"><em>③ 자동</em><b>개선 전·후 집계</b><span>입력한 표로 등급별 건수·잔여 위험 판정</span></a>
+    <a href="#chk"><span class="tool-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 14l2.5 2.5L16 11"/></svg></span><em>① 3분</em><b>실시 상태 자가점검</b><span>적합·미흡 13개 → 점수와 보완 방법</span></a>
+    <a href="#form"><span class="tool-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v14H4zM4 10h16M4 14h16M10 10v9M15 10v9"/></svg></span><em>② 10분~</em><b>위험성평가표 작성</b><span>후보 문구 버튼 → 표 채우기 → 인쇄</span></a>
+    <a href="#sum"><span class="tool-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4v16h16M8 16v-4m4 4V9m4 7V6"/></svg></span><em>③ 자동</em><b>개선 전·후 집계</b><span>입력한 표로 등급별 건수·잔여 위험 판정</span></a>
   </div>
   <div class="wf">작업 파일:
     <button type="button" class="btn" id="save">내 PC에 저장 ⬇</button>

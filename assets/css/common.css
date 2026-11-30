@@ -91,3 +91,23 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
 @media screen and (min-width:1380px) {
   body:has(#top.hero):has(.fabs):not(.tools-page) { padding-right:0; }
 }
+
+/* Tool results and step icons are supplementary on narrow screens. */
+.tool-intro,.tool-intro-copy { display:contents; }
+.tool-intro-dialog > .tool-intro-copy { display:block; }
+.tool-preview,.tool-step-icon { display:none; }
+
+@media screen and (min-width:768px) {
+  .tool-intro { display:grid; grid-template-columns:minmax(0,1fr) clamp(180px,28%,280px); align-items:center; gap:clamp(14px,2.5vw,28px); padding:clamp(14px,2.2vw,24px); border:1px solid var(--line); border-radius:16px; background:var(--card); margin:0 0 16px; }
+  .tool-intro-copy { display:block; min-width:0; }
+  .tool-intro-copy > .hero { margin:0; padding:0; border:0; box-shadow:none; background:none; color:var(--ink); }
+  .tool-intro-copy > .hero p { color:var(--ink2); opacity:1; }
+  .tool-intro-copy > .hero :is(.tag,.meta span) { background:var(--lime2); color:var(--g900); }
+  .tool-intro-dialog { flex:1; min-width:0; margin:0; }
+  .tool-intro-dialog .sub { margin-bottom:0; }
+  .tool-preview { display:block; position:relative; min-width:0; margin:0; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
+  .tool-preview img { display:block; width:100%; height:auto; }
+  .tool-preview figcaption { position:absolute; top:8px; right:8px; padding:2px 7px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink2); font-size:12px; }
+  .tool-step-icon { display:inline-grid; place-items:center; vertical-align:middle; width:32px; height:32px; margin-right:8px; border-radius:8px; background:var(--lime2); color:var(--g700); }
+  .tool-step-icon svg { width:20px; height:20px; fill:none; stroke:var(--g700); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+}
