@@ -29,6 +29,8 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
 .tcard { display:grid; gap:10px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:20px; }
 .tcard.big { padding:28px; border-top:4px solid var(--g700); }
 .tcard .badge { font-family:var(--mono); }
+.tool-page-badge { display:inline-block; padding:2px 8px; border-radius:6px; background:var(--g900); color:white; font:12px/1.65 var(--mono); }
+@media print { .tool-page-badge { display:none!important; } }
 :where(.crumb) { color:var(--ink2); font-size:14px; margin:12px 0; }
 @media(max-width:900px) {
   .gh .gh-desktop,.gh-inner > .gh-question { display:none; }

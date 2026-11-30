@@ -6,15 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TBM·작업 전 점검표 — 작업만 고르면 오늘의 위험·점검·서명까지 | 컨설턴트 박준서</title>
 <meta name="description" content="작업을 고르면 오늘의 위험 3가지와 대책, 법정 작업 시작 전 점검사항(안전보건규칙 별표 3)이 나옵니다. 체크·참여자·사진 후 바로 출력. 무료·회원가입 없음·저장 안 함.">
+<link rel="stylesheet" href="/assets/css/common.css">
 <style>
-:root{--ink:#10231c;--ink2:#3d5249;--mute:#6e8079;--bg:#f3f6f4;--line:#dbe4df;--g900:#0f3b2c;--g700:#17614a;--lime:#8cc63f;--lime2:#e8f4d6;--red:#b91c1c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;padding-bottom:90px}
-.top{background:var(--g900);color:#fff;padding:12px 16px}.top b{font-size:16px}.top small{display:block;color:#b9d6c8;font-size:12px}
+:root{--red:#b91c1c}
+:where(.w,.nav),:where(.w,.nav) *{box-sizing:border-box;margin:0;padding:0}
+body{margin:0;color:var(--ink);background:var(--bg);line-height:1.6}
+@media(max-width:900px){.tbm-page .gh-brand{word-break:keep-all}}
+.tbm-intro{padding-top:1px;margin-bottom:16px}
+.tbm-intro .crumb{margin:12px 0}.tbm-intro .crumb a{color:var(--g700)}
+.tbm-intro h1{font-size:clamp(24px,4vw,30px);line-height:1.3;margin:8px 0 6px}
+.tbm-intro .lead{color:var(--ink2)}
+.tbm-intro .privacy-note{display:block;margin-top:4px;color:var(--ink2);font-size:14px}
 .w{max-width:760px;margin:0 auto;padding:0 14px}
 .steps{display:flex;gap:6px;margin:14px 0 4px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--g700)}
 .stt{font-size:13px;color:var(--mute);margin-bottom:8px}
-h1{font-size:21px;letter-spacing:-.02em;margin:4px 0 10px}
+.step > h2{font-size:21px;letter-spacing:-.02em;margin:4px 0 10px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 label.l{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:8px 0 4px}
 input[type=text],input:not([type]){width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;background:#fff}
@@ -34,12 +40,13 @@ details.more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--i
 .pb{display:flex;gap:8px;flex-wrap:wrap}.pbtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--g700);color:var(--g700);border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:#fff}
 .photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.photos figure{position:relative}.photos img{width:104px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.photos button{position:absolute;top:2px;right:2px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px}
 .hint{font-size:13px;color:var(--mute)}.warn{color:var(--red);font-weight:700;min-height:1.2em;margin:6px 0}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:10}
+/* The toolbar stops above the footer when it scrolls into view. */
+.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:10}
 .nav button{flex:1;max-width:360px;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--g700);color:#fff}.nav button.b{flex:0 0 auto;background:#fff;color:var(--g700);border:1px solid var(--g700);padding:14px 18px}
 .src{font-size:12px;color:var(--mute);margin:10px 0 20px}.src a{color:var(--g700)}
 .step{display:none}.step.on{display:block}
 #sheet{display:none}
-body.prev .w>*:not(#pv),body.prev .nav,body.prev .top{display:none!important}
+body.prev .w>*:not(#pv),body.prev .nav{display:none!important}
 #pv{display:none}body.prev #pv{display:block}
 #pvbar{background:#fffbe6;border:1px solid #f5d77a;border-radius:12px;padding:12px;margin:12px 0;text-align:center}#pvbar p{font-size:14px;margin-bottom:8px}
 #pvbar button{border:0;border-radius:99px;padding:12px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--g700);color:#fff;margin:3px}#pvbar #pvback{background:#fff;color:var(--g700);border:1px solid var(--g700)}
@@ -47,17 +54,43 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
 #sheet h1{font-size:17px;margin:0 0 6px}#sheet .hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;margin-bottom:6px}#sheet .hd div{padding:3px 5px;border:1px solid #ddd}
 #sheet table{width:100%;border-collapse:collapse;margin-bottom:6px}#sheet th,#sheet td{border:1px solid #000;padding:3px 4px;vertical-align:top}#sheet th{background:#e8f4d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #sheet .st{text-align:center;white-space:nowrap;width:15%}#sheet .sig td{height:26px}#sheet .ph{display:flex;gap:6px;flex-wrap:wrap}#sheet .ph img{width:31%;border:1px solid #000}#sheet .ft{font-size:10px;color:#333}
-@media print{@page{size:A4;margin:11mm}body{background:#fff;padding:0}body *{visibility:visible}.top,.nav,#pvbar,.w>*:not(#pv){display:none!important}#pv,#sheet{display:block!important;border:0;padding:0;overflow:visible}#sheet{font-size:9.5pt}#sheet th,#sheet td{padding:1.8pt 4pt;line-height:1.3}#sheet .ph img{width:48mm;height:36mm;object-fit:cover}}
+@media print{@page{size:A4;margin:11mm}body{background:#fff;padding:0}body *{visibility:visible}.nav,#pvbar,.w>*:not(#pv){display:none!important}#pv,#sheet{display:block!important;border:0;padding:0;overflow:visible}#sheet{font-size:9.5pt}#sheet th,#sheet td{padding:1.8pt 4pt;line-height:1.3}#sheet .ph img{width:48mm;height:36mm;object-fit:cover}}
 </style>
 </head>
-<body>
-<div class="top"><b>TBM·작업 전 점검표</b><small>컨설턴트 박준서 · 무료 · 입력값과 사진은 저장·전송되지 않습니다</small></div>
+<body class="tools-page tbm-page">
+<header class="gh"><div class="gh-inner">
+  <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
+  <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/" aria-current="page">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a></nav>
+  <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a>
+  <a class="gh-tools" href="/tools/">무료 도구</a>
+  <details class="gh-mobile"><summary aria-label="전체 메뉴">☰</summary>
+    <nav aria-label="모바일 주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/" aria-current="page">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a>
+      <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a></nav>
+  </details>
+</div></header>
 <main class="w">
+<div class="tbm-intro">
+  <div class="crumb"><a href="/">홈</a> › <a href="/tools/">무료 도구</a> › TBM·작업 전 점검표</div>
+  <span class="tool-page-badge">TOOL 05</span>
+  <h1>TBM·작업 전 점검표</h1>
+  <p class="lead">작업만 고르면 오늘의 위험·점검·서명까지</p>
+  <p class="privacy-note">컨설턴트 박준서 · 무료 · 입력값과 사진은 저장·전송되지 않습니다</p>
+</div>
 <div class="steps" id="bar"><i></i><i></i><i></i><i></i></div>
 <p class="stt" id="stt"></p>
 
 <section class="step" data-s="1">
- <h1>① 오늘 무슨 작업을 하나요?</h1>
+ <h2>① 오늘 무슨 작업을 하나요?</h2>
  <div class="card">
   <label class="l">TBM 일시 (현재 시각 고정)</label><input id="dt" readonly>
   <label class="l" for="pl">작업 장소·공정</label><input id="pl" placeholder="예: 2라인 프레스">
@@ -67,20 +100,20 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
 </section>
 
 <section class="step" data-s="2">
- <h1>② 오늘의 위험, 소리 내어 읽어 주세요</h1>
+ <h2>② 오늘의 위험, 소리 내어 읽어 주세요</h2>
  <p class="hint" style="margin-bottom:8px">위험과 대책을 함께 읽고, 몸 상태·불편한 점을 한 명씩 물어보세요.</p>
  <div id="risks"></div>
 </section>
 
 <section class="step" data-s="3">
- <h1>③ 작업 전 점검</h1>
+ <h2>③ 작업 전 점검</h2>
  <p class="hint" style="margin-bottom:8px">이상이 없으면 <b>"모두 이상 없음"</b>을 누르고, 문제 있는 것만 <b>미조치</b>로 바꾸세요.</p>
  <div id="list"></div>
  <p class="hint" id="sum"></p>
 </section>
 
 <section class="step" data-s="4">
- <h1>④ 참여자 확인 · 사진</h1>
+ <h2>④ 참여자 확인 · 사진</h2>
  <div class="card">
   <label class="l" for="ld">실시자 (필수)</label><input id="ld" placeholder="예: 반장 홍길동">
   <label class="l" for="pp">참여자 이름 (쉼표로 구분)</label><input id="pp" placeholder="예: 김철수, 이영희, 박민수"><span class="hint" id="pc">참여 0명</span>
@@ -99,6 +132,12 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
 <div id="pv"><div id="pvbar"><p id="pvmsg"></p><button type="button" id="pvprint">🖨️ 인쇄·PDF 저장</button><button type="button" id="pvback">← 돌아가서 고치기</button></div><div id="sheet"></div></div>
 </main>
 <div class="nav"><button type="button" class="b" id="prev">◀ 이전</button><button type="button" id="next">다음 ▶</button></div>
+<footer class="gf"><div class="gf-inner">
+  <p>운영 컨설턴트 박준서 · 상담 <a href="tel:0502-1944-9499">0502-1944-9499</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a></p>
+  <p>함께하는 기관 · 한국산업안전보건기술원 T 031-8002-4117 F 031-234-3649 · 코리아세이프티(주) T 031-225-2280 F 031-225-2281</p>
+  <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#no-email-collect">이메일무단수집거부</a></p>
+  <p>© 2026 컨설턴트 박준서</p>
+</div></footer>
 
 <script>
 (function(){
