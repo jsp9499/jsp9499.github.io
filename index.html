@@ -145,6 +145,8 @@ main [id] { scroll-margin-top:80px; }
 .issue-row,.resource-list,.service-list { display:grid; gap:12px; }
 .issue-row { grid-template-columns:auto 1fr auto auto; align-items:center; background:white; border:1px solid var(--line); padding:18px; border-radius:14px; }
 .issue-row strong,.issue-row small { display:block; }
+.issue-latest { display:flex; align-items:center; gap:10px; }
+.issue-latest img { flex:none; object-fit:cover; border:1px solid var(--line); border-radius:6px; }
 .resource-list { grid-template-columns:repeat(3,1fr); }
 .service-list { grid-template-columns:repeat(6,1fr); margin-bottom:28px; }
 .service-list a { display:grid; justify-items:center; align-content:start; text-align:center; gap:6px; font-weight:700; }
@@ -276,7 +278,7 @@ main [id] { scroll-margin-top:80px; }
 </div>
 <a class="more-link" href="/tools/">도구 모두 보기 →</a></section>
 
-<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><a href="/letter/vol03.html"><small>Vol.03 · 2026년 11월 3주</small><strong>한파 대책기간 시작 — 옥외작업 집중점검 200곳 → 600곳</strong></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol03.pdf" download>📥 전문 PDF</a><a href="/letter/">지난 호 모두 보기 →</a></div></section>
+<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><a class="issue-latest" href="/letter/vol04.html"><img src="/letter/vol04.jpg" width="64" height="56" alt="" loading="lazy"><span><small>Vol.04 · 2026년 11월 4주</small><strong>겨울철 건설현장 점검과 떨어짐 사고 예방</strong></span></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol04.pdf" download>📥 전문 PDF</a><a href="/letter/">지난 호 모두 보기 →</a></div></section>
 
 <section id="posts"><h2>무료 자료 · 서식 내려받기</h2><p class="pc-only section-intro">점검·교육·회의에 필요한 자료를 골라 상세 페이지에서 내려받으세요.</p>
 <div class="resource-list" id="links">
