@@ -154,7 +154,7 @@ main [id] { scroll-margin-top:80px; }
 @media(max-width:800px) { .issue-row { grid-template-columns:1fr; } .resource-list,.service-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .resource-list { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="/assets/css/common.css?v=20261207">
+<link rel="stylesheet" href="/assets/css/common.css?v=6c8f25be">
 <style>
 #tools .tool-preview { justify-self:stretch; aspect-ratio:16/10; }
 @media screen and (min-width:1024px) { #tools .tool-mobile { display:none; } }
@@ -220,9 +220,7 @@ main [id] { scroll-margin-top:80px; }
   </figure>
   <span class="badge">TOOL 01</span>
   <h2>위험성평가 자가점검·평가표</h2>
-  <p class="tool-mobile">13개 항목·평가표 입력 → 점수·보완 방법·개선 전·후 집계·A4 인쇄</p>
-  <p class="pc-only compact-summary">13개 항목·평가표 입력</p>
-  <span class="pc-detail"><small>받는 결과</small>점수·보완 방법·개선 전·후 집계·A4 인쇄</span>
+  <p class="compact-summary">13개 항목·평가표 입력<span class="compact-result"> → 점수·보완 방법·A4 인쇄</span></p><span class="pc-detail"><small>이런 분께</small>위험성평가를 처음 하거나 점검 전에 확인할 때</span><span class="pc-detail"><small>받는 결과</small>점수·보완 방법·개선 전·후 집계·A4 인쇄</span>
   <small>3분~</small>
   <a class="btn-run" href="/tools/risk-check.html" aria-label="위험성평가 자가점검·평가표 바로 쓰기">바로 쓰기 →</a>
 </article>
@@ -280,7 +278,7 @@ main [id] { scroll-margin-top:80px; }
 </div>
 <a class="more-link" href="/tools/">도구 모두 보기 →</a></section>
 
-<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><a class="issue-latest" href="/letter/vol06.html"><img src="/letter/vol06-thumb.jpg" width="64" height="56" alt="" loading="lazy"><span><small>Vol.06 · 2026년 12월 2주</small><strong>배달종사자 안전교육, 계약 전 이수부터</strong></span></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol06.pdf" download>📥 전문 PDF</a><a href="/letter/">지난 호 모두 보기 →</a></div></section>
+<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><!-- AUTO:latest-letter-home --><a class="issue-latest" href="/letter/vol06.html"><img src="/letter/vol06-thumb.jpg" width="64" height="56" alt="" loading="lazy"><span><small>Vol.06 · 2026년 12월 2주</small><strong>배달종사자 안전교육, 계약 전 이수부터</strong></span></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol06.pdf" download>📥 전문 PDF</a><!-- /AUTO:latest-letter-home --><a href="/letter/">지난 호 모두 보기 →</a></div></section>
 
 <section id="posts"><h2>무료 자료 · 서식 내려받기</h2><p class="pc-only section-intro">점검·교육·회의에 필요한 자료를 골라 상세 페이지에서 내려받으세요.</p>
 <div class="resource-list" id="links">
@@ -363,12 +361,7 @@ main [id] { scroll-margin-top:80px; }
 
     <p class="note">※ 자가진단은 참고용입니다. 법적 이행 여부는 사업장 상황에 따라 전문가 확인이 필요합니다.</p>
 </dialog>
-<div class="fabs" role="navigation" aria-label="무료 점검 도구">
-  <a class="fab" href="#check" data-open-check><i>🧭</i><span>1분 자가진단</span></a>
-  <a class="fab" href="/tools/documents.html"><i>📋</i><span>비치서류</span></a>
-  <a class="fab" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab" href="/tools/tbm.html"><i>🗣️</i><span>TBM</span></a>
-  <a class="fab" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a>
-</div>
+<!-- AUTO:fabs --><div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab" href="#check" data-open-check><i>🧭</i><span>1분 자가진단</span></a><a class="fab" href="/tools/risk-check.html"><i>📝</i><span>위험성평가</span></a><a class="fab" href="/tools/documents.html"><i>📋</i><span>비치서류</span></a><a class="fab" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab" href="/tools/tbm.html"><i>🗣️</i><span>TBM</span></a><a class="fab" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a></div><!-- /AUTO:fabs -->
 
 
 <footer class="gf"><div class="gf-inner" id="orgs">

@@ -113,3 +113,8 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
 }
 /* 2026-12-07 #45: 어절 중간 줄바꿈 방지(전 화면) */
 body { word-break:keep-all; overflow-wrap:break-word; }
+/* 2026-12-07 #46: 다른 무료 도구 카드 모양 통일 */
+.other-tools .tcard { text-decoration:none; gap:6px; }
+.other-tools .tcard b { color:var(--ink); }
+.other-tools .tcard span:not(.badge) { color:var(--mute,#6e8079); font-weight:400; font-size:14px; }
+.other-tools .tcard .badge { font-size:12px; color:var(--g700); }
