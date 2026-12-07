@@ -83,7 +83,7 @@ a{color:inherit}
 .rgrp{margin-top:14px}.miss li b .tag{display:inline-block;margin:0 0 0 6px;font-size:11px;font-weight:700;color:var(--warn);background:#fef3c7;border-radius:6px;padding:1px 6px}.rgrp h3{font-size:16px;margin-bottom:8px;scroll-margin-top:80px}
 @media(max-width:640px){.mapbox{display:none}.kpi b{font-size:22px}}
 .catt{font-size:16px;margin:22px 0 4px;color:var(--g900)}
-.bar2{position:sticky;bottom:12px;margin-top:20px;display:flex;justify-content:center}.bar2 button{background:var(--g700);color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bar2[hidden]{display:none}.bar2{position:sticky;bottom:12px;margin-top:20px;display:flex;justify-content:center}.bar2 button{background:var(--g700);color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .miss li .act{display:block;margin-top:6px;font-size:13px;font-weight:700}.miss li .act.free{color:var(--g700)}.miss li .act.paid{color:var(--warn)}
 .score{font-size:15px;color:var(--ink2);margin-bottom:10px}
 @media(max-width:620px){.it{grid-template-columns:1fr}.seg{justify-self:start}}
@@ -94,7 +94,7 @@ a{color:inherit}
 .fabs .fab:hover{background:#0f3b2c}.fabs .fab i{font-style:normal}.fabs .fab:first-child{background:#8cc63f;color:#0f3b2c}
 @media(max-width:720px){.fabs{left:0;right:0;bottom:0;flex-direction:row;gap:0;background:#fff;border-top:1px solid #dbe4df;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .fabs .fab,.fabs .fab:first-child{flex:1;flex-direction:column;gap:2px;background:none;color:#0f3b2c;box-shadow:none;padding:6px 2px;font-size:11px;border-radius:10px;text-align:center}.fabs .fab i{font-size:20px}body{padding-bottom:72px}}
-.fabs .fab[aria-current]{box-shadow:0 0 0 3px #c8e86b}@media(max-width:720px){.fabs .fab[aria-current]{background:#e8f4d6;box-shadow:none}}@media print{.fabs{display:none}}</style><link rel="stylesheet" href="/assets/css/common.css?v=20261130">
+.fabs .fab[aria-current]{box-shadow:0 0 0 3px #c8e86b}@media(max-width:720px){.fabs .fab[aria-current]{background:#e8f4d6;box-shadow:none}}@media print{.fabs{display:none}}</style><link rel="stylesheet" href="/assets/css/common.css?v=20261207">
 </head>
 <body class="tools-page">
 <header class="gh"><div class="gh-inner">
@@ -114,6 +114,7 @@ a{color:inherit}
       <a href="/case/">개선 사례</a>
       <a href="/letter/">이슈레터</a>
       <a href="/service/">서비스</a>
+      <a href="/#check">자가진단</a>
       <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a></nav>
   </details>
 </div></header>

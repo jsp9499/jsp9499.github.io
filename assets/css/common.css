@@ -111,3 +111,5 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
   .tool-step-icon { display:inline-grid; place-items:center; vertical-align:middle; width:32px; height:32px; margin-right:8px; border-radius:8px; background:var(--lime2); color:var(--g700); }
   .tool-step-icon svg { width:20px; height:20px; fill:none; stroke:var(--g700); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 }
+/* 2026-12-07 #45: 어절 중간 줄바꿈 방지(전 화면) */
+body { word-break:keep-all; overflow-wrap:break-word; }
