@@ -116,7 +116,7 @@ td.on{background:var(--lime2);color:var(--g700);font-weight:700}
   <div id="ytable"></div>
 </details>
 
-<p class="foot">법령 확인일 2026-12-12. 반기·분기 업무의 '월'은 마감 기준 예시이고, 매년·2년·3년 업무는 사업장 기준일에 따라 달라집니다. 업종·공사금액에 따른 예외는 원문 링크에서 확인하세요.</p>
+<p class="foot">법령 확인일 2026-12-12. 달력에서 근로자 정기교육을 표시하는 6월·12월은 점검을 위한 예시입니다. 실제 반기는 근로자별 입사일을 기준으로 계산합니다. 다른 반기·분기 업무의 월은 마감 예시이며, 매년·2년·3년 업무 시기는 사업장 기준일에 따라 달라집니다. 업종·공사금액에 따른 예외는 원문 링크에서 확인하세요.</p>
 </main>
 <!-- AUTO:other-tools --><section class="other-tools"><h2>다른 무료 도구</h2>
 <div class="tool-cards">
@@ -134,7 +134,7 @@ td.on{background:var(--lime2);color:var(--g700);font-weight:700}
   <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#no-email-collect">이메일무단수집거부</a></p>
   <p>© 2026 컨설턴트 박준서</p>
 </div></footer>
-<script src="/assets/js/safety-schedule.js"></script>
+<script src="/assets/js/safety-schedule.js?v=6ce2f89f"></script>
 <script>
 const {tasks:T,sizes:SIZES,options:OPTS,always:ALWAYS,today} = ScheduleData;
 let size=SIZES[2], on=new Set(), month=Number(today().slice(5,7));
@@ -151,7 +151,11 @@ function draw(){
  [...$("size").children].forEach(b=>b.setAttribute("aria-pressed", String(SIZES[b.dataset.i]===size)));
  $("mt").textContent=`${month}월 법정 안전보건 일정`;
  const L=T.filter(t=>fits(t)&&t.m.includes(month));
- $("cards").innerHTML=L.length?L.map(t=>`<div class="card ${t.m.length<=2?"due":""}"><div class="when">${t.when}</div><h3>${t.n}</h3><p class="who">${t.who}</p><p class="law">근거 <a href="${t.law[1]}" target="_blank" rel="noopener">${t.law[0]}</a></p>${t.tool?`<a class="tool" href="${t.tool[1]}">${t.tool[0]} →</a>`:""}</div>`).join(""):'<p class="who">이번 달 마감 업무는 없습니다. 아래 상시 업무와 1년 일정표를 확인하세요.</p>';
+ $("cards").innerHTML=L.length?L.map(t=>{
+   const sources=[t.law,...(t.links??[])]
+     .map(([label,url])=>`<a href="${url.replaceAll("&","&amp;")}" target="_blank" rel="noopener">${label}</a>`).join(" · ");
+   return `<div class="card ${t.m.length<=2&&!t.reminder?"due":""}"><div class="when">${t.when}</div><h3>${t.n}</h3><p class="who">${t.who}</p><p class="law">근거 ${sources}</p>${t.tool?`<a class="tool" href="${t.tool[1]}">${t.tool[0]} →</a>`:""}</div>`;
+ }).join(""):'<p class="who">이번 달 마감 업무는 없습니다. 아래 상시 업무와 1년 일정표를 확인하세요.</p>';
  const A=ALWAYS.filter(a=>a.opt?on.has(a.opt):size[2]>=(a.min||1));
  const B=T.filter(t=>fits(t)&&!t.m.length).map(t=>`${t.n}: ${t.when}`);
  $("always").innerHTML=`<b>매일·매달·기준일 업무</b>${[...A.map(a=>a.t),...B].map(x=>"· "+x).join("<br>")||"· 해당 작업을 체크하면 표시됩니다."}`;

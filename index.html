@@ -380,11 +380,10 @@ main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bot
 </aside>
 </main>
 
-<script src="/assets/js/safety-schedule.js"></script>
+<script src="/assets/js/safety-schedule.js?v=6ce2f89f"></script>
 <script>
 (() => {
-  const {tasks, laws:allLaws, today:localToday, days} = ScheduleData;
-  const laws = allLaws.filter(law => law.s === "up").sort((a,b) => a.d.localeCompare(b.d));
+  const {tasks, laws, today:localToday, days, upcoming} = ScheduleData;
   const today = localToday();
   const month = Number(today.slice(5,7));
   const calendar = document.getElementById("month-tasks");
@@ -402,7 +401,8 @@ main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bot
     calendar.append(item);
   }
   if (!calendar.childElementCount) calendar.append(node("li","이번 달 표시할 예시 일정이 없습니다."));
-  for (const law of laws.filter(entry => entry.d >= today).slice(0,3)) {
+  const nextLaws = laws.filter(law => upcoming(law, today)).sort((a,b) => a.d.localeCompare(b.d));
+  for (const law of nextLaws.slice(0,3)) {
     const item = node("li","","law-row");
     const link = node("a","");
     link.href = law.u;
