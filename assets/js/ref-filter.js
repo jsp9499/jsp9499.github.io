@@ -14,7 +14,8 @@
   const toolTopics = new Map([...document.querySelectorAll("#g-tools [data-kind]")].map(a=>[a.getAttribute("href"),a]));
   let topic = "", kind = "";
   const items = [...document.querySelectorAll("main a.card, main a.row")].map((a, i) => {
-    const group = a.parentElement;
+    const node = a.closest(".ref-bundle") || a;
+    const group = node.parentElement;
     const section = a.closest(".sec, .grp");
     const f = a.querySelector(".f");
     const tool = toolTopics.get(a.getAttribute("href"));
@@ -22,7 +23,7 @@
     const subjects = (a.dataset.topic || (section?.classList.contains("sec") ? section.id : "c6")).split(" ");
     const heading = a.querySelector("h3,b");
     const action = a.querySelector(".go,.more");
-    if (action) {
+    if (action && node === a) {
       const pdfPage = format==="pdf" && a.hash.startsWith("#page=");
       action.textContent = pdfPage ? "해당 쪽 열기 →" : format==="pdf" || format==="xlsx" ? "내려받기 ⬇" : format==="article" ? "읽기 →" : "시작하기 →";
     }
@@ -32,7 +33,7 @@
       badge.textContent = labels[format];
       if (!f) a.prepend(badge);
     }
-    const item = {a,i,section,subjects,format,title:heading?.textContent.trim() || a.textContent.trim(),text:normalize(a.textContent)};
+    const item = {node,i,section,subjects,format,title:heading?.textContent.trim() || a.textContent.trim(),text:normalize(node.textContent)};
     if (!groups.has(group)) groups.set(group,[]);
     groups.get(group).push(item);
     return item;
@@ -60,21 +61,21 @@
   }
   function draw(){
     const term=normalize(query.value), active=Boolean(term||topic||kind);
-    for (const item of items) item.a.hidden=!( (!term||item.text.includes(term)) && (!topic||item.subjects.includes(topic)) && (!kind||item.format===kind) );
+    for (const item of items) item.node.hidden=!( (!term||item.text.includes(term)) && (!topic||item.subjects.includes(topic)) && (!kind||item.format===kind) );
     for (const [group, entries] of groups) {
       const ordered=order.value==="name" ? entries.slice().sort((a,b)=>a.title.localeCompare(b.title,"ko")||a.i-b.i) : entries;
-      group.append(...ordered.map(item=>item.a));
+      group.append(...ordered.map(item=>item.node));
     }
     for (const section of sections) {
       if (section.id==="g-map") {
-        section.hidden=active&&!items.some(x=>!x.a.hidden&&section.contains(x.a));
+        section.hidden=active&&!items.some(x=>!x.node.hidden&&section.contains(x.node));
         section.querySelector(".map2").hidden=active;
         continue;
       }
-      section.hidden=active&&!items.some(x=>x.section===section&&!x.a.hidden);
+      section.hidden=active&&!items.some(x=>x.section===section&&!x.node.hidden);
     }
     document.querySelectorAll("main .need").forEach(el=>{el.hidden=active});
-    none.hidden=!active||items.some(item=>!item.a.hidden);
+    none.hidden=!active||items.some(item=>!item.node.hidden);
     chips(topics,[["","전체 주제"],...topicLabels],"topic");
     chips(kinds,[["","전체 형식"],...Object.entries(labels)],"kind");
     updateOffsets();
