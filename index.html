@@ -208,6 +208,18 @@ main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bot
 .rail-list small { color:var(--ink2); font-size:12px; margin-top:2px; }
 .rail-list .law-row { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-items:center; }
 .rail-list .countdown { grid-column:2; grid-row:1 / span 2; padding:2px 6px; border-radius:4px; color:var(--g900); background:var(--lime2); font:700 12px/1.5 var(--mono); }
+.month-rail { position:relative; border-radius:8px 8px 0 0; box-shadow:inset 0 0 0 2px #17614a; }
+.month-rail-head { margin:-16px -18px 0; padding:13px 18px 12px; border-radius:8px 8px 0 0; background:#17614a; color:#fff; }
+.month-rail-head h2 { display:flex; align-items:center; gap:8px; color:inherit; }
+.month-rail-head svg { flex:none; width:19px; height:19px; }
+.month-rail-head .rail-note { color:#e0f0e8; padding-left:27px; }
+.month-rail .month-task { display:grid; grid-template-columns:15px minmax(0,1fr) auto; align-items:start; gap:0 6px; padding:9px 0; }
+.month-task-check { color:#17614a; font-size:15px; line-height:1.35; }
+.month-task strong { overflow-wrap:anywhere; }
+.month-task small { grid-column:2 / -1; grid-row:2; }
+.month-rail .month-task .countdown { grid-column:3; grid-row:1; white-space:nowrap; }
+.month-rail .month-rail-button { display:flex; justify-content:center; align-items:center; width:100%; min-height:42px; margin-top:7px; padding:8px; border-radius:7px; background:#17614a; color:#fff; text-align:center; }
+.month-rail .month-rail-button:hover { background:#104b39; }
 .rail-more { display:inline-block; margin-top:4px; font-size:13px; }
 .apply-list { margin-top:5px; line-height:1.35; font-size:14px; }
 .apply-list li + li { border-top:1px solid var(--line); }
@@ -342,11 +354,13 @@ main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bot
 </div>
 
 <aside class="home-rail" aria-label="안전보건 일정과 신청">
-  <section class="rail-block rail-first" aria-labelledby="month-title">
-    <h2 id="month-title">이달의 할 일</h2>
-    <p class="rail-note"><span id="side-month">12월</span> · 20~49명 기준 예시</p>
+  <section class="rail-block rail-first month-rail" aria-labelledby="month-title">
+    <header class="month-rail-head">
+      <h2 id="month-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span><span id="side-month">12월</span> 이달의 할 일</span></h2>
+      <p class="rail-note">20~49명 기준 예시</p>
+    </header>
     <ul class="rail-list" id="month-tasks"></ul>
-    <a class="rail-more" href="/tools/calendar.html">우리 사업장 기준으로 보기 →</a>
+    <a class="rail-more month-rail-button" href="/tools/calendar.html">우리 사업장 기준으로 보기 →</a>
   </section>
   <section class="rail-block" aria-labelledby="changes-title">
     <h2 id="changes-title">바뀐 법령</h2>
@@ -388,8 +402,17 @@ main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bot
   }
   document.getElementById("side-month").textContent = month + "월";
   for (const task of tasks.filter(t => t.m.includes(month) && t.min <= 20 && !t.opt).slice(0,3)) {
-    const item = node("li","");
-    item.append(node("strong",task.n),node("small",task.when));
+    const item = node("li","","month-task");
+    const check = node("span","□","month-task-check");
+    check.setAttribute("aria-hidden","true");
+    const period = task.when.match(/^(?:(?:반기|분기|매년|\d+개월)\s*\d+회|매년 \d+월 \d+일까지|반기|연간|매년|\d+년마다|유해인자별|설치 후 \d+년 내)/)?.[0];
+    item.append(check,node("strong",task.n));
+    if (period) {
+      const badge = node("span",period,"countdown");
+      badge.setAttribute("aria-hidden","true");
+      item.append(badge);
+    }
+    item.append(node("small",task.when));
     calendar.append(item);
   }
   if (!calendar.childElementCount) calendar.append(node("li","이번 달 표시할 예시 일정이 없습니다."));
