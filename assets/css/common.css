@@ -73,7 +73,6 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
   main.wrap > section:nth-child(even) { background:var(--card); }
   main.wrap > section:nth-child(odd):not(.hero) { background:var(--bg); }
   #top.hero { display:grid; grid-template-columns:3fr 2fr; align-items:center; gap:28px; }
-  .hero-art { background:white url(/assets/img/hero.webp) center/contain no-repeat; border-radius:16px; aspect-ratio:1.2; }
   .section-intro,.service-desc { color:var(--ink2); font-weight:400; }
   .section-intro a,.service-more { color:var(--g700); font-weight:700; }
   #service .service-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -118,3 +117,24 @@ body { word-break:keep-all; overflow-wrap:break-word; }
 .other-tools .tcard b { color:var(--ink); }
 .other-tools .tcard span:not(.badge) { color:var(--mute,#6e8079); font-weight:400; font-size:14px; }
 .other-tools .tcard .badge { font-size:12px; color:var(--g700); }
+
+.role-badge { display:inline-block; width:fit-content; padding:2px 8px; border:1px solid transparent; border-radius:5px; font-size:12px; font-weight:700; line-height:1.5; }
+.role-badge.role-check { color:#fff; background:#17614a; }
+.role-badge.role-ready { color:#17614a; background:#e8f4d6; }
+.role-badge.role-practical { color:#17614a; background:#fff; border-color:#17614a; }
+.role-badge.role-pdf { color:#783c09; background:#fff0d8; }
+.role-badge.role-article { color:#174e72; background:#e6f3ff; }
+.result-thumb { display:none; }
+@media (min-width:768px) {
+  .result-thumb { display:block; box-sizing:border-box; width:100%; height:110px; position:relative; overflow:hidden; border:1px solid var(--line); border-radius:6px; background:var(--bg); margin:0; }
+  .result-thumb img { width:100%; height:100%; object-fit:contain; display:block; transition:transform .18s ease; }
+  .result-thumb figcaption { position:absolute; top:5px; right:6px; padding:1px 5px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink2); font-size:11px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .result-thumb:hover img { transform:scale(1.05); } }
+@media(max-width:720px) { .fabs [href="/tools/calendar.html"] { display:none; } }
+
+@media (min-width:721px) {
+  body .fabs .fab.role-check {color:#fff;background:#17614a}
+  body .fabs .fab.role-ready {color:#17614a;background:#e8f4d6;border:1px solid #d7e8bf}
+  body .fabs .fab.role-practical {color:#17614a;background:#fff;border:1px solid #17614a}
+}

@@ -154,184 +154,272 @@ main [id] { scroll-margin-top:80px; }
 @media(max-width:800px) { .issue-row { grid-template-columns:1fr; } .resource-list,.service-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .resource-list { grid-template-columns:1fr; } }
 .hsearch{position:relative;max-width:640px;margin:0 0 18px}.hs-box{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}.hs-box input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:8px 0;color:#10231c;background:transparent;min-width:0}.hres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;color:#10231c;border:1px solid #dbe4df;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:420px;overflow:auto;padding:6px}.hres[hidden]{display:none}.hres a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;color:#10231c}.hres a:hover,.hres a.on{background:#eef6f1}.hres b{display:block;font-size:15px}.hres small{display:block;color:#6e8079;font-size:13px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hres .c{display:inline-block;font-size:11px;font-weight:700;color:#17614a;background:#e8f4d6;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}.hres .none{padding:12px 10px;font-size:14px;color:#3d5249}.hres .none a{display:inline;padding:0;color:#17614a;font-weight:700}.hquick{margin:10px 0 0;font-size:14px;color:#cfe3d9}.hquick a{display:inline-block;margin-left:10px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(max-width:720px){.hquick a{margin:4px 10px 0 0}.hquick{line-height:1.9}}</style>
-<link rel="stylesheet" href="/assets/css/common.css?v=6c8f25be">
+<link rel="stylesheet" href="/assets/css/common.css?v=5d786aee">
 <style>
 #tools .tool-preview { justify-self:stretch; aspect-ratio:16/10; }
 @media screen and (min-width:1024px) { #tools .tool-mobile { display:none; } }
 </style>
-<noscript><style>#tools .tool-preview { display:none; }</style></noscript>
-</head>
+
+<style>
+body { padding:0; }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline:2px solid var(--g500); outline-offset:3px; }
+.gh .gh-mobile:not([open]) nav { display:none; }
+.gh-inner,.gf-inner { max-width:1240px; }
+.gh .gh-brand { overflow-wrap:anywhere; }
+main.wrap.home-layout:has(#tools) { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; max-width:1240px; padding:28px 22px 8px; align-items:start; }
+.home-main,.home-rail { min-width:0; }
+#top.hero { display:block; margin:0; padding:clamp(24px,4vw,48px); border-radius:12px; }
+.hero h1 { margin:0 0 12px; font-size:clamp(27px,3.2vw,42px); line-height:1.35; }
+.hero-lead { margin:0 0 20px; font-size:16px; word-break:keep-all; }
+.hero-btns .btn { padding:10px 15px; border-radius:7px; }
+.hsearch { margin:12px 0 0; max-width:none; }
+.hs-box { border:1px solid var(--line); border-radius:8px; box-shadow:none; }
+.hs-box > span { font-size:22px; line-height:1; color:var(--g700); }
+.home-main > section:not(.hero) { padding:0; margin-top:34px; }
+.section-heading { display:flex; gap:8px 16px; flex-wrap:wrap; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+.section-heading h2,.sh h2 { font-size:23px; letter-spacing:-.03em; }
+.section-heading a,.tool-action,.rail-more,.more-link { color:var(--g700); font-size:14px; font-weight:700; }
+.section-heading a:hover,.tool-action:hover,.rail-more:hover,.rail-list a:hover,.rail-official a:hover { text-decoration:underline; text-underline-offset:3px; }
+#tools .tool-cards { margin:0; gap:10px; }
+#tools .tcard { padding:14px 16px; gap:4px; border-radius:9px; }
+#tools .tcard .badge { font-family:inherit; color:var(--g700); font-size:12px; font-weight:700; }
+#tools .tcard h3 { font-size:17px; line-height:1.45; word-break:keep-all; }
+#tools .tcard p { font-size:13px; line-height:1.5; color:var(--ink2); }
+.tool-action { margin-top:4px; }
+.reading-list,.rail-list,.apply-list { list-style:none; }
+.reading-list { border-top:2px solid var(--g700); background:var(--card); }
+.reading-row { display:grid; grid-template-columns:4.5em auto minmax(0,1fr); gap:7px; align-items:center; min-height:41px; padding:8px 12px; border-bottom:1px solid var(--line); font-size:14px; }
+.reading-type { color:var(--g700); font-weight:700; }
+.reading-row strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.reading-row:hover { background:var(--bg); }
+#posts .rail-more { margin-top:8px; }
+#cases .sh { margin-bottom:3px; }
+#cases > .sub { margin:0 0 12px; color:var(--ink2); }
+#cases .cases { gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+#cases .case { padding:8px; border-radius:9px; }
+#cases .ba { gap:4px; }
+#cases .ba img { height:clamp(90px,10vw,140px); border-radius:5px; }
+#cases .ba figcaption { left:3px; top:3px; padding:2px 4px; white-space:nowrap; }
+#service .service-list { margin:0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+#service .service-list a { display:block; background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:11px 3px; text-align:left; }
+#service .service-desc { display:block; font-size:13px; font-weight:400; color:var(--ink2); }
+#service .service-more { display:none; }
+.home-rail { border:1px solid var(--line); border-top:3px solid var(--g700); border-radius:10px; background:var(--card); }
+main.wrap.home-layout > .home-rail > .rail-block { padding:16px 18px; border-bottom:1px solid var(--line); }
+.rail-block h2 { margin:0; font-size:18px; letter-spacing:-.025em; line-height:1.45; }
+.rail-note { color:var(--ink2); font-size:13px; margin-top:2px; }
+.rail-list { margin:6px 0 0; }
+.rail-list li { padding:7px 0; font-size:14px; line-height:1.42; border-top:1px solid var(--line); }
+.rail-list li:first-child { border-top:0; }
+.rail-list strong,.rail-list small { display:block; }
+.rail-list small { color:var(--ink2); font-size:12px; margin-top:2px; }
+.rail-list .law-row { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-items:center; }
+.rail-list .countdown { grid-column:2; grid-row:1 / span 2; padding:2px 6px; border-radius:4px; color:var(--g900); background:var(--lime2); font:700 12px/1.5 var(--mono); }
+.rail-more { display:inline-block; margin-top:4px; font-size:13px; }
+.apply-list { margin-top:5px; line-height:1.35; font-size:14px; }
+.apply-list li + li { border-top:1px solid var(--line); }
+.apply-list a { display:flex; justify-content:space-between; padding:7px 0; }
+.apply-list a::after { content:"↗"; color:var(--g700); }
+.apply-list a:hover { color:var(--g700); }
+.rail-consult { background:#edf4ef; }
+.rail-consult p { margin:3px 0 8px; font-size:13px; color:var(--ink2); }
+.rail-consult div { display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; font-size:13px; font-weight:700; }
+.rail-consult a:first-child { border:1px solid var(--g700); border-radius:6px; padding:5px 9px; color:var(--g700); }
+.rail-official { display:flex; justify-content:center; gap:3px; align-items:center; padding:12px 6px; font-size:11px; white-space:nowrap; color:var(--g700); }
+.gf { margin-top:24px; }
+@media (min-width:1024px) {
+  main.wrap.home-layout:has(#tools) { grid-template-columns:minmax(0,7fr) minmax(0,3fr); gap:22px; }
+  #tools .tool-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (1024px <= width < 1120px) { .rail-official { font-size:10px; gap:2px; } }
+@media (max-width:1023px) {
+  #cases .cases { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  main.wrap.home-layout:has(#tools) { padding:16px 14px 0; }
+  .desktop-break { display:none; }
+  .hero-btns .btn { flex:0 1 auto; font-size:14px; }
+  .hero-lead { font-size:14px; }
+  .home-main > section:not(.hero) { margin-top:26px; }
+  .section-heading h2,.sh h2 { font-size:20px; }
+  .section-heading a { font-size:12px; }
+  .reading-row { grid-template-columns:4.1em auto minmax(0,1fr) auto auto; padding-inline:7px; gap:4px; font-size:12px; }
+  #cases .cases,#service .service-list { grid-template-columns:minmax(0,1fr); }
+  #cases .ba img { height:124px; }
+}
+</style>
+<style>
+.reading-links { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:5px; }
+#tools .tool-basis { color:#5c6963; font-size:12px; }
+#tools .tool-basis a:hover { text-decoration:underline; }
+@media(max-width:1023px) { .home-main .result-thumb {display:none} }
+</style>
+<style>
+#tools .tool-basis {color:#5c6963;font-size:12px}
+.home-layout .tcard .result-thumb {margin:0 0 5px}
+@media(max-width:720px){body:has(.home-layout):has(.fabs) {padding-bottom:72px}}
+</style></head>
 <body>
-
-<div class="sys"><div class="wrap">
-  <span><span class="dot"></span>SAFETY SYSTEM · ONLINE</span>
-  <span>위험성평가</span><span>·</span><span>중대재해처벌법</span><span>·</span><span>안전보건관리체계</span><span>·</span><span>산업안전보건법</span>
-</div></div>
-
 <header class="gh"><div class="gh-inner">
   <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
   <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/" aria-current="page">홈</a>
-      <a href="/tools/">무료 도구</a>
-      <a href="/ref/">자료실</a>
-      <a href="/case/">개선 사례</a>
-      <a href="/letter/">이슈레터</a>
-      <a href="/service/">서비스</a><a class="pc-only" href="#check" data-open-check>자가진단</a></nav>
+      <a href="/tools/index.html">무료 도구</a>
+      <a href="/ref/index.html">자료실</a>
+      <a href="/case/index.html">개선 사례</a>
+      <a href="/letter/index.html">이슈레터</a>
+      <a href="/service/index.html">서비스</a><a class="pc-only" href="#check" data-open-check>자가진단</a></nav>
   <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a>
-  <a class="gh-tools" href="/tools/">무료 도구</a>
+  <a class="gh-tools" href="/tools/index.html">무료 도구</a>
   <details class="gh-mobile"><summary aria-label="전체 메뉴">☰</summary>
     <nav aria-label="모바일 주요 메뉴"><a href="/" aria-current="page">홈</a>
-      <a href="/tools/">무료 도구</a>
-      <a href="/ref/">자료실</a>
-      <a href="/case/">개선 사례</a>
-      <a href="/letter/">이슈레터</a>
-      <a href="/service/">서비스</a>
+      <a href="/tools/index.html">무료 도구</a>
+      <a href="/ref/index.html">자료실</a>
+      <a href="/case/index.html">개선 사례</a>
+      <a href="/letter/index.html">이슈레터</a>
+      <a href="/service/index.html">서비스</a>
       <a href="#check" data-open-check>자가진단</a>
       <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a></nav>
   </details>
 </div></header>
 
-<main class="wrap">
+<main class="wrap home-layout">
+<div class="home-main">
 
-<section class="hero" id="top"><div class="hero-copy">
-  <span class="hero-tag">제조업 사업주 · 안전담당자를 위한 안전보건 컨설팅</span>
-  <h1>위험성평가·중대재해 대응,<br><em>서류가 아니라 현장이 바뀌게</em> 돕습니다</h1>
-  <p class="hero-lead">2027년 위험성평가 과태료 시행, 늘어나는 감독. 우리 사업장이 무엇부터 해야 할지 현장을 직접 보고 함께 정리합니다.</p>
-  <div class="hsearch" role="search">
-    <label class="hs-box"><span aria-hidden="true">🔎</span><input type="search" id="hq" placeholder="무엇을 찾으세요? 예: 과태료, TBM, MSDS, 관리감독자" autocomplete="off" aria-label="홈페이지 자료 검색" aria-controls="hres"></label>
-    <div class="hres" id="hres" role="listbox" hidden></div>
-    <p class="hquick">바로가기 <a href="/tools/">무료 도구</a><a href="/ref/">서식·자료</a><a href="/case/">개선 사례</a><a href="/letter/">이슈레터</a></p>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">위험성평가·중대재해 대응을<br class="desktop-break"> 현장에 맞게 돕습니다</h1>
+    <p class="hero-lead">제조업 사업주와 안전담당자가 챙길 법정 의무와 현장 개선을 함께 정리합니다.</p>
+    <div class="hero-btns">
+      <a class="btn p" href="#tools">무료 도구 보기 →</a>
+      <a class="btn s" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a>
+    </div>
   </div>
-  <ul class="hero-badges">
-    <li>고용노동부 지정 안전관리전문기관 <b>2025·2026 S등급</b></li>
-    <li>근로자안전보건교육기관</li>
-    <li>안전보건공단 안전보건관리체계 컨설팅기관</li>
-    <li>위험성평가 <b>300+</b> 사업장 수행</li>
-  </ul>
-  <p class="byline" id="about">컨설턴트 박준서 · 산업안전기사 · 인간공학기사 · 산업위생관리기사 · ISO 45001 심사원 · 현장·컨설팅 경력 9년</p>
-  <div class="hero-btns">
-    <a class="btn p" href="#tools">무료 도구 바로 쓰기 →</a>
-    <a class="btn s" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a>
-    <a class="btn s" href="tel:0502-1944-9499">☎ 0502-1944-9499</a>
-  </div>
-</div><div class="hero-art pc-only" role="img" aria-label="제조 현장 안전점검 일러스트"></div>
 </section>
-
-<section id="tools"><h2 id="check">무료 실무 도구</h2><p class="pc-only section-intro">표지를 만들거나 서류를 점검하려면 아래에서 작업을 고르세요. <a href="#check" data-open-check>관리체계 자가진단 열기 →</a></p>
-<div class="tool-cards">
-<article class="tcard big">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/risk-check.webp" width="640" height="400" loading="lazy" alt="위험성평가 자가점검·평가표 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 01</span>
-  <h2>위험성평가 자가점검·평가표</h2>
-  <p class="compact-summary">13개 항목·평가표 입력<span class="compact-result"> → 점수·보완 방법·A4 인쇄</span></p><span class="pc-detail"><small>이런 분께</small>위험성평가를 처음 하거나 점검 전에 확인할 때</span><span class="pc-detail"><small>받는 결과</small>점수·보완 방법·개선 전·후 집계·A4 인쇄</span>
-  <small>3분~</small>
-  <a class="btn-run" href="/tools/risk-check.html" aria-label="위험성평가 자가점검·평가표 바로 쓰기">바로 쓰기 →</a>
-</article>
-<article class="tcard big">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/ghs-label.webp" width="640" height="400" loading="lazy" alt="MSDS 경고표지 만들기 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 02</span>
-  <h2>MSDS 경고표지 만들기</h2>
-  <p class="compact-summary">MSDS PDF 1개<span class="compact-result"> → 용기 경고표지·소분 라벨·관리요령</span></p><span class="pc-detail"><small>이런 분께</small>MSDS를 보고 용기에 붙일 표지를 만들 때</span><span class="pc-detail"><small>받는 결과</small>용기 경고표지·소분 라벨·작업공정별 관리요령</span>
-  <a class="btn-run" href="/tools/ghs-label.html" aria-label="MSDS 경고표지 만들기 바로 쓰기">바로 쓰기 →</a>
-</article>
-<article class="tcard">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/documents.webp" width="640" height="400" loading="lazy" alt="비치서류 자가점검 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 03</span>
-  <h2>비치서류 자가점검</h2>
-  <p class="compact-summary">29개 항목 체크<span class="compact-result"> → 서류 지도·빠진 서류</span></p><span class="pc-detail"><small>이런 분께</small>점검 전에 빠진 서류를 찾을 때</span><span class="pc-detail"><small>받는 결과</small>분야별 서류 지도와 빠진 서류 목록</span>
-  <a class="btn-run" href="/tools/documents.html" aria-label="비치서류 자가점검 바로 쓰기">바로 쓰기 →</a>
-</article>
-<article class="tcard">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/duties.webp" width="640" height="400" loading="lazy" alt="우리 회사 의무 확인 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 04</span>
-  <h2>우리 회사 의무 확인</h2>
-  <p class="compact-summary">근로자 수 1개 입력<span class="compact-result"> → 선임·교육·위험성평가 의무</span></p><span class="pc-detail"><small>이런 분께</small>인원수에 따른 제조업 의무를 확인할 때</span><span class="pc-detail"><small>받는 결과</small>선임·교육·위험성평가 의무 목록</span>
-  <a class="btn-run" href="/tools/duties.html" aria-label="우리 회사 의무 확인 바로 쓰기">바로 쓰기 →</a>
-</article>
-<article class="tcard">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/tbm.webp" width="640" height="400" loading="lazy" alt="TBM·작업 전 점검표 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 05</span>
-  <h2>TBM·작업 전 점검표</h2>
-  <p class="compact-summary">작업 고르기<span class="compact-result"> → 오늘의 위험 3가지·점검·서명 출력</span></p><span class="pc-detail"><small>이런 분께</small>매일 작업 전 TBM을 해야 하는 반장·관리감독자</span><span class="pc-detail"><small>받는 결과</small>공유한 위험·대책, 작업 시작 전 점검 결과, 참석자 서명 1장</span>
-  <a class="btn-run" href="/tools/tbm.html" aria-label="TBM 작업 전 점검표 바로 쓰기">바로 쓰기 →</a>
-</article>
-<article class="tcard">
-  <figure class="tool-preview">
-    <template><img src="/assets/img/tools/self-check.webp" width="640" height="400" loading="lazy" alt="1분 자가진단 결과 화면 예시"></template>
-    <figcaption aria-hidden="true">예시</figcaption>
-  </figure>
-  <span class="badge">TOOL 06</span>
-  <h2>1분 자가진단</h2>
-  <p class="compact-summary">7대 요소 7문항<span class="compact-result"> → 관리체계 점수</span></p><span class="pc-detail"><small>이런 분께</small>우리 사업장의 관리체계 준비 수준을 살펴볼 때</span><span class="pc-detail"><small>받는 결과</small>7대 요소별 점검 결과와 관리체계 점수</span>
-  <small>약 1분</small>
-  <a class="btn-run" href="/#check" data-open-check aria-label="1분 자가진단 바로 쓰기">바로 쓰기 →</a>
-</article>
+<div class="hsearch" role="search">
+  <label class="hs-box"><span aria-hidden="true">⌕</span><input type="search" id="hq" placeholder="도구·자료 검색 (예: 위험성평가, TBM)" autocomplete="off" aria-label="홈페이지 자료 검색" aria-controls="hres"></label>
+  <div class="hres" id="hres" role="listbox" hidden></div>
 </div>
-<a class="more-link" href="/tools/">도구 모두 보기 →</a></section>
-
-<section id="subscribe"><div class="issue-row"><h2 id="letter">이슈레터</h2><!-- AUTO:latest-letter-home --><a class="issue-latest" href="/letter/vol06.html"><img src="/letter/vol06-thumb.jpg" width="64" height="56" alt="" loading="lazy"><span><small>Vol.06 · 2026년 12월 2주</small><strong>배달종사자 안전교육, 계약 전 이수부터</strong></span></a><a class="btn-dl" href="/letter/pdf/safety-issue-vol06.pdf" download>📥 전문 PDF</a><!-- /AUTO:latest-letter-home --><a href="/letter/">지난 호 모두 보기 →</a></div></section>
-
-<section id="posts"><h2>무료 자료 · 서식 내려받기</h2><p class="pc-only section-intro">점검·교육·회의에 필요한 자료를 골라 상세 페이지에서 내려받으세요.</p>
-<div class="resource-list" id="links">
-  <a class="btn-dl" href="/ref/risk-assessment-fines.html"><span>위험성평가 과태료 ⬇</span><span class="pc-detail"><small>이런 분께</small>위험성평가 의무를 점검할 때</span><span class="pc-detail"><small>받는 결과</small>과태료 기준표와 자가점검 10문항</span></a>
-  <a class="btn-dl" href="/ref/cold-stress-checklist.html"><span>한파 체크리스트 ⬇</span><span class="pc-detail"><small>이런 분께</small>한파에 대비해 작업장을 점검할 때</span><span class="pc-detail"><small>받는 결과</small>한랭질환 예방·휴게시설 점검표</span></a>
-  <a class="btn-dl" href="/ref/safety-system-docs.html"><span>안전보건관리체계 서류철 13종 ⬇</span><span class="pc-detail"><small>이런 분께</small>안전보건 기록을 처음 정리할 때</span><span class="pc-detail"><small>받는 결과</small>분야별 서류 양식 13종</span></a>
-  <a class="btn-dl" href="/ref/tbm-meeting-log.html"><span>TBM 회의록 양식 ⬇</span><span class="pc-detail"><small>이런 분께</small>작업 전 위험과 참석자를 기록할 때</span><span class="pc-detail"><small>받는 결과</small>TBM 회의록 A4 1쪽</span></a>
-  <a class="btn-dl" href="/ref/risk-assessment-training.html"><span>위험성평가 교육자료 ⬇</span><span class="pc-detail"><small>이런 분께</small>근로자에게 위험성평가 절차를 설명할 때</span><span class="pc-detail"><small>받는 결과</small>교육용 PDF 23장</span></a>
-  <a class="btn-dl" href="/ref/supervisor-forms.html"><span>관리감독자 양식 ⬇</span><span class="pc-detail"><small>이런 분께</small>관리감독자 업무를 점검할 때</span><span class="pc-detail"><small>받는 결과</small>지정서·주간 점검표·반기 평가표</span></a>
-</div><a class="more-link" id="column" href="/ref/">자료실 전체 보기 →</a></section>
-
+<section id="tools" class="home-section" aria-labelledby="check">
+  <header class="section-heading"><h2 id="check">무료 실무 도구</h2><a href="/tools/index.html">도구 모두 보기 →</a></header>
+  <div class="tool-cards">
+<!-- AUTO:home-tools --><article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/risk-check.webp" alt="위험성평가 자가점검·평가표 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-check">자가점검</span><h3>위험성평가 자가점검·평가표</h3><p>13개 항목·평가표 입력 → 점수·보완 방법·A4 인쇄</p><p class="tool-basis"><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1034211187">산안법 제36조</a></p><a class="tool-action" href="/tools/risk-check.html" aria-label="위험성평가 자가점검·평가표 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/ghs-label.webp" alt="MSDS 경고표지·관리요령 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-practical">실무 도구</span><h3>MSDS 경고표지·관리요령</h3><p>MSDS PDF → 용기 경고표지·소분 라벨·관리요령</p><p class="tool-basis"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1024055001">산안법 제115조</a></p><a class="tool-action" href="/tools/ghs-label.html" aria-label="MSDS 경고표지·관리요령 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/documents.webp" alt="비치서류 자가점검 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-check">자가점검</span><h3>비치서류 자가점검</h3><p>29개 서류 체크 → 서류 지도·빠진 서류</p><a class="tool-action" href="/tools/documents.html" aria-label="비치서류 자가점검 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/duties.webp" alt="우리 회사 의무 확인 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-check">자가점검</span><h3>우리 회사 의무 확인</h3><p>상시근로자 수 → 선임·교육·위험성평가 의무</p><a class="tool-action" href="/tools/duties.html" aria-label="우리 회사 의무 확인 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/tbm.webp" alt="TBM·작업 전 점검표 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-ready">바로 쓰기</span><h3>TBM·작업 전 점검표</h3><p>작업 고르기 → 오늘의 위험 3가지·점검·서명 출력</p><a class="tool-action" href="/tools/tbm.html" aria-label="TBM·작업 전 점검표 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/self-check.webp" alt="1분 자가진단 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-check">자가점검</span><h3>1분 자가진단</h3><p>7대 요소 질문 → 관리체계 점수</p><a class="tool-action" href="#check" data-open-check aria-label="1분 자가진단 시작하기">시작하기 →</a></article>
+<article class="tcard"><figure class="result-thumb"><img src="/assets/img/tools/calendar.webp" alt="이달의 안전보건 할 일 결과 예시" width="640" height="400" decoding="async" loading="lazy"><figcaption>예시</figcaption></figure><span class="role-badge role-ready">바로 쓰기</span><h3>이달의 안전보건 할 일</h3><p>상시근로자 수와 작업 → 이번 달 할 일·1년 일정표</p><a class="tool-action" href="/tools/calendar.html" aria-label="이달의 안전보건 할 일 시작하기">시작하기 →</a></article><!-- /AUTO:home-tools -->
+</div>
+</section>
+<section id="posts" class="home-section"><div id="subscribe">
+  <header class="section-heading"><h2>이슈레터·칼럼·자료</h2><a href="/ref/index.html">자료실 전체 보기 →</a></header>
+  <ul class="reading-list" id="links">
+    <!-- AUTO:latest-letter-home --><li><a class="reading-row" href="/letter/vol06.html"><span class="reading-type">이슈레터</span><span aria-hidden="true">·</span><strong title="배달종사자 안전교육, 계약 전 이수부터">배달종사자 안전교육, 계약 전 이수부터</strong></a></li><!-- /AUTO:latest-letter-home -->
+    <li><a class="reading-row" href="/industry/manufacturing.html"><span class="reading-type">칼럼</span><span aria-hidden="true">·</span><strong title="제조업 안전관리, 현장에서 가장 자주 지적하는 위험 4가지는?">제조업 안전관리, 현장에서 가장 자주 지적하는 위험 4가지는?</strong></a></li>
+    <li><a class="reading-row" href="/column/risk-assessment-revision.html"><span class="reading-type">칼럼</span><span aria-hidden="true">·</span><strong title="위험성평가 과태료 신설, 규제 강화일까 기회일까?">위험성평가 과태료 신설, 규제 강화일까 기회일까?</strong></a></li>
+    <li><a class="reading-row" href="/ref/risk-assessment-fines.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="위험성평가 과태료">위험성평가 과태료</strong></a></li>
+    <li><a class="reading-row" href="/ref/cold-stress-checklist.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="한파 체크리스트">한파 체크리스트</strong></a></li>
+    <li><a class="reading-row" href="/ref/safety-system-docs.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="안전보건관리체계 서류철 13종">안전보건관리체계 서류철 13종</strong></a></li>
+    <li><a class="reading-row" href="/ref/tbm-meeting-log.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="TBM 회의록 양식">TBM 회의록 양식</strong></a></li>
+    <li><a class="reading-row" href="/ref/risk-assessment-training.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="위험성평가 교육자료">위험성평가 교육자료</strong></a></li>
+    <li><a class="reading-row" href="/ref/supervisor-forms.html"><span class="reading-type">자료</span><span aria-hidden="true">·</span><strong title="관리감독자 양식">관리감독자 양식</strong></a></li>
+  </ul>
+  <div class="reading-links"><a class="rail-more" id="letter" href="/letter/index.html">이슈레터 지난 호 →</a> <a class="rail-more" href="/column/index.html">칼럼 모음 →</a></div></div>
+</section>
 <section id="cases">
   <div class="sh"><h2>현장에서 이렇게 바꿨습니다</h2></div>
-  <p class="sub" style="margin:-8px 0 16px">제조 현장을 직접 점검하며 찍은 위험과 개선 전·후 사진입니다. 사업장 이름과 지역은 밝히지 않습니다.</p>
+  <p class="sub" >제조 현장을 직접 점검하며 찍은 위험과 개선 전·후 사진입니다. 사업장 이름과 지역은 밝히지 않습니다.</p>
   <div class="grid cases">
     <a class="card case" href="/case/c-219.html"><div class="ba"><figure><img src="/case/img/c-219-before.jpg" alt="핸드그라인더 안전덮개를 떼고 쓰면 어떻게 될까 개선 전 사진" loading="lazy"><figcaption>개선 전</figcaption></figure><figure><img src="/case/img/c-219-after.jpg" alt="핸드그라인더 안전덮개를 떼고 쓰면 어떻게 될까 개선 후 사진" loading="lazy"><figcaption>개선 후</figcaption></figure></div><h4>핸드그라인더 안전덮개를 떼고 쓰면 어떻게 될까?</h4><p class="sub">휴대용 그라인더 · 위험성 상→하</p></a>
     <a class="card case" href="/case/c-215.html"><div class="ba"><figure><img src="/case/img/c-215-before.jpg" alt="분전반 앞에 자재를 쌓아 두면 어떤 위험이 있을까 개선 전 사진" loading="lazy"><figcaption>개선 전</figcaption></figure><figure><img src="/case/img/c-215-after.jpg" alt="분전반 앞에 자재를 쌓아 두면 어떤 위험이 있을까 개선 후 사진" loading="lazy"><figcaption>개선 후</figcaption></figure></div><h4>분전반 앞에 자재를 쌓아 두면 어떤 위험이 있을까?</h4><p class="sub">분전반 · 위험성 상→하</p></a>
     <a class="card case" href="/case/c-220.html"><div class="ba"><figure><img src="/case/img/c-220-before.jpg" alt="선반 척에 칩 가드가 없으면 무엇이 위험할까 개선 전 사진" loading="lazy"><figcaption>개선 전</figcaption></figure><figure><img src="/case/img/c-220-after.jpg" alt="선반 척에 칩 가드가 없으면 무엇이 위험할까 개선 후 사진" loading="lazy"><figcaption>개선 후</figcaption></figure></div><h4>선반 척에 칩 가드가 없으면 무엇이 위험할까?</h4><p class="sub">선반 · 위험성 상→하</p></a>
   </div>
-  <div class="more"><a class="btn" style="border:1px solid var(--g700);color:var(--g700);padding:12px 24px;background:#fff" href="/case/">개선 사례 17건 모두 보기 →</a></div>
+  <div class="more"><a class="more-link" href="/case/index.html">개선 사례 17건 모두 보기 →</a></div>
 </section>
+<section id="service" class="home-section">
+  <header class="section-heading"><h2>무엇을 도와드리나요</h2><a href="/service/index.html">서비스 전체 보기 →</a></header>
+  <div class="service-list">
+  <a href="/service/safety-system.html"><span class="service-name">안전보건관리체계 구축</span><span class="pc-only service-desc">관리체계 구축과 반기 점검을 위험성평가에 연결합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/risk-assessment.html"><span class="service-name">위험성평가</span><span class="pc-only service-desc">공정별 위험요인부터 감소대책·근로자 공유·기록까지 함께 정리합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/safety-agency.html"><span class="service-name">안전관리 업무 위탁</span><span class="pc-only service-desc">안전관리자와 안전보건관리담당자의 위탁 대상·업무를 확인합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/hazard-prevention-plan.html"><span class="service-name">유해위험방지계획서 · 자율안전확인</span><span class="pc-only service-desc">계획서 제출 대상·기한과 자율안전확인 결과 신고를 안내합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/ergonomics.html"><span class="service-name">근골격계 유해요인조사</span><span class="pc-only service-desc">반복·중량물 작업을 살펴보고 조사 시기와 진행 순서를 정합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+  <a href="/service/safety-education.html"><span class="service-name">안전보건교육</span><span class="pc-only service-desc">현장 위험요인에 맞춰 근로자·관리감독자 교육을 진행하고 기록합니다.</span><span class="pc-only service-more">자세히 →</span></a>
+</div>
+</section>
+</div>
 
-<section id="service"><h2>무엇을 도와드리나요</h2>
-<div class="service-list">
-  <a href="/service/safety-system.html"><img src="/assets/img/svc-system.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전보건관리체계 구축</span><span class="pc-only service-desc">관리체계 구축과 반기 점검을 위험성평가에 연결합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-  <a href="/service/risk-assessment.html"><img src="/assets/img/svc-risk.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">위험성평가</span><span class="pc-only service-desc">공정별 위험요인부터 감소대책·근로자 공유·기록까지 함께 정리합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-  <a href="/service/safety-agency.html"><img src="/assets/img/svc-agency.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전관리 업무 위탁</span><span class="pc-only service-desc">안전관리자와 안전보건관리담당자의 위탁 대상·업무를 확인합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-  <a href="/service/hazard-prevention-plan.html"><img src="/assets/img/svc-plan.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">유해위험방지계획서 · 자율안전확인</span><span class="pc-only service-desc">계획서 제출 대상·기한과 자율안전확인 결과 신고를 안내합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-  <a href="/service/ergonomics.html"><img src="/assets/img/svc-ergo.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">근골격계 유해요인조사</span><span class="pc-only service-desc">반복·중량물 작업을 살펴보고 조사 시기와 진행 순서를 정합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-  <a href="/service/safety-education.html"><img src="/assets/img/svc-edu.webp" alt="" width="48" height="48" loading="lazy"><span class="service-name">안전보건교육</span><span class="pc-only service-desc">현장 위험요인에 맞춰 근로자·관리감독자 교육을 진행하고 기록합니다.</span><span class="pc-only service-more">자세히 →</span></a>
-</div>
-<div id="consult">
-  <div class="cta band">
-    <div>
-      <h2>궁금한 점은 질문으로 남겨 주세요</h2>
-      <p>법령, 위험성평가, 우리 사업장 상황 — 무엇이든 질문을 남겨 주세요. 영업일 기준 <b>1일 이내 회신</b>을 원칙으로 합니다. 첫 상담 전화·자료 안내·간단한 현장 질문 답변은 <b>무료</b>입니다. 이슈레터는 신청 없이 누구나 볼 수 있습니다.</p>
-    </div>
-    <div class="btns">
-      <a class="btn p" href="https://naver.me/GIIegHdb" id="formLink" target="_blank" rel="noopener">질문 남기기</a>
-      <a class="btn s" href="/letter/">📰 이슈레터 보기</a>
-      <a class="btn s" href="tel:0502-1944-9499">☎ 전화 상담 0502-1944-9499</a>
-    </div>
-  </div>
-</div>
-</section>
+<aside class="home-rail" aria-label="안전보건 일정과 신청">
+  <section class="rail-block rail-first" aria-labelledby="month-title">
+    <h2 id="month-title">이달의 할 일</h2>
+    <p class="rail-note"><span id="side-month">12월</span> · 20~49명 기준 예시</p>
+    <ul class="rail-list" id="month-tasks"></ul>
+    <a class="rail-more" href="/tools/calendar.html">우리 사업장 기준으로 보기 →</a>
+  </section>
+  <section class="rail-block" aria-labelledby="changes-title">
+    <h2 id="changes-title">바뀐 법령</h2>
+    <ul class="rail-list" id="law-upcoming"></ul>
+    <a class="rail-more" href="/ref/law-changes.html">바뀐 법령 전체 →</a>
+  </section>
+  <section class="rail-block" aria-labelledby="apply-title">
+    <h2 id="apply-title">바로 신청·신고</h2>
+    <ul class="apply-list">
+      <li><a href="https://labor.moel.go.kr/minwonApply/minwonFormat.do?searchGubun=&amp;searchRlm=2&amp;searchVal=AH038" target="_blank" rel="noopener">산업재해조사표 제출</a></li>
+      <li><a href="https://labor.moel.go.kr/minwonApply/minwonFormat.do?searchGubun=1&amp;searchRlm=2&amp;searchVal=AD032&amp;urlAddr=%2FminwonRqst%2FAD032.do" target="_blank" rel="noopener">안전·보건관리자 선임 보고</a></li>
+      <li><a href="https://portal.kosha.or.kr/business-apply-search/biz-support/safe-check/" target="_blank" rel="noopener">안전검사 신청</a></li>
+      <li><a href="https://portal.kosha.or.kr/business-apply-search/biz-support/self-report/" target="_blank" rel="noopener">자율안전확인 신고</a></li>
+      <li><a href="https://portal.kosha.or.kr/" target="_blank" rel="noopener">안전보건교육 메뉴</a></li>
+    </ul>
+  </section>
+  <section class="rail-block rail-consult" id="consult" aria-labelledby="consult-title">
+    <h2 id="consult-title">안전보건 상담</h2>
+    <p>영업일 기준 1일 이내 회신</p>
+    <div><a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a> <a href="tel:0502-1944-9499">☎ 0502-1944-9499</a></div>
+  </section>
+  <nav class="rail-official" aria-label="공식 기관"><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a><span aria-hidden="true">·</span><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a><span aria-hidden="true">·</span><a href="https://www.kosha.or.kr/" target="_blank" rel="noopener">안전보건공단</a><span aria-hidden="true">·</span><a href="https://msds.kosha.or.kr/" target="_blank" rel="noopener">MSDS 검색</a></nav>
+</aside>
 </main>
 
-<!-- SELF-CHECK POPUP -->
+<script src="/assets/js/safety-schedule.js"></script>
+<script>
+(() => {
+  const {tasks, laws:allLaws, today:localToday, days} = ScheduleData;
+  const laws = allLaws.filter(law => law.s === "up").sort((a,b) => a.d.localeCompare(b.d));
+  const today = localToday();
+  const month = Number(today.slice(5,7));
+  const calendar = document.getElementById("month-tasks");
+  const changes = document.getElementById("law-upcoming");
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+  document.getElementById("side-month").textContent = month + "월";
+  for (const task of tasks.filter(t => t.m.includes(month) && t.min <= 20 && !t.opt).slice(0,3)) {
+    const item = node("li","");
+    item.append(node("strong",task.n),node("small",task.when));
+    calendar.append(item);
+  }
+  if (!calendar.childElementCount) calendar.append(node("li","이번 달 표시할 예시 일정이 없습니다."));
+  for (const law of laws.filter(entry => entry.d >= today).slice(0,3)) {
+    const item = node("li","","law-row");
+    const link = node("a","");
+    link.href = law.u;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.append(node("strong",law.t));
+    const date = node("small","");
+    const time = node("time",law.d);
+    time.dateTime = law.d;
+    date.append(time);
+    const remaining = days(law.d, today);
+    item.append(link,date,node("span",remaining === 0 ? "D-day" : "D-" + remaining,"countdown"));
+    changes.append(item);
+  }
+  if (!changes.childElementCount) changes.append(node("li","예정된 일정이 없습니다."));
+})();
+</script>
 <dialog id="checkDlg" aria-labelledby="chkTitle">
   <div class="dlg-h"><div class="tool-intro tool-intro-dialog">
 <div class="tool-intro-copy"><span class="tag">SELF-CHECK · 1분</span><h2 id="chkTitle">우리 사업장 <em>안전보건관리체계</em>, 지금 몇 % 갖춰져 있을까요?</h2>
@@ -366,9 +454,10 @@ main [id] { scroll-margin-top:80px; }
 
     <p class="note">※ 자가진단은 참고용입니다. 법적 이행 여부는 사업장 상황에 따라 전문가 확인이 필요합니다.</p>
 </dialog>
-<!-- AUTO:fabs --><div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab" href="#check" data-open-check><i>🧭</i><span>1분 자가진단</span></a><a class="fab" href="/tools/risk-check.html"><i>📝</i><span>위험성평가</span></a><a class="fab" href="/tools/documents.html"><i>📋</i><span>비치서류</span></a><a class="fab" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab" href="/tools/tbm.html"><i>🗣️</i><span>TBM</span></a><a class="fab" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a></div><!-- /AUTO:fabs -->
 
 
+
+<!-- AUTO:fabs --><div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab role-check" data-role="자가점검" title="자가점검" href="#check" data-open-check><i>🧭</i><span>1분 자가진단</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/risk-check.html"><i>📝</i><span>위험성평가</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/documents.html"><i>📋</i><span>비치서류</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab role-ready" data-role="바로 쓰기" title="바로 쓰기" href="/tools/tbm.html"><i>🗣️</i><span>TBM</span></a><a class="fab role-practical" data-role="실무 도구" title="실무 도구" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a><a class="fab role-ready" data-role="바로 쓰기" title="바로 쓰기" href="/tools/calendar.html"><i>📅</i><span>안전보건 달력</span></a></div><!-- /AUTO:fabs -->
 <footer class="gf"><div class="gf-inner" id="orgs">
   <p>운영 컨설턴트 박준서 · 상담 <a href="tel:0502-1944-9499">0502-1944-9499</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a></p>
   <p>함께하는 기관 · 한국산업안전보건기술원 T 031-8002-4117 F 031-234-3649 · 코리아세이프티(주) T 031-225-2280 F 031-225-2281</p>
@@ -428,28 +517,7 @@ if(location.hash==='#check')openChk();
 window.addEventListener('hashchange',()=>{if(location.hash==='#check')openChk();});
 const onScr=()=>document.body.classList.toggle('scrolled',scrollY>240);addEventListener('scroll',onScr,{passive:true});onScr();
 </script>
-<script>
-(() => {
-  const previews = document.querySelectorAll('#tools .tool-preview');
-  const load = preview => {
-    const template = preview.querySelector('template');
-    template.replaceWith(template.content);
-  };
-  if (!('IntersectionObserver' in window)) {
-    previews.forEach(load);
-    return;
-  }
-  // Keep the images out of the browser’s lazy-load lookahead until the cards are in view.
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      load(target);
-    }
-  });
-  previews.forEach(preview => observer.observe(preview));
-})();
-</script>
-<script>(()=>{const q=document.getElementById("hq"),box=document.getElementById("hres");if(!q)return;let IDX=null,cur=-1;const load=()=>IDX?Promise.resolve(IDX):fetch("/search-index.json").then(r=>r.json()).then(j=>IDX=j).catch(()=>IDX=[]);const n=t=>(t||"").toLowerCase().replace(/\s+/g,"");const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const run=()=>{const v=q.value.trim();if(!v){box.hidden=true;return}load().then(ix=>{const toks=v.toLowerCase().split(/\s+/).filter(Boolean).map(n);const res=ix.map(x=>{const T=n(x.t),D=n(x.d),K=n(x.k);let s=0;for(const t of toks){const a=T.includes(t)?3:0,b=K.includes(t)?2:0,c=D.includes(t)?1:0;if(!(a||b||c))return null;s+=a+b+c}return[s,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);cur=-1;box.innerHTML=res.length?res.map(([s,x],i)=>`<a role="option" href="${x.u}"${x.u==="/#check"?" data-open-check":""}><b><span class="c">${esc(x.c)}</span>${esc(x.t)}</b><small>${esc(x.d)}</small></a>`).join(""):`<p class="none">"${esc(v)}" 에 맞는 자료가 아직 없습니다. <a href="/ref/">자료실 전체 보기</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a></p>`;box.hidden=false})};q.addEventListener("input",run);q.addEventListener("focus",()=>{load();if(innerWidth<720)setTimeout(()=>q.scrollIntoView({block:"start",behavior:"smooth"}),250);if(q.value.trim())run()});q.addEventListener("keydown",e=>{const L=[...box.querySelectorAll("a[role=option]")];if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!L.length)return;e.preventDefault();cur=(cur+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach((a,i)=>a.classList.toggle("on",i===cur));L[cur].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){const a=L[cur>=0?cur:0];if(a){e.preventDefault();a.click()}}else if(e.key==="Escape"){q.value="";box.hidden=true}});document.addEventListener("click",e=>{if(!e.target.closest(".hsearch"))box.hidden=true});box.addEventListener("click",e=>{const a=e.target.closest("a[data-open-check]");if(a){e.preventDefault();box.hidden=true;const b=document.querySelector(".btn-run[data-open-check]");b&&b.click()}})})();</script>
+
+<script>(()=>{const q=document.getElementById("hq"),box=document.getElementById("hres");if(!q)return;let IDX=null,cur=-1;const load=()=>IDX?Promise.resolve(IDX):fetch("/search-index.json").then(r=>r.json()).then(j=>IDX=j).catch(()=>IDX=[]);const n=t=>(t||"").toLowerCase().replace(/\s+/g,"");const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const run=()=>{const v=q.value.trim();if(!v){box.hidden=true;return}load().then(ix=>{const toks=v.toLowerCase().split(/\s+/).filter(Boolean).map(n);const res=ix.map(x=>{const T=n(x.t),D=n(x.d),K=n(x.k);let s=0;for(const t of toks){const a=T.includes(t)?3:0,b=K.includes(t)?2:0,c=D.includes(t)?1:0;if(!(a||b||c))return null;s+=a+b+c}return[s,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,8);cur=-1;box.innerHTML=res.length?res.map(([s,x],i)=>`<a role="option" href="${x.u}"${x.u==="/#check"?" data-open-check":""}><b><span class="c">${esc(x.c)}</span>${esc(x.t)}</b><small>${esc(x.d)}</small></a>`).join(""):`<p class="none">"${esc(v)}" 에 맞는 자료가 아직 없습니다. <a href="/ref/index.html">자료실 전체 보기</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a></p>`;box.hidden=false})};q.addEventListener("input",run);q.addEventListener("focus",()=>{load();if(innerWidth<720)setTimeout(()=>q.scrollIntoView({block:"start",behavior:"smooth"}),250);if(q.value.trim())run()});q.addEventListener("keydown",e=>{const L=[...box.querySelectorAll("a[role=option]")];if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!L.length)return;e.preventDefault();cur=(cur+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach((a,i)=>a.classList.toggle("on",i===cur));L[cur].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){const a=L[cur>=0?cur:0];if(a){e.preventDefault();a.click()}}else if(e.key==="Escape"){q.value="";box.hidden=true}});document.addEventListener("click",e=>{if(!e.target.closest(".hsearch"))box.hidden=true});box.addEventListener("click",e=>{const a=e.target.closest("a[data-open-check]");if(a){e.preventDefault();box.hidden=true;const b=document.querySelector(".tool-action[data-open-check]");b&&b.click()}})})();</script>
 </body>
 </html>

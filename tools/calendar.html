@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이달의 안전보건 할 일 | 법정 안전보건 일정·안전보건 업무 달력</title><meta name="description" content="상시근로자 수와 작업을 선택해 법정 안전보건 일정과 안전보건 업무 달력을 확인하고 인쇄하세요.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/common.css?v=5d786aee">
+<style>
+:root{--ink:#10231c;--ink2:#3d5249;--mute:#6e8079;--bg:#f3f6f4;--card:#fff;--line:#dbe4df;--g900:#0f3b2c;--g700:#17614a;--g500:#2a8a68;--lime:#8cc63f;--lime2:#e8f4d6;--warn:#d98e04}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.schedule-wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+.crumb{color:var(--mute);font-size:14px}
+.badge{display:inline-block;background:var(--g700);color:#fff;font:700 12px ui-monospace,Consolas,monospace;border-radius:6px;padding:2px 8px}
+h1{margin:6px 0 2px;font-size:28px}
+.lead{color:var(--ink2);margin:0 0 6px}
+.safe{font-size:13px;color:var(--mute);margin:0 0 18px}
+.news{background:#fff7e6;border:1px solid #f1d9a6;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.news b{color:#8a5a00}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.q{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 14px;font-size:15px;cursor:pointer}
+.chip.on{background:var(--g700);border-color:var(--g700);color:#fff}
+details{margin-top:12px;font-size:14px;color:var(--ink2)}
+details summary{cursor:pointer;color:var(--g700);font-weight:700}
+details label{display:inline-flex;gap:6px;align-items:center;margin:6px 14px 0 0}
+.mhead{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.mhead h2{margin:0;font-size:22px}
+.mbtn{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g500);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card.due{border-left-color:var(--warn)}
+.card h3{margin:0;font-size:17px}
+.when{font-size:13px;font-weight:700;color:var(--g700)}
+.card.due .when{color:#8a5a00}
+.who,.law{font-size:13px;color:var(--mute);margin:0}
+.law a{color:var(--mute)}
+.tool{align-self:flex-start;margin-top:4px;font-size:14px;font-weight:700;color:var(--g700);text-decoration:none;border:1.5px solid var(--g700);border-radius:9px;padding:5px 10px}
+.always{margin-top:14px;background:var(--lime2);border-radius:12px;padding:12px 16px;font-size:14px}
+.always b{display:block;margin-bottom:4px}
+.cta{margin-top:22px;background:var(--lime2);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta h3{margin:0 0 2px;font-size:18px;width:100%}
+.cta p{margin:0 0 6px;width:100%;color:var(--ink2);font-size:14px}
+.btn{border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.g{background:var(--g700);color:#fff}
+.btn.o{background:#fff;color:var(--g700);border:1.5px solid var(--g700)}
+.year{margin-top:26px}
+.year summary{font-size:17px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;margin-top:10px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+td:first-child,th:first-child{text-align:left;min-width:170px}
+td.on{background:var(--lime2);color:var(--g700);font-weight:700}
+.tools{display:flex;gap:8px;margin-top:10px}
+.foot{margin-top:28px;font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:12px}
+@media print{.panel,.mhead button,.cta,.tools,.news,.crumb{display:none}.year{display:block}body{background:#fff}}
+
+.gh .gh-mobile:not([open]) nav {display:none}
+.schedule-wrap {box-sizing:border-box;width:100%;min-width:0}
+.schedule-wrap .crumb a {color:var(--g700)}
+.schedule-wrap .grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#ytable {overflow-x:auto}
+#ytable th:first-child {white-space:normal}
+@media(max-width:600px){ .schedule-wrap .c {grid-template-columns:minmax(0,1fr)} .schedule-wrap .d{grid-row:auto;text-align:left;border:0;display:flex;gap:8px;align-items:center} }
+@media print { .schedule-wrap {padding:0} .fabs,.year .tools {display:none!important} #ytable {overflow:visible} #ytable table {min-width:0;width:100%;font-size:9px} }
+</style></head><body>
+<header class="gh"><div class="gh-inner">
+  <a class="gh-brand" href="/">안전보건 실무 | 컨설턴트 박준서</a>
+  <nav class="gh-desktop" aria-label="주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a><a class="pc-only" href="#check" data-open-check>자가진단</a></nav>
+  <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a>
+  <a class="gh-tools" href="/tools/">무료 도구</a>
+  <details class="gh-mobile"><summary aria-label="전체 메뉴">☰</summary>
+    <nav aria-label="모바일 주요 메뉴"><a href="/">홈</a>
+      <a href="/tools/">무료 도구</a>
+      <a href="/ref/">자료실</a>
+      <a href="/case/">개선 사례</a>
+      <a href="/letter/">이슈레터</a>
+      <a href="/service/">서비스</a>
+      <a href="#check" data-open-check>자가진단</a>
+      <a class="gh-question" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문하기</a></nav>
+  </details>
+</div></header>
+<main class="schedule-wrap">
+<nav class="crumb" aria-label="이동 경로"><a href="/">홈</a> › <a href="/tools/">무료 도구</a> › 이달의 안전보건 할 일</nav>
+<!-- AUTO:role-07 --><span class="role-badge role-ready tool-page-badge">바로 쓰기</span><!-- /AUTO:role-07 -->
+<h1>이달의 안전보건 할 일</h1>
+<p class="lead">상시근로자 수와 작업에 맞춰 법정 안전보건 일정을 확인하세요.</p>
+<p class="safe">입력한 내용은 내 PC 밖으로 나가지 않습니다.</p>
+
+<div class="news"><b>곧 바뀌는 것</b> · 2027-01-01부터 상시 50명 이상(건설업 공사금액 50억원 이상) 사업장에 위험성평가 관련 과태료가 적용됩니다. 그 미만은 2028-01-01부터입니다. <a href="/tools/risk-check.html">위험성평가 자가점검 →</a></div>
+
+<div class="panel">
+  <div class="q">우리 사업장 상시근로자 수는?</div>
+  <div class="chips" id="size"></div>
+  <details><summary>해당하는 작업이 있으면 체크 (선택)</summary>
+    <div id="opts"></div>
+  </details>
+</div>
+
+<div class="mhead"><button class="mbtn" id="prev" aria-label="이전 달">‹</button><h2 id="mt"></h2><button class="mbtn" id="next" aria-label="다음 달">›</button></div>
+<div class="grid" id="cards"></div>
+<div class="always" id="always"></div>
+
+<div class="cta">
+  <h3>우리 사업장 연간 일정, 같이 짜 드릴까요?</h3>
+  <p>업종·공정·기존 일정에 맞춰 실제 날짜로 정리해 드립니다. 회신은 1일 이내입니다.</p>
+  <a class="btn g" href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기 →</a>
+  <a class="btn o" href="tel:050219449499">☎ 0502-1944-9499</a>
+</div>
+
+<details class="year"><summary><b>1년 안전보건 업무 달력 보기</b></summary>
+  <div class="tools"><button class="btn o" onclick="document.querySelector('.year').open=true;print()">일정표 인쇄 🖨</button></div>
+  <div id="ytable"></div>
+</details>
+
+<p class="foot">법령 확인일 2026-12-12. 반기·분기 업무의 '월'은 마감 기준 예시이고, 매년·2년·3년 업무는 사업장 기준일에 따라 달라집니다. 업종·공사금액에 따른 예외는 원문 링크에서 확인하세요.</p>
+</main>
+<!-- AUTO:other-tools --><section class="other-tools"><h2>다른 무료 도구</h2>
+<div class="tool-cards">
+<a class="tcard" href="/tools/risk-check.html"><span class="role-badge role-check">자가점검</span><b>위험성평가 자가점검·평가표</b><span>13개 항목·평가표 입력 → 점수·보완 방법·A4 인쇄</span></a>
+<a class="tcard" href="/tools/ghs-label.html"><span class="role-badge role-practical">실무 도구</span><b>MSDS 경고표지·관리요령</b><span>MSDS PDF → 용기 경고표지·소분 라벨·관리요령</span></a>
+<a class="tcard" href="/tools/documents.html"><span class="role-badge role-check">자가점검</span><b>비치서류 자가점검</b><span>29개 서류 체크 → 서류 지도·빠진 서류</span></a>
+<a class="tcard" href="/tools/duties.html"><span class="role-badge role-check">자가점검</span><b>우리 회사 의무 확인</b><span>상시근로자 수 → 선임·교육·위험성평가 의무</span></a>
+<a class="tcard" href="/tools/tbm.html"><span class="role-badge role-ready">바로 쓰기</span><b>TBM·작업 전 점검표</b><span>작업 고르기 → 오늘의 위험 3가지·점검·서명 출력</span></a>
+<a class="tcard" href="/#check"><span class="role-badge role-check">자가점검</span><b>1분 자가진단</b><span>7대 요소 질문 → 관리체계 점수</span></a>
+</div></section><!-- /AUTO:other-tools -->
+<!-- AUTO:fabs --><div class="fabs" role="navigation" aria-label="무료 점검 도구"><a class="fab role-check" data-role="자가점검" title="자가점검" href="/#check"><i>🧭</i><span>1분 자가진단</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/risk-check.html"><i>📝</i><span>위험성평가</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/documents.html"><i>📋</i><span>비치서류</span></a><a class="fab role-check" data-role="자가점검" title="자가점검" href="/tools/duties.html"><i>🔎</i><span>의무 확인</span></a><a class="fab role-ready" data-role="바로 쓰기" title="바로 쓰기" href="/tools/tbm.html"><i>🗣️</i><span>TBM</span></a><a class="fab role-practical" data-role="실무 도구" title="실무 도구" href="/tools/ghs-label.html"><i>⚠️</i><span>경고표지</span></a><a class="fab" href="/tools/ghs-label.html#guide"><i>📄</i><span>관리요령</span></a><a class="fab role-ready" data-role="바로 쓰기" title="바로 쓰기" href="/tools/calendar.html"><i>📅</i><span>안전보건 달력</span></a></div><!-- /AUTO:fabs -->
+<footer class="gf"><div class="gf-inner" id="orgs">
+  <p>운영 컨설턴트 박준서 · 상담 <a href="tel:0502-1944-9499">0502-1944-9499</a> · <a href="https://naver.me/GIIegHdb" target="_blank" rel="noopener">질문 남기기</a></p>
+  <p>함께하는 기관 · 한국산업안전보건기술원 T 031-8002-4117 F 031-234-3649 · 코리아세이프티(주) T 031-225-2280 F 031-225-2281</p>
+  <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/privacy.html#no-email-collect">이메일무단수집거부</a></p>
+  <p>© 2026 컨설턴트 박준서</p>
+</div></footer>
+<script src="/assets/js/safety-schedule.js"></script>
+<script>
+const {tasks:T,sizes:SIZES,options:OPTS,always:ALWAYS,today} = ScheduleData;
+let size=SIZES[2], on=new Set(), month=Number(today().slice(5,7));
+const $=id=>document.getElementById(id);
+$("size").innerHTML=SIZES.map((s,i)=>`<button class="chip" data-i="${i}">${s[1]}</button>`).join("");
+$("size").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){size=SIZES[i];draw()}};
+$("opts").innerHTML=OPTS.map(o=>`<label><input type="checkbox" value="${o[0]}">${o[1]}</label>`).join("");
+$("opts").onchange=e=>{e.target.checked?on.add(e.target.value):on.delete(e.target.value);draw()};
+$("prev").onclick=()=>{month=month===1?12:month-1;draw()};
+$("next").onclick=()=>{month=month===12?1:month+1;draw()};
+const fits=t=>size[2]>=t.min&&(!t.opt||on.has(t.opt));
+function draw(){
+ [...$("size").children].forEach(b=>b.classList.toggle("on",SIZES[b.dataset.i]===size));
+ [...$("size").children].forEach(b=>b.setAttribute("aria-pressed", String(SIZES[b.dataset.i]===size)));
+ $("mt").textContent=`${month}월 법정 안전보건 일정`;
+ const L=T.filter(t=>fits(t)&&t.m.includes(month));
+ $("cards").innerHTML=L.length?L.map(t=>`<div class="card ${t.m.length<=2?"due":""}"><div class="when">${t.when}</div><h3>${t.n}</h3><p class="who">${t.who}</p><p class="law">근거 <a href="${t.law[1]}" target="_blank" rel="noopener">${t.law[0]}</a></p>${t.tool?`<a class="tool" href="${t.tool[1]}">${t.tool[0]} →</a>`:""}</div>`).join(""):'<p class="who">이번 달 마감 업무는 없습니다. 아래 상시 업무와 1년 일정표를 확인하세요.</p>';
+ const A=ALWAYS.filter(a=>a.opt?on.has(a.opt):size[2]>=(a.min||1));
+ const B=T.filter(t=>fits(t)&&!t.m.length).map(t=>`${t.n}: ${t.when}`);
+ $("always").innerHTML=`<b>매일·매달·기준일 업무</b>${[...A.map(a=>a.t),...B].map(x=>"· "+x).join("<br>")||"· 해당 작업을 체크하면 표시됩니다."}`;
+ const Y=T.filter(t=>fits(t)&&t.m.length);
+ $("ytable").innerHTML=`<table><tr><th>업무</th>${[...Array(12)].map((_,i)=>`<th>${i+1}</th>`).join("")}</tr>${Y.map(t=>`<tr><td>${t.n}</td>${[...Array(12)].map((_,i)=>t.m.includes(i+1)?'<td class="on">●</td>':"<td></td>").join("")}</tr>`).join("")}</table>`;
+}
+draw();
+
+</script></body></html>
