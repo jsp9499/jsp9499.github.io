@@ -50,6 +50,12 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
 @media(max-width:680px) { .tool-cards,.other-tools .tool-cards { grid-template-columns:1fr; } }
 @media print { .other-tools { display:none!important; } }
 
+.fabs { position:fixed; right:18px; bottom:18px; z-index:20; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.fabs .fab { display:flex; align-items:center; gap:8px; background:var(--g700); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:11px 16px; border-radius:99px; box-shadow:0 6px 20px rgba(15,59,44,.3); line-height:1.2; }
+.fabs .fab:hover { background:var(--g900); }
+.fabs .fab i { font-style:normal; }
+.fabs .fab:first-child { background:var(--lime); color:var(--g900); }
+
 /* Reserve space for shortcuts outside the reading column. */
 .tools-page .fabs { display:none; }
 @media screen and (min-width:721px) {
@@ -59,7 +65,12 @@ body { font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui
   body:has(.fabs):not(.tools-page) .gf { padding-bottom:54px; }
 }
 @media screen and (max-width:720px) {
-  body:has(.fabs):not(.tools-page) { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
+  .fabs { left:0; right:0; bottom:0; flex-direction:row; align-items:stretch; gap:0; background:#fff; border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(0,0,0,.08); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .fabs .fab,.fabs .fab:first-child { flex:1; min-width:0; flex-direction:column; gap:2px; background:none; color:var(--g900); box-shadow:none; padding:6px 2px; font-size:11px; border-radius:10px; text-align:center; }
+  .fabs .fab i { font-size:20px; }
+  body:has(.home-layout) .fabs { transition:transform .25s; }
+  body:has(.home-layout):not(.scrolled) .fabs { transform:translateY(110%); }
+  body:has(.fabs):not(.tools-page) { padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
   body.tools-page { padding-bottom:0; }
 }
 
@@ -115,7 +126,7 @@ body { word-break:keep-all; overflow-wrap:break-word; }
 /* 2026-12-07 #46: 다른 무료 도구 카드 모양 통일 */
 .other-tools .tcard { text-decoration:none; gap:6px; }
 .other-tools .tcard b { color:var(--ink); }
-.other-tools .tcard span:not(.badge) { color:var(--mute,#6e8079); font-weight:400; font-size:14px; }
+.other-tools .tcard span:not(.badge):not(.role-badge) { color:var(--mute,#6e8079); font-weight:400; font-size:14px; }
 .other-tools .tcard .badge { font-size:12px; color:var(--g700); }
 
 .role-badge { display:inline-block; width:fit-content; padding:2px 8px; border:1px solid transparent; border-radius:5px; font-size:12px; font-weight:700; line-height:1.5; }
