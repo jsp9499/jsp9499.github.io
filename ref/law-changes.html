@@ -11,7 +11,8 @@ h1{margin:4px 0 2px;font-size:28px}.lead{color:var(--ink2);margin:0 0 16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;cursor:pointer;color:var(--ink2)}.chip.on{background:var(--g700);color:#fff;border-color:var(--g700)}
 .list{display:grid;gap:10px}
 .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:96px 1fr;gap:4px 16px}
-.d{grid-row:span 4;text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.d{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.c .detail{display:grid;gap:4px;min-width:0}
 .d b{display:block;font-size:20px;color:var(--g700)}.d span{font-size:12px;color:var(--mute)}
 .c.soon .d b{color:#b45309}
 .k{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
@@ -90,7 +91,7 @@ function draw(){
      .map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join(" · ");
    const fine=card.fine?`<p class="todo"><b>과태료</b> ${esc(card.fine)}</p>`:"";
    const n=effective(x)==="up"?dd(x.d,base):"시행 중";
-   return `<div class="c ${effective(x)==="up"&&parseInt(n.slice(2))<=30?"soon":""}"><div class="d"><b>${n}</b><span>${x.d}</span></div><h3><span class="k ${effective(x)}">${effective(x)==="up"?"적용 예정":"적용 시작"}</span>${x.t}</h3><div class="law">${x.law}</div><p class="todo"><b>할 일</b> ${x.todo}</p><p class="who">대상: ${x.who}</p>${fine}<div class="src">${sources}</div></div>`;
+   return `<div class="c ${effective(x)==="up"&&parseInt(n.slice(2))<=30?"soon":""}"><div class="d"><b>${n}</b><span>${x.d}</span></div><div class="detail"><h3><span class="k ${effective(x)}">${effective(x)==="up"?"적용 예정":"적용 시작"}</span>${x.t}</h3><div class="law">${x.law}</div><p class="todo"><b>할 일</b> ${x.todo}</p><p class="who">대상: ${x.who}</p>${fine}<div class="src">${sources}</div></div></div>`;
  }).join("");
 }
 draw();
