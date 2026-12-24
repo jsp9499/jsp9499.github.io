@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xOz7wSexeAqec5BGhQl2T1xC+Ivxu5ggLyYRU+AZU1M=' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OBYPggXir7Wcd/vWwIUvAuV7PlRwVFurQ7n/ORw84BM=' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TBM·작업 전 점검표 — 작업만 고르면 오늘의 위험·점검·서명까지 | 컨설턴트 박준서</title>
 <meta name="description" content="작업을 고르면 오늘의 위험 3가지와 대책, 법정 작업 시작 전 점검사항(안전보건규칙 별표 3)이 나옵니다. 체크·참여자·사진 후 바로 출력. 무료·회원가입 없음·저장 안 함.">
@@ -50,8 +50,13 @@ details.more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--i
 .vsel button.on{background:var(--g700);color:#fff}.vq{background:var(--lime2);border-radius:10px;padding:10px 12px;margin-top:10px}.vq b{display:block}.vq .ans{display:none;margin-top:6px;color:var(--g700);font-weight:700}.vq.show .ans{display:block}
 .vcons{border:1px solid #f5d77a;background:#fffbe6;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}.vcons ul{margin:6px 0 6px 18px}.vcons label{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin-top:8px}.vcons input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--g700)}
 #vrecbar{display:none;align-items:center;gap:6px;color:var(--red);font-weight:800;margin:8px 0;justify-content:center}#vrecbar i{width:12px;height:12px;border-radius:50%;background:var(--red);animation:vb 1s infinite}@keyframes vb{50%{opacity:.2}}
-#vcam{display:none;width:100%;max-width:220px;margin:6px auto;border-radius:10px;background:#333;transform:scaleX(-1)}#vout video{display:block;width:100%;max-width:320px;margin:6px auto;border-radius:10px}
-#sheet .vs img{width:31%;border:1px solid #000}
+#vcam{display:none;width:100%;max-width:220px;margin:6px auto;border-radius:10px;background:#333;transform:scaleX(-1)}
+#vstage.split{display:grid;grid-template-rows:1fr 1fr;gap:6px;height:calc(100dvh - 150px);min-height:440px;max-width:520px;margin:10px auto 0}
+#vstage.split #vwrap{max-width:none;margin:0;min-height:0}#vstage.split #vwrap iframe{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+#vstage.split #vcamw{position:relative;min-height:0;border-radius:10px;overflow:hidden;background:#222}#vstage.split #vcam{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;border-radius:0}
+#vstage.split #vrecbar{position:absolute;top:8px;left:8px;margin:0;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.9)}
+#sheet .vs{display:flex;gap:6px}#sheet .vs figure{width:32%;margin:0}#sheet .vs figure img{width:100%;border:1px solid #000}#sheet .vs figcaption{font-size:10px;text-align:center}#vout video{display:block;width:100%;max-width:320px;margin:6px auto;border-radius:10px}
+
 #sheet{display:none}
 body.prev .w>*:not(#pv),body.prev .nav{display:none!important}
 #pv{display:none}body.prev #pv{display:block}
@@ -61,7 +66,7 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
 #sheet h1{font-size:17px;margin:0 0 6px}#sheet .hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;margin-bottom:6px}#sheet .hd div{padding:3px 5px;border:1px solid #ddd}
 #sheet table{width:100%;border-collapse:collapse;margin-bottom:6px}#sheet th,#sheet td{border:1px solid #000;padding:3px 4px;vertical-align:top}#sheet th{background:#e8f4d6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #sheet .st{text-align:center;white-space:nowrap;width:15%}#sheet .sig td{height:26px}#sheet .ph{display:flex;gap:6px;flex-wrap:wrap}#sheet .ph img{width:31%;border:1px solid #000}#sheet .ft{font-size:10px;color:#333}
-@media print{@page{size:A4;margin:11mm}body{background:#fff;padding:0}body *{visibility:visible}.nav,#pvbar,.w>*:not(#pv){display:none!important}#pv,#sheet{display:block!important;border:0;padding:0;overflow:visible}#sheet{font-size:9.5pt}#sheet th,#sheet td{padding:1.8pt 4pt;line-height:1.3}#sheet .ph img,#sheet .vs img{width:48mm;height:36mm;object-fit:cover}}
+@media print{@page{size:A4;margin:11mm}body{background:#fff;padding:0}body *{visibility:visible}.nav,#pvbar,.w>*:not(#pv){display:none!important}#pv,#sheet{display:block!important;border:0;padding:0;overflow:visible}#sheet{font-size:9.5pt}#sheet th,#sheet td{padding:1.8pt 4pt;line-height:1.3}#sheet .ph img{width:48mm;height:36mm;object-fit:cover}#sheet .vs figure img{height:36mm;object-fit:cover}}
 </style>
 </head>
 <body class="tools-page tbm-page">
@@ -105,11 +110,12 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
   <div class="vcons" id="vcons" style="display:none"><b>촬영 전에 참여자에게 알려 주세요</b><ul><li>목적: 교육 실시 증빙</li><li>찍히는 것: 앞카메라에 비친 얼굴·모습 (소리는 녹음하지 않습니다)</li><li>원하지 않는 사람은 화면 밖에서 보고 서명으로 대신할 수 있습니다</li></ul>
    <label class="l" for="vkeep">보관 장소 (사업장이 정해 적기)</label><input id="vkeep" placeholder="예: 안전관리 PC 교육기록 폴더">
    <label class="l" for="vper">보관 기간 (사업장이 정해 적기)</label><input id="vper" placeholder="예: 사내 규정에 따름">
-   <label><input type="checkbox" id="vok">참여자에게 알리고 동의를 확인했습니다</label><p class="hint">진행자의 확인 표시일 뿐, 참여자 각자의 동의서를 대신하지 않습니다.</p>
+   <label><input type="checkbox" id="vok">참여자에게 알리고 동의를 확인했습니다</label><p class="hint">진행자의 확인 표시일 뿐, 참여자 각자의 동의서를 대신하지 않습니다.</p><p class="hint">촬영 파일에는 위쪽에 영상 제목·재생 시간 안내판, 아래쪽에 카메라 화면이 담깁니다(유튜브 화면은 브라우저가 녹화를 막아 담기지 않음). 유튜브 화면까지 담으려면 폰의 화면 녹화(삼성: 빠른 설정 → 화면 녹화 → 셀피 영상)를 함께 쓰세요.</p>
    <div class="pb" style="margin-top:8px"><button type="button" class="okall" id="vcamon" disabled>📷 앞카메라 켜기</button></div></div>
-  <div id="vwrap" style="display:none"><div id="yt"></div></div>
+  <div id="vstage"><div id="vwrap" style="display:none"><div id="yt"></div></div>
+  <div id="vcamw"><div id="vrecbar"><i></i>촬영 중 <span id="vrt">0</span>초</div><video id="vcam" playsinline muted autoplay></video></div>
+  </div>
   <p class="warn" id="vmsg"></p>
-  <div id="vrecbar"><i></i>촬영 중 <span id="vrt">0</span>초</div><video id="vcam" playsinline muted autoplay></video>
   <div class="pb" id="vstopw" style="display:none;justify-content:center"><button type="button" class="okall" id="vstop">⏹ 여기까지 보기</button></div>
   <div class="vq" id="vq" style="display:none"><b>확인 질문</b><span id="vqq"></span><div class="ans" id="vqa"></div><div class="pb" style="margin-top:8px"><button type="button" class="okall" id="vshow">정답 보기</button><button type="button" class="okall" id="vdone">✔ 함께 답했음</button></div></div>
   <div id="vout" style="display:none;margin-top:10px"><b>촬영본 확인</b><video id="vback" controls playsinline></video><p class="hint" id="vinfo"></p><div class="pb"><button type="button" class="okall" id="vsave">💾 휴대폰에 저장</button><button type="button" class="okall" id="vshare">📤 공유</button><button type="button" class="okall" id="vagain">🔁 다시 찍기</button><button type="button" class="okall" id="vdel">🗑️ 지우기</button></div><p class="warn">저장하지 않고 나가면 촬영본은 사라집니다.</p></div>
@@ -210,7 +216,7 @@ function drawV(){var a=vids();if(VI>=a.length)VI=0;var o=a[VI];
  if(!V||V.id!==o.id){vreset();V={t:o.t,id:o.id,s:o.s,q:o.q,a:o.a,played:0,dur:o.s||0,start:null,end:null,ans:false,rec:false}}
  $('vtt').textContent=o.t;$('vlen').textContent=o.s?'('+o.s+'초)':'';$('vqq').textContent=o.q||'';$('vqa').textContent=o.a||'';}
 function vreset(){if(YP&&YP.destroy){try{YP.destroy()}catch(e){}}YP=null;clearInterval(VT);VT=null;V=null;
- $('vwrap').style.display='none';$('vwrap').innerHTML='<div id="yt"></div>';$('vq').style.display='none';$('vq').classList.remove('show');$('vstopw').style.display='none';$('vbtn').style.display='flex';$('vmsg').textContent='';vresetS&&vresetS()}
+ $('vwrap').style.display='none';$('vwrap').innerHTML='<div id="yt"></div>';$('vstage').classList.remove('split');$('vq').style.display='none';$('vq').classList.remove('show');$('vstopw').style.display='none';$('vbtn').style.display='flex';$('vmsg').textContent='';vresetS&&vresetS()}
 function vfail(){$('vmsg').textContent='영상을 볼 수 없습니다. 오늘의 위험을 함께 읽어 주세요. (다음 ▶으로 넘어갈 수 있습니다)'}
 function loadYT(cb){if(window.YT&&YT.Player)return cb();if(YS===2)return vfail();var t=setTimeout(function(){if(!(window.YT&&YT.Player))vfail()},10000),old=window.onYouTubeIframeAPIReady;
  window.onYouTubeIframeAPIReady=function(){clearTimeout(t);if(old)old();cb()};if(YS)return;YS=1;var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=function(){YS=2;clearTimeout(t);vfail()};document.head.appendChild(sc)}
@@ -238,13 +244,22 @@ document.addEventListener('click',function(e){var t=e.target.closest('button');i
  if(t.id==='vdone'){V.ans=true;$('vq').classList.add('show');t.textContent='✔ 함께 답했음 (기록됨)';dirty=true;return}});
 var vstopRec=null,vresetS=null,vtickS=null,vonS=null,vrowS=null,vshotsS=null;
 
-var CAM=null,REC=null,CH=[],VB=null,VM='',SH=[],MID=false,WL=null,VF='';
+var CAM=null,REC=null,CH=[],VB=null,VM='',SH=[],MID=false,WL=null,VF='',CV=null,CX=null,DI=null;
 (function(){if(!window.MediaRecorder)return;['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].some(function(t){if(MediaRecorder.isTypeSupported(t)){VM=t;return true}})})();
-function camOff(){if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null}$('vcam').srcObject=null;$('vcam').style.display='none';$('vrecbar').style.display='none';if(WL){try{WL.release()}catch(e){}WL=null}}
-function snap(w){var v=$('vcam');if(!v.videoWidth)return;var c=document.createElement('canvas');c.width=480;c.height=Math.round(480*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);SH.push({w:w,u:c.toDataURL('image/jpeg',.75)})}
+function camOff(){clearInterval(DI);DI=null;if(CV&&CV.st){CV.st.getTracks().forEach(function(t){t.stop()});CV.st=null}if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null}$('vstage').classList.remove('split');$('vcam').srcObject=null;$('vcam').style.display='none';$('vrecbar').style.display='none';if(WL){try{WL.release()}catch(e){}WL=null}}
+function snap(w){var v=$('vcam');if(!v.videoWidth)return;var c=document.createElement('canvas');c.width=480;c.height=Math.round(480*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);SH.push({w:w,t:hms(new Date())+' · 재생 '+vsec()+'초',u:c.toDataURL('image/jpeg',.75)})}
+function mm(x){x=Math.max(0,Math.round(x||0));return z(Math.floor(x/60))+':'+z(x%60)}
+function wrap(g,t,x,y,w,lh){var line='',n=0;t.split('').forEach(function(ch){if(g.measureText(line+ch).width>w&&line){g.fillText(line,x,y+n*lh);n++;line=ch}else line+=ch});g.fillText(line,x,y+n*lh);return n+1}
+function draw(){var g=CX,W=CV.width,H=CV.height,h=H/2,v=$('vcam');g.fillStyle='#0f3b2c';g.fillRect(0,0,W,h);g.fillStyle='#e8f4d6';g.font='bold 22px sans-serif';g.fillText('TBM 교육영상 시청',24,48);
+ g.fillStyle='#fff';g.font='bold 30px sans-serif';var n=wrap(g,V.t,24,104,W-48,40);var y=104+n*40+10,p=YP&&YP.getCurrentTime?YP.getCurrentTime():0,on=YP&&YP.getPlayerState&&YP.getPlayerState()===1;
+ g.font='bold 26px sans-serif';g.fillStyle=on?'#8cc63f':'#fbbf24';g.fillText((on?'▶ 재생 중 ':'⏸ 멈춤 ')+mm(p)+' / '+mm(V.dur),24,y+20);g.fillStyle='#cfe3d8';g.font='20px sans-serif';g.fillText(now()+' · 실제 시청 '+vsec()+'초',24,y+60);g.fillText('영상ID '+V.id,24,y+92);
+ g.fillStyle='#222';g.fillRect(0,h,W,h);if(v.videoWidth){var r=Math.max(W/v.videoWidth,h/v.videoHeight),dw=v.videoWidth*r,dh=v.videoHeight*r;g.save();g.beginPath();g.rect(0,h,W,h);g.clip();g.drawImage(v,(W-dw)/2,h+(h-dh)/2,dw,dh);g.restore()}
+ g.fillStyle='rgba(185,28,28,.9)';g.beginPath();g.arc(30,h+30,10,0,7);g.fill();g.fillStyle='#fff';g.font='bold 20px sans-serif';g.fillText('촬영 중',48,h+37)}
 function fname(){var d=V.start||new Date(),ext=/mp4/.test(VM)?'mp4':'webm',k=(jobs().filter(function(j){return (S.videos[j]||[]).some(function(o){return o.id===V.id})})[0]||'작업').replace(/[\\\/:*?"<>|\s]+/g,'');
  return 'TBM_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+'_'+k+'.'+ext}
-function startRec(){if(!CAM||!VM||REC)return;CH=[];SH=[];MID=false;try{REC=new MediaRecorder(CAM,{mimeType:VM,videoBitsPerSecond:500000})}catch(e){REC=null;$('vmsg').textContent='이 기기에서는 녹화가 안 됩니다. 사진·서명으로 남겨 주세요.';return}
+function startRec(){if(!CAM||!VM||REC)return;CH=[];SH=[];MID=false;var src=CAM;if(!CV){CV=document.createElement('canvas');CV.width=480;CV.height=854;CX=CV.getContext('2d')}
+ if(CV.captureStream){try{draw();CV.st=CV.captureStream(15);src=CV.st;DI=setInterval(draw,1000/15)}catch(e){src=CAM}}
+ try{REC=new MediaRecorder(src,{mimeType:VM,videoBitsPerSecond:500000})}catch(e){REC=null;$('vmsg').textContent='이 기기에서는 녹화가 안 됩니다. 사진·서명으로 남겨 주세요.';return}
  REC.ondataavailable=function(ev){if(ev.data&&ev.data.size)CH.push(ev.data)};REC.onstop=recDone;REC.start(1000);setTimeout(function(){snap('시작')},800);
  if('wakeLock' in navigator)navigator.wakeLock.request('screen').then(function(l){WL=l}).catch(function(){})}
 vonS=function(on){if(!CAM)return;if(on){if(!REC)startRec();else if(REC.state==='paused')REC.resume();$('vrecbar').style.display='flex'}else{if(REC&&REC.state==='recording')REC.pause();$('vrecbar').style.display='none'}};
@@ -254,13 +269,13 @@ function recDone(){VB=new Blob(CH,{type:VM.split(';')[0]});REC=null;camOff();VF=
  $('vout').style.display='block';$('vback').src=URL.createObjectURL(VB);$('vinfo').textContent=VF+' · '+(VB.size/1048576).toFixed(1)+'MB';dirty=true}
 vresetS=function(){if(REC){REC.onstop=null;try{REC.stop()}catch(e){}REC=null}camOff();VB=null;VF='';SH=[];$('vout').style.display='none';$('vcons').style.display='none';$('vok').checked=false;$('vcamon').disabled=true};
 vrowS=function(){return '<tr><td>촬영 파일</td><td>'+(VF?esc(VF)+' (이 기기에 저장, 서버 전송 없음)'+($('vkeep').value.trim()?' · 보관 장소: '+esc($('vkeep').value.trim()):'')+($('vper').value.trim()?' · 보관 기간: '+esc($('vper').value.trim()):''):'촬영 안 함')+'</td></tr>'};
-vshotsS=function(){return SH.length&&VF?'<div class="ph vs">'+SH.map(function(s){return '<img src="'+s.u+'" alt="시청 장면 '+s.w+'">'}).join('')+'</div>':''};
+vshotsS=function(){return SH.length&&VF?'<div class="vs">'+SH.map(function(s){return '<figure><img src="'+s.u+'" alt="시청 장면 '+s.w+'"><figcaption>'+s.w+' · '+esc(s.t)+'</figcaption></figure>'}).join('')+'</div>':''};
 function saveV(){if(!VB)return;var a=document.createElement('a');a.href=URL.createObjectURL(VB);a.download=VF;document.body.appendChild(a);a.click();a.remove()}
 document.addEventListener('change',function(e){if(e.target.id==='vok')$('vcamon').disabled=!e.target.checked});
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.id==='vrec'){$('vcons').style.display='block';$('vbtn').style.display='none';return}
  if(t.id==='vcamon'){if(!$('vok').checked)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!VM){$('vcons').style.display='none';$('vmsg').textContent='이 기기에서는 촬영이 안 됩니다. 영상은 그대로 보고 사진·서명으로 남겨 주세요.';vplay();return}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:15},audio:false}).then(function(s){CAM=s;$('vcam').srcObject=s;$('vcam').style.display='block';$('vcons').style.display='none';V.rec=true;vplay();setTimeout(function(){$('vmsg').textContent='모두 화면에 보이는지 확인하고 재생기의 ▶를 누르세요. 재생되는 동안만 촬영됩니다.'},300)})
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:15},audio:false}).then(function(s){CAM=s;$('vcam').srcObject=s;$('vcam').style.display='block';$('vcons').style.display='none';V.rec=true;$('vstage').classList.add('split');vplay();setTimeout(function(){$('vstage').scrollIntoView({block:'start',behavior:'smooth'})},400);setTimeout(function(){$('vmsg').textContent='모두 화면에 보이는지 확인하고 재생기의 ▶를 누르세요. 재생되는 동안만 촬영됩니다.'},300)})
   .catch(function(){$('vcons').style.display='none';vplay();setTimeout(function(){$('vmsg').textContent='카메라를 쓸 수 없어 촬영 없이 봅니다. 사진·서명으로 남겨 주세요.'},300)});return}
  if(t.id==='vsave'){saveV();return}
  if(t.id==='vshare'){if(!VB)return;var f=new File([VB],VF,{type:VB.type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'TBM 교육영상 시청 기록'}).catch(function(){});else saveV();return}
