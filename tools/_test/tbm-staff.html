@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NNQLg5mbK4NUVAru8KIt+l9QvyRzd4ua+UBdzZfX1LY=' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lqoa2iOJfqHKRzMBfw+ib1JdvYpr88eXkYQBRnefC2Q=' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TBM·작업 전 점검표 — 작업만 고르면 오늘의 위험·점검·서명까지 | 컨설턴트 박준서</title>
 <meta name="description" content="작업을 고르면 오늘의 위험 3가지와 대책, 법정 작업 시작 전 점검사항(안전보건규칙 별표 3)이 나옵니다. 체크·참여자·사진 후 바로 출력. 무료·회원가입 없음·저장 안 함.">
@@ -121,7 +121,7 @@ body.prev #sheet{display:block;background:#fff;color:#000;padding:12px;border:1p
   </div>
   <p class="warn" id="vmsg"></p>
   <div class="pb" id="vstopw" style="display:none;justify-content:center"><button type="button" class="okall" id="vstop">⏹ 여기까지 보기</button></div>
-  <div class="vq" id="vq" style="display:none"><b>확인 질문</b><span id="vqq"></span><div class="ans" id="vqa"></div><div class="pb" style="margin-top:8px"><button type="button" class="okall" id="vshow">정답 보기</button><button type="button" class="okall" id="vdone">✔ 함께 답했음</button></div></div>
+  <div class="vq" id="vq" style="display:none"><b>확인 질문</b><span class="hint" id="vqh" style="display:block">진행자가 소리 내어 읽고 함께 답한 뒤 "함께 답했음"을 누르세요.</span><span id="vqq"></span><div class="ans" id="vqa"></div><div class="pb" style="margin-top:8px"><button type="button" class="okall" id="vshow">정답 보기</button><button type="button" class="okall" id="vdone">✔ 함께 답했음</button></div></div>
   <div id="vout" style="display:none;margin-top:10px"><b>촬영본 확인</b><video id="vback" controls playsinline></video><p class="hint" id="vinfo"></p><div class="pb"><button type="button" class="okall" id="vsave">💾 휴대폰에 저장</button><button type="button" class="okall" id="vshare">📤 공유</button><button type="button" class="okall" id="vagain">🔁 다시 찍기</button><button type="button" class="okall" id="vdel">🗑️ 지우기</button></div><p class="warn">저장하지 않고 나가면 촬영본은 사라집니다.</p></div>
  </div>
  <div id="vpop" role="dialog" aria-modal="true"><div><b>촬영본을 아직 저장하지 않았습니다</b><p class="hint">저장하지 않고 넘어가면 나중에 페이지를 닫을 때 촬영본이 사라집니다.</p><button type="button" class="p" id="vpsave">💾 저장하고 다음으로</button><button type="button" id="vpskip">저장 안 하고 다음으로</button><button type="button" id="vpback">← 돌아가기</button></div></div>
@@ -233,7 +233,7 @@ function vstate(e){var s=e.data;V.dur=Math.round(YP.getDuration()||V.dur);
  if(s===1){$('vmsg').textContent='';if(!V.start)V.start=new Date();VLP=YP.getCurrentTime();if(!VT)VT=setInterval(vtick,500);$('vstopw').style.display='flex';vonS&&vonS(true)}
  else{vtick();clearInterval(VT);VT=null;vonS&&vonS(false);if(s===0)vend()}}
 function vend(){if(!V||!V.start)return;vtick();clearInterval(VT);VT=null;V.end=new Date();if(YP&&YP.pauseVideo)try{YP.pauseVideo()}catch(e){}
- $('vstopw').style.display='none';$('vq').style.display='block';vstopRec&&vstopRec();dirty=true}
+ $('vstopw').style.display='none';$('vq').style.display='block';V.qp=true;vqS&&vqS();$('vq').scrollIntoView({block:'center',behavior:'smooth'});dirty=true}
 function vleave(){if(V&&V.start&&!V.end)vend();else if(YP&&YP.pauseVideo)try{YP.pauseVideo()}catch(e){}}
 function vsec(){return Math.round(V.played)}
 function vsheet(n){if(!V||!V.start)return '';var p=vsec(),full=V.dur&&p>=V.dur-2,h='<table><tr><th colspan="2">교육영상 시청 기록</th></tr>';
@@ -246,8 +246,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('button');i
  if(t.id==='vplain'){if(V)V.rec=false;vplay();return}
  if(t.id==='vstop'){vend();return}
  if(t.id==='vshow'){$('vq').classList.add('show');return}
- if(t.id==='vdone'){V.ans=true;$('vq').classList.add('show');t.textContent='✔ 함께 답했음 (기록됨)';dirty=true;return}});
-var vnav=null,vguardS=null,vstopRec=null,vresetS=null,vtickS=null,vonS=null,vrowS=null,vshotsS=null;
+ if(t.id==='vdone'){V.ans=true;$('vq').classList.add('show');t.textContent='✔ 함께 답했음 (기록됨)';dirty=true;vstopRec&&vstopRec();return}});
+var vqS=null,vnav=null,vguardS=null,vstopRec=null,vresetS=null,vtickS=null,vonS=null,vrowS=null,vshotsS=null;
 
 var VAU=false,VSV=false,VPN=0,CAM=null,REC=null,CH=[],VB=null,VM='',SH=[],MID=false,WL=null,VF='',CV=null,CX=null,DI=null;
 (function(){if(!window.MediaRecorder)return;['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].some(function(t){if(MediaRecorder.isTypeSupported(t)){VM=t;return true}})})();
@@ -256,8 +256,9 @@ function snap(w){var v=$('vcam');if(!v.videoWidth)return;var c=document.createEl
 function mm(x){x=Math.max(0,Math.round(x||0));return z(Math.floor(x/60))+':'+z(x%60)}
 function wrap(g,t,x,y,w,lh){var line='',n=0;t.split('').forEach(function(ch){if(g.measureText(line+ch).width>w&&line){g.fillText(line,x,y+n*lh);n++;line=ch}else line+=ch});g.fillText(line,x,y+n*lh);return n+1}
 function draw(){var g=CX,W=CV.width,H=CV.height,h=H/2,v=$('vcam');g.fillStyle='#0f3b2c';g.fillRect(0,0,W,h);g.fillStyle='#e8f4d6';g.font='bold 22px sans-serif';g.fillText('TBM 교육영상 시청',24,48);
+ if(V.qp){g.fillStyle='#fff';g.font='bold 30px sans-serif';var m=wrap(g,'확인 질문',24,100,W-48,40);g.font='bold 24px sans-serif';var k=wrap(g,V.q||'',24,146,W-48,34),yy=146+k*34+14;if($('vq').classList.contains('show')){g.fillStyle='#8cc63f';g.font='bold 22px sans-serif';k=wrap(g,'정답: '+(V.a||''),24,yy,W-48,30);yy+=k*30}g.fillStyle='#cfe3d8';g.font='20px sans-serif';g.fillText('영상 끝 · 실제 시청 '+vsec()+'초 · '+now(),24,h-24)}else{
  g.fillStyle='#fff';g.font='bold 30px sans-serif';var n=wrap(g,V.t,24,104,W-48,40);var y=104+n*40+10,p=YP&&YP.getCurrentTime?YP.getCurrentTime():0,on=YP&&YP.getPlayerState&&YP.getPlayerState()===1;
- g.font='bold 26px sans-serif';g.fillStyle=on?'#8cc63f':'#fbbf24';g.fillText((on?'▶ 재생 중 ':'⏸ 멈춤 ')+mm(p)+' / '+mm(V.dur),24,y+20);g.fillStyle='#cfe3d8';g.font='20px sans-serif';g.fillText(now()+' · 실제 시청 '+vsec()+'초',24,y+60);g.fillText('영상ID '+V.id,24,y+92);
+ g.font='bold 26px sans-serif';g.fillStyle=on?'#8cc63f':'#fbbf24';g.fillText((on?'▶ 재생 중 ':'⏸ 멈춤 ')+mm(p)+' / '+mm(V.dur),24,y+20);g.fillStyle='#cfe3d8';g.font='20px sans-serif';g.fillText(now()+' · 실제 시청 '+vsec()+'초',24,y+60);g.fillText('영상ID '+V.id,24,y+92)}
  g.fillStyle='#222';g.fillRect(0,h,W,h);if(v.videoWidth){var r=Math.max(W/v.videoWidth,h/v.videoHeight),dw=v.videoWidth*r,dh=v.videoHeight*r;g.save();g.beginPath();g.rect(0,h,W,h);g.clip();g.drawImage(v,(W-dw)/2,h+(h-dh)/2,dw,dh);g.restore()}
  g.fillStyle='rgba(185,28,28,.9)';g.beginPath();g.arc(30,h+30,10,0,7);g.fill();g.fillStyle='#fff';g.font='bold 20px sans-serif';g.fillText('촬영 중',48,h+37)}
 function fname(){var d=V.start||new Date(),ext=/mp4/.test(VM)?'mp4':'webm',k=(jobs().filter(function(j){return (S.videos[j]||[]).some(function(o){return o.id===V.id})})[0]||'작업').replace(/[\\\/:*?"<>|\s]+/g,'');
@@ -268,7 +269,8 @@ function startRec(){if(!CAM||!VM||REC)return;CH=[];SH=[];MID=false;var src=CAM;i
  try{REC=new MediaRecorder(src,{mimeType:VM,videoBitsPerSecond:500000,audioBitsPerSecond:64000})}catch(e){REC=null;$('vmsg').textContent='이 기기에서는 녹화가 안 됩니다. 사진·서명으로 남겨 주세요.';return}
  REC.ondataavailable=function(ev){if(ev.data&&ev.data.size)CH.push(ev.data)};REC.onstop=recDone;REC.start(1000);setTimeout(function(){snap('시작')},800);
  if('wakeLock' in navigator)navigator.wakeLock.request('screen').then(function(l){WL=l}).catch(function(){})}
-vonS=function(on){if(!CAM)return;if(on){if(!REC)startRec();else if(REC.state==='paused')REC.resume();$('vrecbar').style.display='flex'}else{if(REC&&REC.state==='recording')REC.pause();$('vrecbar').style.display='none'}};
+vqS=function(){if(REC){if(REC.state==='paused')REC.resume();$('vrecbar').style.display='flex';$('vqh').textContent='촬영은 계속됩니다. 진행자가 소리 내어 읽고 함께 답한 뒤 "함께 답했음"을 누르면 촬영이 끝납니다.'}};
+vonS=function(on){if(V&&V.qp&&REC)return;if(!CAM)return;if(on){if(!REC)startRec();else if(REC.state==='paused')REC.resume();$('vrecbar').style.display='flex'}else{if(REC&&REC.state==='recording')REC.pause();$('vrecbar').style.display='none'}};
 vtickS=function(p){if(REC){$('vrt').textContent=vsec();if(!MID&&V.dur&&p>=V.dur/2){MID=true;snap('중간')}}};
 vstopRec=function(){if(REC&&REC.state!=='inactive'){snap('끝');REC.stop()}else camOff()};
 function recDone(){VSV=false;VB=new Blob(CH,{type:VM.split(';')[0]});REC=null;camOff();VF=fname();
@@ -277,7 +279,7 @@ vresetS=function(){if(REC){REC.onstop=null;try{REC.stop()}catch(e){}REC=null}cam
 vrowS=function(){return '<tr><td>촬영 파일</td><td>'+(VF?esc(VF)+(VAU?' · 소리 포함':' · 소리 없음')+' (이 기기에 저장, 서버 전송 없음)'+' · 보관 장소: '+esc($('vkeep').value.trim()||'사업장 규정에 따름')+' · 보관 기간: '+esc($('vper').value.trim()||'사업장 규정에 따름'):'촬영 안 함')+'</td></tr>'};
 vshotsS=function(){return SH.length&&VF?'<div class="vs">'+SH.map(function(s){return '<figure><img src="'+s.u+'" alt="시청 장면 '+s.w+'"><figcaption>'+s.w+' · '+esc(s.t)+'</figcaption></figure>'}).join('')+'</div>':''};
 vnav=function(on){$('vnrec').style.display=$('vnplain').style.display=on?'':'none';$('next').style.display=on?'none':''};
-vguardS=function(n){if(VB&&!VSV){VPN=n;$('vpop').classList.add('on');return true}return false};
+vguardS=function(n){if(REC){$('vmsg').textContent=V&&V.qp?'확인 질문에 답한 뒤 "함께 답했음"을 눌러 촬영을 마쳐 주세요.':'촬영 중입니다. 영상을 끝까지 보거나 "여기까지 보기"를 눌러 주세요.';$('vmsg').scrollIntoView({block:'center'});return true}if(VB&&!VSV){VPN=n;$('vpop').classList.add('on');return true}return false};
 function saveV(){if(!VB)return;VSV=true;var a=document.createElement('a');a.href=URL.createObjectURL(VB);a.download=VF;document.body.appendChild(a);a.click();a.remove()}
 document.addEventListener('change',function(e){if(e.target.id==='vok')$('vcamon').disabled=!e.target.checked;if(e.target.id==='vaud'){$('vaudtx').textContent=e.target.checked?'+ 소리 (진행자 설명·주변 대화가 녹음됩니다)':'(소리는 녹음하지 않습니다)';$('vok').checked=false;$('vcamon').disabled=true}});
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
