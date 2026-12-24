@@ -104,7 +104,8 @@ $('camOn').onclick=function(){
  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:15},audio:false}).then(function(s){
   stream=s;$('cam').srcObject=s;var st=s.getVideoTracks()[0].getSettings();
   log('카메라 켬: '+st.width+'×'+st.height+' '+(st.frameRate||'?')+'fps, 오디오 트랙 '+s.getAudioTracks().length+'개');
-  stat('카메라 켜짐. 모두 보이는지 확인하고 재생기의 ▶를 누르세요');
+  if(player&&player.getPlayerState&&player.getPlayerState()===1){startRec();lastTick=Date.now();lastPos=player.getCurrentTime();if(!timer)timer=setInterval(tick,500);stat('재생 + 녹화 중');}
+  else stat('카메라 켜짐. 모두 보이는지 확인하고 재생기의 ▶를 누르세요');
  }).catch(function(e){log('카메라 실패: '+e.name);stat('카메라가 안 되거나 거부됨 → 영상은 그대로 보고 사진·서명으로 남기세요');});
 };
 function camOff(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;$('cam').srcObject=null;log('카메라 끔(track.stop)');}}
