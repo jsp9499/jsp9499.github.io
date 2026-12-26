@@ -149,3 +149,23 @@ body { word-break:keep-all; overflow-wrap:break-word; }
   body .fabs .fab.role-ready {color:#17614a;background:#e8f4d6;border:1px solid #d7e8bf}
   body .fabs .fab.role-practical {color:#17614a;background:#fff;border:1px solid #17614a}
 }
+
+/* GUIDE:start 해설집 연결. 메뉴가 두세 줄로 접히던 좁은 PC 화면(901~1199px)은 메뉴 단추로 보여 준다. */
+@media(min-width:901px) and (max-width:1199px) {
+  .gh .gh-desktop,.gh-inner > .gh-question { display:none; }
+  .gh .gh-mobile,.gh .gh-tools { display:block; }
+  .gh .gh-tools { margin-left:auto; white-space:nowrap; }
+  .gh .gh-mobile nav { position:absolute; inset:100% 0 auto; display:grid; gap:0; justify-content:stretch; max-height:70vh; overflow:auto; background:white; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .gh .gh-mobile nav a { display:block; }
+}
+.gd-home { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.gd-home a { display:grid; gap:2px; align-content:start; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:9px; color:var(--ink); text-decoration:none; }
+.gd-home a:hover { border-color:var(--g500); }
+.gd-home svg { width:40px; height:30px; }
+.gd-home b { font-size:17px; line-height:1.45; word-break:keep-all; } .gd-home span { font-size:13px; line-height:1.5; color:var(--ink2); word-break:keep-all; }
+.gd-link { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; margin:20px 0; padding:14px 16px; background:var(--lime2); border-radius:12px; font-size:15px; line-height:1.6; }
+.gd-link a { color:var(--g700); font-weight:700; text-underline-offset:4px; }
+.gd-shelf { border:1px solid var(--g500); background:#fff; } .gd-shelf b { font-size:20px; } .gd-shelf span { flex:1 1 20em; }
+@media(max-width:760px) { .gd-home { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media print { .gd-link,.gd-home { display:none!important; } }
+/* GUIDE:end */
